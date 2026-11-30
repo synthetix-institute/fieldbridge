@@ -712,20 +712,58 @@ def fixed_points(real: Realization, rng, n_starts: int = 40, over: Optional[Dict
     return zeros_from(real, starts, over)
 
 
+ROOT_TOL = 1e-4    # zeros of the drift closer than this times the base length (times sqrt of the coordinates) are one root:
+                   # the accuracy of a damped-Newton zero
+ZERO_TOL = 1e-8    # the size of the drift below which the Newton search accepts a point as a zero
+FAMILY_TOL = 0.1   # two zeros lie on one family of zeros when the Jacobian at each, applied to the step between them, is
+                   # below this times (largest rate) x (distance): the step is along the directions in which the drift
+                   # does not change
+
+
+def same_zero(real: Realization, q: np.ndarray, kq: np.ndarray, s: np.ndarray, ks: np.ndarray, over: Optional[Dict] = None) -> bool:
+    """Whether two converged zeros of the drift are the same zero. Closeness and equal stability are clues, not proof:
+    the two written states of a narrow pitchfork are close and both stable. Two zeros are one when they have the same
+    number of unstable directions and one of the following holds:
+
+      they agree to the accuracy of the Newton search (ROOT_TOL);
+      they are closer than the merge tolerance of stored states, and
+        every point of the segment between them is a zero by the standard of the search (a zero so flat that the
+        search stops at different points of it), or
+        the step between them lies in the directions along which the drift does not change, at both (two points of a
+        line or surface of zeros, which a symmetry or a conserved quantity leaves).
+
+    At an isolated zero the Jacobian applied to a step is of the order of the rate times the step, whatever the step;
+    two separate zeros therefore stay two however close they are."""
+    over = over or {}
+    if n_unstable(kq) != n_unstable(ks):
+        return False
+    a, b = _canon(real, q), _canon(real, s)
+    step = np.asarray(real.carrier.diff(a, b), float)
+    d = float(np.linalg.norm(step))
+    if d < ROOT_TOL * base_length(real) * np.sqrt(real.carrier.dim):
+        return True
+    if d >= _merge_tol(real):
+        return False
+    along = [float(np.linalg.norm(real.F(real.carrier.wrap(a + t * step), **over))) for t in (0.25, 0.5, 0.75)]
+    if np.all(np.isfinite(along)) and max(along) < ZERO_TOL:
+        return True
+    rate = max(float(np.abs(kq).max()), float(np.abs(ks).max()))
+    if rate <= 0.0:
+        return False
+    change = max(float(np.linalg.norm(jacobian(real, x, over) @ step)) for x in (a, b))
+    return bool(change <= FAMILY_TOL * rate * d)
+
+
 def zeros_from(real: Realization, starts: np.ndarray, over: Optional[Dict] = None):
-    """Zeros of the drift by damped Newton from the given starts. Two zeros are one when they are closer than the
-    merge tolerance of stored states and have the same number of unstable directions: close to a fold a stable zero
-    and the unstable zero it will meet lie closer than that tolerance and are two zeros."""
+    """Zeros of the drift by damped Newton from the given starts, each zero once (same_zero)."""
     over = over or {}
     found: List[Tuple[np.ndarray, np.ndarray]] = []
-    tol = _merge_tol(real)
     for q in starts:
         q, ok = newton(real, q, over)
         if not ok:
             continue
         kappa = kappa_spectrum(real, q, over)
-        if not any(real.carrier.distance(_canon(real, q), _canon(real, s)) < tol and n_unstable(kappa) == n_unstable(ks)
-                   for s, ks in found):
+        if not any(same_zero(real, q, kappa, s, ks, over) for s, ks in found):
             found.append((q, kappa))
     return found
 

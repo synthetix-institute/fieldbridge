@@ -30,6 +30,7 @@ from fieldbridge.memory import counterpart as cp
 from fieldbridge.memory import hysterons as hy
 from fieldbridge.memory import learning as L
 from fieldbridge.memory import population, predict
+from fieldbridge.memory import analysis as an
 from fieldbridge.memory import spec as mspec
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -284,3 +285,31 @@ def test_a_stable_zero_and_the_unstable_zero_beside_it_are_two_zeros():
     assert np.allclose(sorted(float(q[0]) for q, _ in zeros), exact, atol=1e-6)
     stable = sorted(float(q[0]) for q, kappa in zeros if an.n_unstable(kappa) == 0)
     assert np.allclose(stable, [exact[0], exact[2]], atol=1e-6)       # the stable member of the pair is kept
+
+
+def _equations(drift, variables, scale):
+    from fieldbridge.memory import spec as mspec
+    return mspec.load({"schema": "fieldbridge-memory/1", "kind": "equations", "name": "test", "question": "test", "assumptions": [], "provenance": {"source": "test"},
+                       "carrier": {"kind": "euclid", "variables": variables, "scale": scale}, "parameters": {"a": 0.0025}, "drift": drift, "noise": 0.001})
+
+
+def test_two_stable_zeros_closer_than_the_merge_tolerance_are_two_zeros():
+    # the written states of a narrow pitchfork, +-0.05 on a carrier of scale 4 (merge tolerance 0.2): close and equally
+    # stable, and two zeros, since the drift does not vanish between them
+    real = _equations({"x": "a*x - x**3"}, ["x"], 4.0)
+    stable = sorted(float(q[0]) for q, k in an.fixed_points(real, np.random.default_rng(0), 40) if an.n_unstable(k) == 0)
+    assert stable == pytest.approx([-0.05, 0.05], abs=1e-6)
+
+
+def test_the_points_of_a_circle_of_zeros_are_not_counted_one_by_one():
+    # every point of the unit circle is a zero; the search from 200 starts ends at 200 points of it, and they are
+    # merged along the circle as before (about one zero per merge tolerance of arc), not kept as 200 zeros
+    real = _equations({"x": "x*(1 - x**2 - y**2)", "y": "y*(1 - x**2 - y**2)"}, ["x", "y"], 1.5)
+    on_circle = [q for q, k in an.fixed_points(real, np.random.default_rng(0), 200) if abs(np.hypot(*q) - 1) < 1e-6]
+    assert 20 < len(on_circle) < 90
+
+
+def test_a_flat_zero_found_at_different_points_is_one_zero():
+    # x' = -x^3: the search stops where the drift is below its tolerance, at points up to 2e-4 apart on either side
+    real = _equations({"x": "-x**3"}, ["x"], 1.0)
+    assert len(an.fixed_points(real, np.random.default_rng(0), 40)) == 1
