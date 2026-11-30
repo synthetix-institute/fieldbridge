@@ -269,3 +269,18 @@ def test_the_tolerance_separates_a_symmetry_broken_at_one_part_in_a_million():
     broken = predict.symmetries(equations(["x", "y"], {"x": "-x**3 + 1e-6", "y": "-y"}), np.random.default_rng(5))
     assert ((0, 1), (-1, 1)) in signed(exact_) and ((0, 1), (-1, 1)) not in signed(broken)
     assert ((0, 1), (1, -1)) in signed(broken)
+
+
+# -------------------------------------------------------------------------------------------- zeros close to a fold
+def test_a_stable_zero_and_the_unstable_zero_beside_it_are_two_zeros():
+    # x - x^3 = c has, just below the fold at c = 2/(3 sqrt 3) = 0.3849, a stable root and an unstable root closer
+    # together than the merge tolerance of stored states (0.05 of the base length for each coordinate)
+    from fieldbridge.memory import analysis as an
+    c = 0.384
+    real = equations(["x", "y"], {"x": f"x - x**3 - {c}", "y": "-y"})
+    exact = sorted(np.roots([-1.0, 0.0, 1.0, -c]).real)
+    assert exact[2] - exact[1] < an._merge_tol(real)                  # the pair is closer than the tolerance
+    zeros = an.fixed_points(real, np.random.default_rng(0), n_starts=80)
+    assert np.allclose(sorted(float(q[0]) for q, _ in zeros), exact, atol=1e-6)
+    stable = sorted(float(q[0]) for q, kappa in zeros if an.n_unstable(kappa) == 0)
+    assert np.allclose(stable, [exact[0], exact[2]], atol=1e-6)       # the stable member of the pair is kept

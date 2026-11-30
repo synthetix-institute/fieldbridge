@@ -348,14 +348,17 @@ def test_the_crossover_reads_the_flow_until_the_spread_reaches_the_written_ampli
 
 def test_written_states_closer_than_the_merge_tolerance_are_found_at_the_mapping_time():
     # a pitchfork shortly after the crossing on a carrier of large scale: the written states at +-0.1 lie closer to the
-    # unwritten branch than the tolerance within which stored states are one, and the branch is found first
+    # unwritten branch than the tolerance within which stored states are one, and the branch is found first. The branch
+    # is unstable and the written states are stable, so they are not the same zero: both are found. (Until the zeros
+    # were compared by their number of unstable directions as well, stable_states returned none here.)
     real = spec.load({"schema": "fieldbridge-memory/1", "kind": "equations", "name": "test", "question": "test",
                       "assumptions": [], "provenance": {"source": "test"},
                       "carrier": {"kind": "euclid", "variables": ["x"], "scale": 4.0}, "parameters": {"a": 0.01},
                       "drift": {"x": "a*x - x**3"}, "noise": 0.001, "control": {"name": "a", "range": [-1.0, 1.0]}})
     seeds = np.array([[0.001], [0.12], [-0.12]])
     rng = np.random.default_rng(0)
-    assert completion.stable_states(real, rng, {}, n_starts=0, seeds=seeds) == []
+    states = sorted(float(q[0]) for q in completion.stable_states(real, rng, {}, n_starts=0, seeds=seeds))
+    assert states == pytest.approx([-0.1, 0.1], abs=1e-6)
     found = sorted(float(q[0]) for q in completion.stable_zeros(real, rng, {}, n_starts=0, seeds=seeds))
     assert found == pytest.approx([-0.1, 0.1], abs=1e-6)
 

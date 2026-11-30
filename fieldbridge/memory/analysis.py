@@ -713,16 +713,21 @@ def fixed_points(real: Realization, rng, n_starts: int = 40, over: Optional[Dict
 
 
 def zeros_from(real: Realization, starts: np.ndarray, over: Optional[Dict] = None):
-    """Zeros of the drift by damped Newton from the given starts; zeros closer than the merge tolerance of stored
-    states are one."""
+    """Zeros of the drift by damped Newton from the given starts. Two zeros are one when they are closer than the
+    merge tolerance of stored states and have the same number of unstable directions: close to a fold a stable zero
+    and the unstable zero it will meet lie closer than that tolerance and are two zeros."""
     over = over or {}
-    found: List[np.ndarray] = []
+    found: List[Tuple[np.ndarray, np.ndarray]] = []
     tol = _merge_tol(real)
     for q in starts:
         q, ok = newton(real, q, over)
-        if ok and not any(real.carrier.distance(_canon(real, q), _canon(real, s)) < tol for s in found):
-            found.append(q)
-    return [(q, kappa_spectrum(real, q, over)) for q in found]
+        if not ok:
+            continue
+        kappa = kappa_spectrum(real, q, over)
+        if not any(real.carrier.distance(_canon(real, q), _canon(real, s)) < tol and n_unstable(kappa) == n_unstable(ks)
+                   for s, ks in found):
+            found.append((q, kappa))
+    return found
 
 
 # ------------------------------------------------------------------------------------------------ barrier
