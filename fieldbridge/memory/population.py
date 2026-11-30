@@ -118,6 +118,10 @@ def escape(real: Realization, N: Optional[int] = None, over: Optional[Dict[str, 
         targets = [below] + ([xs[i + 1]] if i + 1 < len(xs) else [])
         for stop in targets:
             row = {"from": r["x"], "to": stop, "extinction": stop == 0.0, **_actions(b, d, r["x"], stop)}
+            if stop == 0.0:
+                # the mean time to extinction passes through every state above that is entered more easily than
+                # extinction: its exponent is the largest of the actions from the stable states down to zero
+                row["mean_time_exponent"] = max(_actions(b, d, s["x"], 0.0)["rates"] for s in roots if s["stable"])
             if N:
                 row["N"] = int(N)
                 row["ln_time_exact"] = log_exit_time(b, d, upper, int(N), r["x"], stop)
@@ -137,6 +141,11 @@ def markdown(report: Dict[str, object]) -> str:
                     + (f" {p['ln_time_exact']:.4g} at N = {p['N']} |" if "N" in p else ""))
     rows += ["", "The mean time to take a path grows as exp(N S), with S from the rates. The noise of each state gives the "
              "same S only while births and deaths nearly balance along the path; constant noise is not quantitative."]
+    for p in report["paths"]:
+        if p["extinction"] and p.get("mean_time_exponent", p["rates"]) > p["rates"] + 1e-9:
+            rows += ["", f"Extinction from {p['from']:.4g}: S = {p['rates']:.4g} is the action of the direct path. A state "
+                     f"above is entered more easily and left more slowly, and the mean time to extinction, which is the "
+                     f"exact time of the table, grows as exp(N S) with S = {p['mean_time_exponent']:.4g}."]
     eq = report["equal_occupation"]
     if eq:
         rows += ["", f"The two states are equally occupied at {eq['rates']:.4g} of the control with the rates, and at "

@@ -61,9 +61,14 @@ def symmetries(real: Realization, rng, n: int = 12, tol: float = 1e-7, max_dim: 
 
     On R^n a variable may change sign; on angles a sign change is the reflection theta -> -theta; on concentrations
     only permutations are admissible. Up to max_dim variables every permutation is tried, with every sign pattern up
-    to four variables on R^n and with all signs equal otherwise; above max_dim the candidates are the signed
-    automorphisms of the linearization (structural_candidates), so that a ring of cells with several variables each
-    is turned and reflected as a whole."""
+    to four variables on R^n; with five or six variables every permutation is tried with all signs equal, and every
+    sign pattern without a permutation, so that a reflection of some of the variables is found and a reflection
+    combined with an exchange is not. Above max_dim the candidates are the signed automorphisms of the linearization
+    (structural_candidates), so that a ring of cells with several variables each is turned and reflected as a whole.
+
+    The residual of each component is compared with the largest value of that component over the samples, with a
+    floor at rounding error of the largest component, so that a fast variable does not hide the broken symmetry of a
+    slow one."""
     ov = over or {}   # parameter values at which the drift is tested (e.g. another value of the control)
     d = real.carrier.dim
     qs = _samples(real, rng, n)
@@ -75,6 +80,10 @@ def symmetries(real: Realization, rng, n: int = 12, tol: float = 1e-7, max_dim: 
         if real.carrier.kind == "euclid" and d <= 4:
             signs = [np.array(s, float) for s in itertools.product((1, -1), repeat=d)]
         candidates = [(perm, sgn) for perm in perms for sgn in signs]
+        if real.carrier.kind == "euclid" and d > 4:
+            same = tuple(range(d))
+            candidates += [(same, np.array(s, float)) for s in itertools.product((1, -1), repeat=d)
+                           if 0 < sum(1 for v in s if v < 0) < d]
     else:
         candidates = structural_candidates(real, qs)
     found = []
@@ -85,7 +94,8 @@ def symmetries(real: Realization, rng, n: int = 12, tol: float = 1e-7, max_dim: 
         if real.carrier.kind == "torus":
             gq = real.carrier.wrap(gq)
         gF = sgn[None, :] * F[:, perm]
-        if np.max(np.abs(real.F(gq, **ov) - gF)) <= tol * scale:
+        allowed = tol * np.abs(gF).max(axis=0) + 64 * np.finfo(float).eps * scale
+        if np.all(np.abs(real.F(gq, **ov) - gF).max(axis=0) <= allowed):
             order = _order(perm, sgn)
             found.append({"permutation": list(perm), "signs": sgn.astype(int).tolist(), "order": order})
             if d > max_dim and len(found) >= SYMMETRY_LIMIT:
