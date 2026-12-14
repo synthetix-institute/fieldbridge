@@ -76,6 +76,8 @@ section { padding: 44px 0 20px; }
 .constructor-start { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 14px; }
 .constructor-start > span { color: var(--muted); }
 .constructor-tutorial { font-size: 14px; }
+.paper-reference { margin: -4px 0 12px; font-size: 14px; color: var(--muted); max-width: 980px; }
+.paper-reference a { color: var(--ink); }
 .material-chooser { padding: 16px 0 20px; margin-bottom: 18px; border-block: 1px solid var(--rule); }
 .material-chooser .section-head { margin-bottom: 12px; }
 .material-filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 12px; }

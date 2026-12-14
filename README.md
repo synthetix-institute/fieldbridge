@@ -4,6 +4,10 @@
 
 [Demonstration](#demonstration) · [Tutorial](docs/tutorial/index.md) · [Mechanisms and their sources](docs/mechanisms.md) · [Catalog of materials](docs/materials.md) · [Contributing](CONTRIBUTING.md) · [Data model](docs/DATA_MODEL.md)
 
+> **Paper.** V. A. Baulin, A. Cook and S. Rahman, *Constructing physical mechanisms with artificial intelligence*, [arXiv:2611.31653](https://arxiv.org/abs/2611.31653) (2026). Please cite it when using FieldBridge ([BibTeX](#citation)).
+>
+> **Examples worked out with FieldBridge.** *Principles of Material Memory*, [arXiv:2611.29774](https://arxiv.org/abs/2611.29774) · *A disordered colloidal layer stores, rewrites and orders hidden memories*, [arXiv:2610.19090](https://arxiv.org/abs/2610.19090) · *A frustrated ring of convection cells in water stores a position and computes with it*, [arXiv:2612.13927](https://arxiv.org/abs/2612.13927).
+
 ![FieldBridge: Scientific Mechanism Translation](docs/assets/fieldbridge-hero.svg)
 
 Different fields often study the same physical mechanism in different notation. A single-mode laser at threshold in quantum optics, a genetic toggle switch and a ring of four repressing genes in synthetic biology all reduce to the same pitchfork normal form; oscillators from electronics, neuroscience and superconductivity reduce to the same equation of phase locking.
@@ -349,6 +353,29 @@ equations (an Itô correction, an interacting spin), paper collections, and the
 evaluation of the code. Worked calculations include an input, the expected
 output, a change to try, and the functions and tests responsible for the
 result.
+
+## Citation
+
+FieldBridge is described in
+
+```bibtex
+@article{baulin2026constructing,
+  title         = {Constructing physical mechanisms with artificial intelligence},
+  author        = {Baulin, Vladimir A. and Cook, Austin and Rahman, Shagor},
+  year          = {2026},
+  eprint        = {2611.31653},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI}
+}
+```
+
+Studies that use it as examples:
+
+| Paper | Subject | In this repository |
+|---|---|---|
+| V. A. Baulin, *Principles of Material Memory*, [arXiv:2611.29774](https://arxiv.org/abs/2611.29774) | Memory cards, writes and laws of loss across materials | [examples/memory/](examples/memory/), [catalog of materials](docs/materials.md) |
+| V. A. Baulin, *A disordered colloidal layer stores, rewrites and orders hidden memories*, [arXiv:2610.19090](https://arxiv.org/abs/2610.19090) | Memories written into a colloidal layer | [colloid_patch.json](examples/memory/colloid_patch.json), [dipole_patch.json](examples/memory/dipole_patch.json) |
+| V. A. Baulin, *A frustrated ring of convection cells in water stores a position and computes with it*, [arXiv:2612.13927](https://arxiv.org/abs/2612.13927) | A ring of convection cells as a memory | [convection_roll.json](examples/memory/convection_roll.json) |
 
 ## Repositories and implementation
 
