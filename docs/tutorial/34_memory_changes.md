@@ -127,18 +127,33 @@ python3 -m fieldbridge memory changes examples/changes/bullard_dynamo.json --pai
 ## 5. Removing a term of an epidemic model and of a frustrated triangle
 
 Two symmetric populations with pairwise and three-body infection
-([examples/changes/two_population_sis.json](../../examples/changes/two_population_sis.json)) have four coexisting
-stable endemic states in their source. Along the published control, the pairwise transmission rate $\tau$ over
-$[0, 0.1]$, no state loses stability symmetrically, and the symmetric write finds no write point. Eight of the 17
-single changes are steps. Making another rate the control, a coupling between the populations ($d_2$, $d_3$, $d_4$)
-or the three-body strength of one population ($h_1$, $h_2$), reaches the symmetric write: the choice between two of
-the endemic states is then made by a weak bias at a point the published protocol never crosses. Removing the
-three-body term of one population instead leaves a one-sided write. None of the 98 pairs is open.
+([examples/changes/two_population_sis.json](../../examples/changes/two_population_sis.json)) have four coexisting stable
+states at the parameters of the specification: the state without disease, two states in which the infection is high in
+one population only, and a state in which it is high in both. The published control is the pairwise transmission rate
+$\tau$ over $[0, 0.1]$. The two states with one infected population exist only between $\tau = 0.0177$ and
+$\tau = 0.0379$, and they appear and disappear at folds. Each fold is a one-sided write: beyond $\tau = 0.0379$ the
+infection of one population always spreads to the other.
+
+A symmetric write needs a second parameter, because a fold becomes a pitchfork only at a cusp. For the fold at
+$\tau = 0.0379$ this parameter is the three-body strength of the population with low infection. The cusp lies at
+$\tau = 0.0500$ and $h_1 = 0.792$, with $h_2 = 1$. Besides the state without disease,
+a sweep through it leads from one state, $(y_1, y_2) = (0.31, 0.63)$, to two, in which population 1 has a low or a high
+infection while the infection of population 2 stays high, and a weak bias on population 1 selects one of them. The source keeps $h_1 = h_2$, so its protocol does not cross this point. Two
+further cusps with positive parameters lie at $d_2 = 6.06$, $h_1 = 0.824$ and at $d_4 = 15.9$, $h_2 = 0.669$, and the
+exchange of the two populations gives the mirror image of each. All of them have unequal three-body strengths.
 
 ```bash
 python3 -m fieldbridge memory changes examples/changes/two_population_sis.json --pairs --first 6 \
     --out-dir results/changes/sis
 ```
+
+The report of this command has to be read with three limits of the search in mind. The stable states are sought from
+random starts, and the folds along $\tau$ were found with 4 of 10 seeds; the saved report used a seed that misses them
+and lists no write point for the published control. The second parameter is not restricted to positive values: with
+$d_2$, $d_3$ or $d_4$ as the control, the first cusp that the program accepts has a negative infection parameter, for
+example $d_1 = -11.7$, and has no meaning for an epidemic. Finally, a second parameter is tried only for a changed
+control, since the specification names none for the published one. The number of steps in the saved report, eight of 17
+single changes, and the absence of open pairs among the 98 therefore describe this run of the search and not the model.
 
 Three degenerate parametric oscillators of a coherent Ising machine on an antiferromagnetic triangle
 ([examples/quantum/semiclassical/cim_triangle.json](../../examples/quantum/semiclassical/cim_triangle.json), Module 15) write into a
@@ -170,8 +185,9 @@ derivations; whether its mechanism is new to physics is decided by the literatur
 
 ## 7. Exercises
 
-1. Run the single changes of the epidemic model with `--kinds control` and explain why another rate, and not the
-   published one, carries a symmetric write.
+1. Run the single changes of the epidemic model with `--kinds control` and several values of `--seed`. Which outcomes
+   change with the seed? For a change that reaches the symmetric write, find the second parameter with
+   `memory codiscover` on the specification written by `--save`, and decide whether its value is possible in an epidemic.
 2. The pair that removes $\omega x$ from $\dot y$ and $\omega\mu x$ from $\dot x$ also reaches both writes. Find its
    two stable states by hand and the symmetry that relates them.
 3. Take a model of your own field and find a pair of changes that is open. Which term does it show to be necessary
