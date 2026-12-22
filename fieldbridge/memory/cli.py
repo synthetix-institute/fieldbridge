@@ -526,10 +526,26 @@ def cmd_escape(args) -> int:
 
 def cmd_pair(args) -> int:
     """memory pair: two copies exchanging one variable; the part of the limit held by their shared state
-    (fieldbridge.memory.shared_state)."""
+    (fieldbridge.memory.shared_state). With --copies N > 2: N copies that all exchange it, and the jump of their uneven
+    splits (fieldbridge.memory.shared_copies)."""
     from . import shared_state
-    from .spec import load
+    from .spec import SpecError, load
     real = load(args.spec)
+    if args.copies < 2:
+        raise SpecError("--copies must be at least 2")
+    if args.copies > 2:
+        from . import shared_copies
+        r = shared_copies.report(real, args.exchange, args.rate, args.copies, args.control)
+        report = {"command": "pair", **_provenance(real.spec), **r}
+        _write(Path(args.out_dir), "pair", report, shared_copies.markdown(real.name, r) + f"\n{BOUNDARY}\n")
+        b = r["balance"]
+        print(json.dumps({**{k: b.get(k) for k in ("status", "growth_rate", "onset_rate", "quadratic")},
+                          "splits": [{"split": x["split"], "onset": x["onset"], "jump": y.get("jump"), "last_rate": y.get("last_rate"),
+                                      "states": [[z["size"], "stable" if z["stable"] else "unstable"] for z in y["states"]]}
+                                     for x, y in zip(b.get("splits", []), r.get("branches", []))],
+                          "from_the_equal_state": {k: r.get("from_the_equal_state", {}).get(k) for k in ("endpoint", "size", "groups")}},
+                         indent=2))
+        return 0
     r = shared_state.report(real, args.exchange, args.rate, args.control)
     report = {"command": "pair", **_provenance(real.spec), **r}
     _write(Path(args.out_dir), "pair", report, shared_state.markdown(real.name, r) + f"\n{BOUNDARY}\n")
@@ -1463,10 +1479,12 @@ def add_parser(sub) -> None:
     p.add_argument("--size", type=int, default=None, help="Population scale N for the exact mean time of the chain.")
     p.set_defaults(func=cmd_escape)
     p = msub.add_parser("pair", help="Two copies exchanging one variable: whether they settle apart, and the part "
-                                     "of the limit held by their shared state (free pair and shared state held).")
+                                     "of the limit held by their shared state (free pair and shared state held). "
+                                     "With --copies N: how N copies that all exchange it split, continuously or by a jump.")
     common(p)
-    p.add_argument("--exchange", required=True, help="Variable the two copies exchange.")
-    p.add_argument("--rate", type=float, required=True, help="Exchange rate k.")
+    p.add_argument("--exchange", required=True, help="Variable the copies exchange.")
+    p.add_argument("--rate", type=float, required=True, help="Exchange rate k between any two copies.")
+    p.add_argument("--copies", type=int, default=2, help="Number of identical copies, each exchanging with every other (default 2).")
     p.add_argument("--control", type=float, default=None, help="Value of the control parameter (default: the file's).")
     p.set_defaults(func=cmd_pair)
     p = msub.add_parser("dynamics", help="Chaotic loss of the initial state (predictability law) and blow-up in "
