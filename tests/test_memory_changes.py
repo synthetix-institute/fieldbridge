@@ -241,3 +241,20 @@ def test_a_derivation_that_does_not_resolve_is_not_a_step():
     assert ch.compare(base, late) == ([], {}) and ch.compare(late, base) == ([], {})
     assert ch.compare(late, done) == ([], {"threshold-write": ["oscillation", "single stable state"]})
     assert ch.compare(base, done)[0] == ["symmetric-write"]
+
+
+def test_a_cusp_that_joins_unstable_states_is_not_a_write():
+    """At the published parameters of the epidemic model two unstable states leave the symmetric one at tau = 0.0729 in a
+    pitchfork: the common infection of the two populations grows there at the rate 0.355. It is reported, not accepted."""
+    import numpy as np
+    import pytest
+    from fieldbridge.memory import analysis, construct, spec
+    real = spec.load(ROOT / "examples" / "changes" / "two_population_sis.json")
+    fold = analysis.locate_writes(real, np.random.default_rng(0), n_starts=24)[0]
+    assert fold["v"] == pytest.approx(0.0106, abs=1e-4)
+    nf = analysis.normal_form(real, fold["q"], "tau", fold["v"])
+    out = construct.cancel_asymmetry(real, nf, "d_1")
+    assert not out["success"]
+    loose = out["cusp_of_unstable_states"]
+    assert loose["tau"] == pytest.approx(0.07285, abs=1e-4) and loose["growing_rate"] == pytest.approx(0.355, abs=2e-3)
+    assert "unstable" in out["bound_note"]

@@ -291,7 +291,10 @@ def cancel_asymmetry(real: Realization, nf: Dict, second: str) -> Dict[str, obje
     ignored, so that a cusp beyond a bound is reported whatever the start at the write point converges to.
 
     Where the fold reaches a cusp in both directions of the second parameter, the cusp nearer its starting value is
-    the one returned (_follow_fold states the rule)."""
+    the one returned (_follow_fold states the rule).
+
+    A cusp at which another direction of the state grows joins unstable states and writes nothing. It is not returned:
+    it is reported under cusp_of_unstable_states, with the rate of that direction."""
     from scipy.optimize import least_squares, root
     param = nf["param"]
     q0 = np.asarray(nf["state"], float)
@@ -357,6 +360,15 @@ def cancel_asymmetry(real: Realization, nf: Dict, second: str) -> Dict[str, obje
                                                                              <= hi else param)})
                     ok = False
                 if ok:
+                    J = an.jacobian(real, sol.x[:n], {param: sol.x[n], second: sol.x[n + 1]})
+                    ev = np.linalg.eigvals(J)
+                    others = np.delete(ev, int(np.argmin(np.abs(ev)))).real
+                    if others.size and others.max() > 1e-6 * (1.0 + np.abs(J).max()):
+                        out.setdefault("cusp_of_unstable_states", {param: float(sol.x[n]), second: float(sol.x[n + 1]),
+                                                                   "state": sol.x[:n].tolist(),
+                                                                   "growing_rate": float(others.max())})
+                        ok = False
+                if ok:
                     return sol.x
         return None
 
@@ -373,8 +385,11 @@ def cancel_asymmetry(real: Realization, nf: Dict, second: str) -> Dict[str, obje
             if past is not None:
                 refine(starts_from(past))
     if x is None:
-        beyond = out.get("cusp_beyond_bound")
-        if beyond:
+        beyond, loose = out.get("cusp_beyond_bound"), out.get("cusp_of_unstable_states")
+        if loose:
+            out["bound_note"] = (f"the cusp {second} = {loose[second]:.4g}, {param} = {loose[param]:.4g} joins unstable "
+                                 f"states: another direction grows there at the rate {loose['growing_rate']:.3g}")
+        elif beyond:
             out["bound_note"] = (f"the cusp {second} = {beyond[second]:.4g}, {param} = {beyond[param]:.4g} lies "
                                  f"beyond the bound {beyond['bound']}")
         elif stops:
