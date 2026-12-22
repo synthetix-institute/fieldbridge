@@ -23,9 +23,10 @@ measured, written in one short file. From the equations FieldBridge calculates
 - if a model does not reduce to that equation, at which step the derivation stops and which property of the model is responsible.
 
 The equations are ordinary or stochastic differential equations for a finite number of variables. Fields in space are
-treated in two cases: how fast a pattern written into a conserved or a non-conserved field is lost (`memory field`), and
-the length at which a growing one-dimensional body with reaction–diffusion equations leaves its uniform state
-(`heredity`). Which pattern forms, and whether it is stable in two dimensions, is not calculated.
+treated in three cases: where a uniform state of reaction–diffusion equations becomes unstable and whether stripes or
+hexagons replace it (`patterns onset`), how fast a pattern written into a conserved or a non-conserved field is lost
+(`memory field`), and the length at which a growing one-dimensional body leaves its uniform state (`heredity`).
+Flows, transport that depends on the fields, and moving or irregular patterns are not calculated.
 
 For example, two genes that repress each other form a switch with two stable states. One command calculates its
 properties from the two rate equations:
@@ -108,6 +109,7 @@ Other families of commands treat questions beyond the storage of states:
 | Which functions of its past input can a driven system represent? | `computation` | [Computation 1](docs/tutorial/29_computation_capacity.md) |
 | Does a growing and dividing body pass its order to its daughters? | `heredity` | [Inheritance through a threshold](docs/tutorial/31_heredity_threshold.md) |
 | When does a population synchronize, and does it follow a weak bias when it decides? | `decision` | [Collective decisions](docs/tutorial/32_decision_population.md) |
+| At which parameter value does a uniform medium form a pattern, gradually or by a jump, and of stripes or hexagons? | `patterns` | [The onset of a pattern](docs/tutorial/44_patterns_onset.md) |
 | Which quantum systems rotate at a single frequency, and which term prevents it in the others? | `quantum` | [Spins and other carriers](docs/tutorial/24_spin_language.md) |
 
 All commands are listed [below](#commands).
@@ -307,6 +309,7 @@ with the source of its equations.
 | Functions of an input history that a driven body represents | `computation predict`, `computation card`, `computation survey` | Local linear decay, response rank and delay profile; sampled symmetry tests; numerical capacities over specified degrees and delays, at a stated amplitude and measurement noise ([tutorial](docs/tutorial/29_computation_capacity.md)) |
 | Inheritance of an order through growth and division | `heredity predict`, `heredity card`, `heredity survey` | The threshold along the size and its reduction; the dip, the gain of the order over a generation and whether division moves the threshold; the probability P = Φ(φ_c/σ_c) that a daughter keeps its parent's sign, and with `--simulate` lineages of the full body against it ([tutorial](docs/tutorial/31_heredity_threshold.md)) |
 | Collective decisions of a population | `decision predict`, `decision card`, `decision survey` | The onset of synchrony from the reduction of limit-cycle units to the density of their frequencies and their coupling function; the probability that a swept population follows a weak bias, P = Φ(π^(1/4) h_s h / (D_s^(1/2) (ar)^(1/4))) with D_s ∝ 1/N, along the actual passage, or set by the sample of a diverse population; the window of passage times after a step; with `--simulate` full units or replicas against them ([tutorial](docs/tutorial/32_decision_population.md)) |
+| The onset of a pattern in a uniform medium | `patterns onset`, `patterns survey` | For reaction–diffusion equations and other local equations with linear transport: the parameter value and the wavelength of the first instability, or the oscillation or wave that comes first; whether stripes grow from zero or appear by a jump; the parameter ranges in which stripes and hexagons are stable; the onset on an interval of a given length; with `--simulate`, integrations of the equations in two dimensions ([tutorial](docs/tutorial/44_patterns_onset.md)) |
 | The quantum write on an open carrier | `quantum write` | A parametric oscillator swept through its threshold with a bias: the probability of the favoured state against the law with the vacuum as the seed, or the balance of its two shallow wells |
 | Photon storage behind a transmon | `quantum network` | Open networks of resonators and multilevel systems with exchange couplings switched in time, the loss of every element, and single photons or coherent pulses that arrive and leave through transmission lines; the photons in the output mode and the excitations each loss removes ([tutorial](docs/tutorial/41_quantum_network.md), [example](examples/quantum/network/transmon_storage.json)) |
 | Quantum mechanisms on different carriers | `quantum detach`, `quantum attach`, `quantum codiscover`, `quantum closure` | The Bloch rotation on spins, atoms in two wells, exchange chains and Cooper pairs, or the term that obstructs it; the closure rule as a construction, with the terms whose removal restores one rotation and the spread of the signal they cause ([tutorial](docs/tutorial/24_spin_language.md)) |
@@ -438,7 +441,8 @@ different fields and the return to a turning point of a slow drive), and the
 return of an output to its set point after a step of an input, the functions of an
 input history that a driven body represents, the quantum write of a parametric
 oscillator swept through its threshold, the inheritance of an order by daughters
-born below a critical size, and the collective decisions of populations. Further reading paths cover the construction from specified
+born below a critical size, the collective decisions of populations, and the
+onset of a pattern in a uniform medium. Further reading paths cover the construction from specified
 equations (an Itô correction, an interacting spin), paper collections, and the
 evaluation of the code. Worked calculations include an input, the expected
 output, a change to try, and the functions and tests responsible for the
@@ -481,6 +485,7 @@ standalone.
 | [regulation/](fieldbridge/regulation/) | Return to a set point: static gains, clamps, integrators, step responses and certificates |
 | [heredity/](fieldbridge/heredity/) | Inheritance through a threshold: bodies that grow and divide (equations, fields on cells, elastic chains), the threshold and its reduction, the law and lineages |
 | [decision/](fieldbridge/decision/) | Collective decisions of populations: limit-cycle units reduced to phases (the onset and growth of synchrony), collectives with a noise that falls as 1/N and diverse units (the swept write and the frozen bias of a sample), the passage from a seed after a step |
+| [patterns/](fieldbridge/patterns/) | The onset of a pattern in space: growth rates of a uniform state, amplitude equations, stripes and hexagons of finite amplitude and their stability, time integration in two dimensions |
 | [computation/](fieldbridge/computation/) | Computation by a driven body: specifications (equations or networks of springs), local linear response and symmetry, grid/quadrature capacities from the driven Markov chain, the capacity estimator |
 | [core/](fieldbridge/core/) | Provenance and writing of reports for the families added after memory and quantum; the list of module families mounted on the command line |
 | [site_registry.py](fieldbridge/site_registry.py), [site_data.py](fieldbridge/site_data.py), [web/](fieldbridge/web/) | The web page: realizations, the checked changes between them, and the browser engines |

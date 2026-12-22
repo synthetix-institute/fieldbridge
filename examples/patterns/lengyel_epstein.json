@@ -1,0 +1,44 @@
+{
+  "schema": "fieldbridge-patterns/1",
+  "name": "Lengyel-Epstein model",
+  "field": "chemical patterns",
+  "question": "Below which value of b does the uniform chlorite-iodide-malonic acid reaction form a pattern, and which one?",
+  "fields": {
+    "variables": [
+      "u",
+      "v"
+    ],
+    "reaction": {
+      "u": "a - u - 4*u*v/(1 + u**2)",
+      "v": "s*b*(u - u*v/(1 + u**2))"
+    },
+    "transport": {
+      "u": "lap*u",
+      "v": "s*d*lap*v"
+    },
+    "uniform": {
+      "u": "a/5",
+      "v": "1 + a**2/25"
+    }
+  },
+  "parameters": {
+    "a": 10.0,
+    "b": 0.2,
+    "d": 1.07,
+    "s": 20.0
+  },
+  "control": {
+    "name": "b",
+    "range": [
+      0.1,
+      0.6
+    ]
+  },
+  "assumptions": [
+    "The feeds a and b are constant in space.",
+    "The medium is a thin layer, treated as two-dimensional."
+  ],
+  "provenance": {
+    "model": "I. Lengyel and I. R. Epstein, Science 251, 650 (1991), in the dimensionless form with the ratio d of the diffusion coefficients and the factor s of the complexing agent."
+  }
+}
