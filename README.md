@@ -22,6 +22,11 @@ measured, written in one short file. From the equations FieldBridge calculates
   applies to the other;
 - if a model does not reduce to that equation, at which step the derivation stops and which property of the model is responsible.
 
+The equations are ordinary or stochastic differential equations for a finite number of variables. Fields in space are
+treated in two cases: how fast a pattern written into a conserved or a non-conserved field is lost (`memory field`), and
+the length at which a growing one-dimensional body with reaction–diffusion equations leaves its uniform state
+(`heredity`). Which pattern forms, and whether it is stable in two dimensions, is not calculated.
+
 For example, two genes that repress each other form a switch with two stable states. One command calculates its
 properties from the two rate equations:
 
