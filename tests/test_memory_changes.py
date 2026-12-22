@@ -162,3 +162,82 @@ def test_the_changes_command_with_a_donor(tmp_path):
     kinds = {r["kind"] for r in report["singles"]}
     assert kinds == {"remove", "add"}
     assert any(r["what"] == "remove '- x**3' from dx/dt" for r in report["rejected"])
+
+
+# ------------------------------------------------------------------------------------------------ the epidemic of
+# two populations: every fold is found whatever the seed, and a second parameter keeps its sign
+SIS = json.loads((ROOT / "examples/changes/two_population_sis.json").read_text(encoding="utf-8"))
+
+
+def test_the_folds_of_the_epidemic_do_not_depend_on_the_seed():
+    """Folds that bound a stable state, from F = 0 and det J = 0 solved from a grid of starts outside FieldBridge."""
+    import numpy as np
+    from fieldbridge.memory import analysis as an, spec as mspec
+    expected = {"tau": [0.0106, 0.0177, 0.0177, 0.0379, 0.0379], "beta": [3.5676, 3.7328, 3.7328, 4.3509, 4.3509]}
+    for name, folds in expected.items():
+        spec = dict(SIS)
+        if name != "tau":
+            v = SIS["parameters"][name]
+            spec["control"] = {"name": name, "range": [v / 4, 4 * v]}
+        real = mspec.load(spec)
+        for seed in (1, 3):   # two seeds with which the random starts alone find no write point along tau
+            found = [e["v"] for e in an.locate_writes(real, np.random.default_rng(seed), n_starts=24)]
+            assert len(found) == len(folds) and np.allclose(found, folds, atol=2e-3 * max(folds)), (name, seed, found)
+
+
+def test_the_flow_is_followed_from_a_saddle_and_not_from_a_focus():
+    import numpy as np
+    from fieldbridge.memory import analysis as an, spec as mspec
+    real = mspec.load(plain_pitchfork())
+    ends = sorted(float(q[0]) for q in an.descend_from(real, [np.zeros(1)], {"eps": 1.0}))
+    assert np.allclose(ends, [-1.0, 1.0], atol=1e-6)
+    hopf = mspec.load(dict(HOPF, parameters=dict(HOPF["parameters"])))
+    assert an.descend_from(hopf, [np.zeros(hopf.carrier.dim)], {hopf.control: 1.0}) == []
+
+
+def test_every_model_is_judged_with_the_same_second_parameters_and_their_signs():
+    spec = {"parameters": {"a": 2.0, "b": -1.0, "c": 0.0, "d": 3.0, "e": 0.5}, "material": ["d"],
+            "bounds": {"d": [1, 5]}, "control": {"name": "e", "range": [-1.0, 1.0]}}
+    c = ch.comparable(spec)
+    assert c["material"] == ["d", "a", "b", "c"]
+    # a zero parameter and a control whose range crosses zero have no sign to keep; declared bounds stay as they are
+    assert c["bounds"] == {"d": [1, 5], "a": [0, None], "b": [None, 0]}
+    assert ch.comparable(c) == c and "a" not in spec["bounds"]
+
+
+def test_a_range_is_extended_only_within_the_declared_bounds():
+    ranges = {w: s["control"]["range"] for k, w, s in ch.single_changes(SIS, kinds=("range",), check_bounded=False)}
+    assert sorted(ranges.values()) == [[0.0, 1.1], [0.1, 1.1]]
+
+
+def test_the_epidemic_reaches_the_symmetric_write_at_positive_rates(monkeypatch):
+    """Cusps solved outside FieldBridge from F = 0, det J = 0 and a vanishing quadratic term. Two folds meet at a cusp,
+    so either leads to it; where the first fold leads to none, the next one is tried."""
+    import numpy as np
+    from fieldbridge.memory import codiscovery as cd, spec as mspec
+
+    def derive(control):
+        spec = dict(ch.comparable(dict(SIS, control=control)), material=["h_2"])
+        row = cd.derive_symmetric_write(mspec.load(spec), np.random.default_rng(0), check_law=False)
+        assert row["status"] == "reached after unfolding"
+        step = {x["letter"]: x for x in reversed(row["steps"])}   # the first step of each letter
+        return step["R"]["value"], step["U"]["cusp"]
+
+    _, cusp = derive(SIS["control"])
+    assert abs(cusp["tau"] - 0.04997) < 1e-4 and abs(cusp["h_2"] - 0.79195) < 1e-4
+    cancel = cd.cancel_asymmetry
+    monkeypatch.setattr(cd, "cancel_asymmetry", lambda real, nf, second: (
+        {"success": False} if nf["value"] < 5 else cancel(real, nf, second)))
+    v = SIS["parameters"]["d_4"]
+    fold, cusp = derive({"name": "d_4", "range": [v / 4, 4 * v]})
+    assert abs(fold - 8.4425) < 1e-3
+    assert abs(cusp["d_4"] - 15.9493) < 1e-2 and abs(cusp["h_2"] - 0.66928) < 1e-4
+
+
+def test_a_derivation_that_does_not_resolve_is_not_a_step():
+    base = ((), (("symmetric-write", "no write point"), ("threshold-write", "oscillation")))
+    late = ((), (("symmetric-write", "not derived"), ("threshold-write", "oscillation")))
+    done = (("symmetric-write",), (("threshold-write", "single stable state"),))
+    assert ch.compare(base, late) == ([], {}) and ch.compare(late, base) == ([], {})
+    assert ch.compare(late, done) == ([], {"threshold-write": ["oscillation", "single stable state"]})
+    assert ch.compare(base, done)[0] == ["symmetric-write"]

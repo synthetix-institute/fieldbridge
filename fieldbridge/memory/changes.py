@@ -13,6 +13,12 @@ specifications:
             model's own variables, with the donor's parameters set to one and a new coefficient g_add (only when a
             donor is given).
 
+Every model, the supplied one included, is judged with the same set of second parameters: all its parameters except
+the control, the declared material parameters first. A second parameter keeps the sign it has in the supplied model
+unless the specification declares other bounds for it, as a control swept from a quarter to four times its value
+does: a cusp at a negative infection rate is not a write of the epidemic. A cusp that is left out for this reason is
+named in the obstruction. A range is extended only within the declared bounds of the control.
+
 A changed model whose trajectories run away from large starts is discarded: the change removed the saturation and
 there is no stable state to write. Every other changed model is judged by the symmetric-write and threshold-write
 derivations (codiscovery), each in a child process of its own under a wall-clock limit: an exception raised inside a
@@ -115,6 +121,31 @@ def join_terms(terms: Sequence[str]) -> str:
     return out or "0"
 
 
+# ------------------------------------------------------------------------------------------------ comparable models
+def comparable(spec: Dict) -> Dict:
+    """The specification as it is judged: every parameter except the control is a second parameter (the declared ones
+    first), and a parameter without declared bounds keeps its sign. The control keeps its sign when its range does."""
+    params = {k: float(v) for k, v in (spec.get("parameters") or {}).items()}
+    ctrl = spec.get("control") if isinstance(spec.get("control"), dict) else {}
+    name = ctrl.get("name")
+    declared = [m for m in spec.get("material") or () if m != name]
+    bounds = dict(spec.get("bounds") or {})
+    for p, v in params.items():
+        if p in bounds:
+            continue
+        ends = [v] + ([float(x) for x in ctrl["range"]] if p == name and isinstance(ctrl.get("range"), list) else [])
+        if min(ends) >= 0 and max(ends) > 0:
+            bounds[p] = [0, None]
+        elif max(ends) <= 0 and min(ends) < 0:
+            bounds[p] = [None, 0]
+    out = dict(spec)
+    if name:
+        out["material"] = declared + [p for p in params if p != name and p not in declared]
+    if bounds:
+        out["bounds"] = bounds
+    return out
+
+
 # ------------------------------------------------------------------------------------------------ boundedness
 def bounded(spec: Dict, radius: float = 4.0, directions: int = 32, horizon: float = 20.0, max_steps: int = 4000,
             seed: int = 0) -> Tuple[bool, str]:
@@ -196,7 +227,11 @@ def single_changes(spec: Dict, kinds: Sequence[str] = KINDS, rejected: Optional[
     if "range" in kinds and ctrl and isinstance(ctrl.get("range"), list) and len(ctrl["range"]) == 2:
         lo, hi = float(ctrl["range"][0]), float(ctrl["range"][1])
         w = 10 * abs(hi - lo)
+        low, high = ((spec.get("bounds") or {}).get(ctrl["name"]) or (None, None))
         for label, (a, b) in (("wider", (lo - w, hi + w)), ("above", (hi, hi + w)), ("below", (lo - w, lo))):
+            a, b = a if low is None else max(a, float(low)), b if high is None else min(b, float(high))
+            if b - a <= 0 or (a, b) == (lo, hi):
+                continue   # nothing of the extension lies within the declared bounds
             s = dict(spec)
             s["control"] = {"name": ctrl["name"], "range": [a, b]}
             out.append(("range", f"range of {ctrl['name']} {label}: [{a:.4g}, {b:.4g}]", s))
@@ -273,7 +308,9 @@ def _row(status: str, obstruction: str, seconds: float) -> Dict[str, object]:
 def judge(spec: Dict, budget: int = 60, seed: int = 0, isolate: bool = True) -> Dict[str, Dict[str, object]]:
     """The symmetric-write and threshold-write derivations of a specification, without the law constants. With
     `isolate` (the default) each derivation runs in a child process of its own and is stopped after `budget` seconds
-    of wall-clock time; without it the derivations run in this process with no time limit."""
+    of wall-clock time; without it the derivations run in this process with no time limit. The specification is judged
+    as `comparable` returns it."""
+    spec = comparable(spec)
     if not isolate:
         from . import codiscovery as cd
         import time
@@ -316,6 +353,16 @@ def outcome(judged: Dict[str, Dict[str, object]]) -> Tuple[Tuple[str, ...], Tupl
     return reached, classes
 
 
+def compare(base, key) -> Tuple[List[str], Dict[str, List[str]]]:
+    """(writes the changed model reaches and the supplied one does not, {target: [class before, class after]}): a change
+    is a step when either is not empty. A derivation that did not resolve, before or after, decides nothing."""
+    before, after = dict(base[1]), dict(key[1])
+    reached = sorted(t for t in set(key[0]) - set(base[0]) if before.get(t) not in UNDECIDED)
+    changed = {t: [before[t], k] for t, k in after.items()
+               if t in before and k != before[t] and k not in UNDECIDED and before[t] not in UNDECIDED}
+    return reached, changed
+
+
 def closes(key, known: Sequence) -> Tuple[bool, str]:
     """Whether the outcome of a pair is contained in the outcomes of the model and of its single changes."""
     r_c, c_c = key
@@ -350,9 +397,7 @@ def changes(spec: Dict, budget: int = 60, seed: int = 0, pairs: bool = False, fi
     for kind, what, s in singles:
         j = judge(s, budget, seed, isolate)
         k = outcome(j)
-        reached = sorted(set(k[0]) - set(key0[0]))
-        changed = {t: [dict(key0[1]).get(t), dict(k[1]).get(t)] for t in dict(k[1])
-                   if t in dict(key0[1]) and dict(k[1])[t] != dict(key0[1])[t]}
+        reached, changed = compare(key0, k)
         rows.append({"kind": kind, "what": what, "judged": j, "reaches": reached, "changed": changed,
                      "step": bool(reached or changed), "spec": s})
         if progress:

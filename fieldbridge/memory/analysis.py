@@ -1172,8 +1172,31 @@ def _bisect_loss(real, param, q, va, vb, nu, scale, iters: int = 40):
     return {"type": "loses stability", "v": 0.5 * (va + vb), "q": qa.tolist()}
 
 
+def descend_from(real: Realization, states: Sequence[np.ndarray], over: Dict) -> List[np.ndarray]:
+    """The zeros in which the flow settles when it leaves unstable states along their real growing directions, on both
+    sides of each. A direction of a growing oscillation (a complex pair) is left out: it leads to a limit cycle."""
+    size, starts = 1e-2 * base_length(real), []
+    for q in states:
+        lam, vecs = np.linalg.eig(jacobian(real, q, over))
+        scale = max(1e-300, float(np.max(np.abs(lam))))
+        for i in np.flatnonzero((lam.real > 1e-6 * scale) & (np.abs(lam.imag) <= 1e-9 * scale)):
+            v = np.real(vecs[:, i])
+            v = v / max(float(np.linalg.norm(v)), 1e-300)
+            starts += [real.carrier.wrap(q + s * size * v) for s in (1.0, -1.0)]
+    if not starts:
+        return []
+    with np.errstate(over="ignore", invalid="ignore"):
+        ends, speed = relax(real, np.array(starts), over)
+    out: List[np.ndarray] = []
+    for q in ends[speed < 1e-4]:
+        z, ok = newton(real, q, over)
+        if ok and not any(real.carrier.distance(z, s) < _merge_tol(real) for s in out):
+            out.append(z)
+    return out
+
+
 def locate_writes(real: Realization, rng, param: Optional[str] = None, values: Optional[Sequence[float]] = None,
-                  n_starts: int = 24) -> List[Dict[str, object]]:
+                  n_starts: int = 24, descend: bool = True) -> List[Dict[str, object]]:
     """Every value of the parameter at which a stable state loses stability or appears (tracked forward
     and backward between neighbouring scan values).
 
@@ -1187,10 +1210,20 @@ def locate_writes(real: Realization, rng, param: Optional[str] = None, values: O
     followed into the other interval at its scan value. At a scan value where no stable state is held after that and
     Newton converged from none of the starts, the starts are relaxed along the flow (relax), and the states they
     settle in are followed in both directions. Where Newton reaches an unstable state, as the focus inside a limit
-    cycle, the starts are not relaxed: on a limit cycle the relaxation does not settle and runs to its end. Neither
-    step draws random numbers, so the generator is left in the state in which the random starts leave it. The write
-    points the two steps add are appended to those found from the random starts, which are kept where both give the
-    same write point."""
+    cycle, the starts are not relaxed: on a limit cycle the relaxation does not settle and runs to its end.
+
+    Newton does not prefer stable states. In an epidemic of two populations (scale 0.5) the stable infected states lie
+    at 0.57 to 0.7, and most starts converge to the unstable states between them, so that the folds were found with 4
+    of 10 seeds. With descend, the flow is therefore followed from each unstable state with a real growing direction
+    (a saddle or an unstable node), started on both sides of the state along that direction; it settles in the stable
+    states whose basins meet there, and their branches are followed like the others. The same is done at the supplied
+    value of the parameter, because states that exist only between two scan values are otherwise not seen: the states
+    of that epidemic with one infected population exist in a narrow window of its rates. None of these steps draws
+    random numbers, so the generator is left in the state in which the random starts leave it. The write
+    points these steps add are appended to those found from the random starts, which are kept where both give the
+    same write point. A state in a separate well, joined to the others by no unstable state that Newton reaches, is still
+    found only from a random start: the phase qubit has one at 17.2 on a carrier of scale 15, seen with two of three
+    seeds."""
     param = param or real.control
     if values is None:
         values = np.linspace(*real.control_range, 7)
@@ -1242,6 +1275,7 @@ def locate_writes(real: Realization, rng, param: Optional[str] = None, values: O
     added: List[Dict[str, object]] = []
     starts_at: Dict[int, List[np.ndarray]] = {j: [] for j in range(last + 1)}
     zero_at = [False] * (last + 1)
+    unstable: Dict[int, List[np.ndarray]] = {j: [] for j in range(last + 1)}
     reached, found = [], []
     for i in range(last):
         for j, d in ((i, 1), (i + 1, -1)):
@@ -1256,6 +1290,9 @@ def locate_writes(real: Realization, rng, param: Optional[str] = None, values: O
                         events.append(ev)
                     else:
                         reached.append((j + d, d, end))
+                elif n_unstable(k) and not any(real.carrier.distance(_canon(real, q), _canon(real, s)) < tol
+                                               for s in unstable[j]):
+                    unstable[j].append(q)
     # the continuation of the branches held: a state reached at values[j] moving in direction d has its branch toward
     # values[j - d] followed already and goes on toward values[j + d]; a state found from the starts toward
     # values[j + d] goes toward values[j - d] too
@@ -1275,6 +1312,31 @@ def locate_writes(real: Realization, rng, param: Optional[str] = None, values: O
             if ok:
                 queue += [(j, d, qn) for d in (1, -1) if 0 <= j + d <= last]
         run(queue)
+    if descend:
+        for j in range(last + 1):
+            for q in descend_from(real, unstable[j], {param: values[j]}):
+                queue += [(j, d, q) for d in (1, -1) if 0 <= j + d <= last]
+            run(queue)
+        # the supplied value of the parameter, where it lies between two scan values
+        v = float(real.params.get(param, np.nan))
+        gaps = [i for i in range(last) if min(values[i], values[i + 1]) < v < max(values[i], values[i + 1])]
+        if gaps:
+            i, over = gaps[0], {param: v}
+            with np.errstate(over="ignore", invalid="ignore"):
+                zeros = zeros_from(real, np.concatenate(starts_at[i] + starts_at[i + 1]), over)
+            states = [q for q, k in zeros if stable(q, k)]
+            for q in descend_from(real, [q for q, k in zeros if n_unstable(k)], over):
+                if stable(q, kappa_spectrum(real, q, over)) \
+                        and not any(real.carrier.distance(_canon(real, q), _canon(real, s)) < tol for s in states):
+                    states.append(q)
+            for q in states:
+                for j, d in ((i + 1, 1), (i, -1)):
+                    branch, ev = track(real, param, q, v, values[j])
+                    if ev is not None:
+                        added.append(ev)
+                    else:
+                        reach(j, d, np.asarray(branch[-1]["q"], float), queue)
+            run(queue)
     out: List[Dict[str, object]] = []
     for group in (events, added):
         for ev in sorted(group, key=lambda e: e["v"]):

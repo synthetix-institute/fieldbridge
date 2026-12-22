@@ -373,7 +373,7 @@ def cmd_changes(args) -> int:
         d.mkdir(parents=True, exist_ok=True)
         rows = [r for r in res["singles"] if r["step"]] + [p for p in res.get("pairs", []) if not p["closes"]]
         for i, r in enumerate(rows):
-            (d / f"change_{i:03d}.json").write_text(json.dumps(r["spec"], indent=2) + "\n", encoding="utf-8")
+            (d / f"change_{i:03d}.json").write_text(json.dumps(changes.comparable(r["spec"]), indent=2) + "\n", encoding="utf-8")
     for r in res["singles"]:
         r.pop("spec", None)
     for p in res.get("pairs", []):

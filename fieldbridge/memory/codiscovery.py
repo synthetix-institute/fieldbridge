@@ -397,7 +397,25 @@ def derive_symmetric_write(real: Realization, rng, check_law: bool = True, n_tra
                              **{k: sym[k] for k in ("permutation", "signs", "order")},
                              "along_sweep": symmetry_along_sweep(real, rng, pick, np.asarray(pick["mode"]))})
     else:
-        first = nfs[0]
+        # every one-sided write is tried in the order of the control, until a second parameter reaches a cusp from one:
+        # the first fold of a model need not have one where a later fold does
+        folds = [nf for nf in nfs if (nf["obstruction"]["asymmetric"] or nf["obstruction"]["biased"])
+                 and not nf.get("hopf")]
+        unfolded, bound_notes, first = None, [], nfs[0]
+        for fold in folds:
+            for second in real.material:
+                with np.errstate(all="ignore"):
+                    try:
+                        c = cancel_asymmetry(real, fold, second)
+                    except np.linalg.LinAlgError:
+                        continue
+                if c.get("bound_note") and c["bound_note"] not in bound_notes:
+                    bound_notes.append(c["bound_note"])
+                if c.get("success") and c.get("obstruction_along_sweep", {}).get("realizes_generator"):
+                    unfolded, first = c, fold
+                    break
+            if unfolded is not None:
+                break
         steps.append({"letter": "R", "value": float(first["value"]), "kind": first["kind"].split(":")[0],
                       **_reduction(real, first),
                       **({"a2": first["a2"], "a3": first["a3"]} if not first.get("hopf") else
@@ -410,21 +428,6 @@ def derive_symmetric_write(real: Realization, rng, check_law: bool = True, n_tra
                 steps.insert(0, {"letter": "S", "meaning": describe_symmetry(real, sym),
                                  **{k: sym[k] for k in ("permutation", "signs", "order")},
                                  "along_sweep": symmetry_along_sweep(real, rng, first, np.asarray(first["mode"]))})
-        fold = next((nf for nf in nfs if (nf["obstruction"]["asymmetric"] or nf["obstruction"]["biased"])
-                     and not nf.get("hopf")), None)
-        unfolded, bound_notes = None, []
-        if fold is not None:
-            for second in real.material:
-                with np.errstate(all="ignore"):
-                    try:
-                        c = cancel_asymmetry(real, fold, second)
-                    except np.linalg.LinAlgError:
-                        continue
-                if c.get("bound_note"):
-                    bound_notes.append(c["bound_note"])
-                if c.get("success") and c.get("obstruction_along_sweep", {}).get("realizes_generator"):
-                    unfolded = c
-                    break
         if unfolded is None:
             ob = nfs[0]["obstruction"]
             short = None
@@ -436,7 +439,7 @@ def derive_symmetric_write(real: Realization, rng, check_law: bool = True, n_tra
                 reason, short = _vanishing_cubic(nfs[0])
             elif ob.get("subcritical"):
                 reason = "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)"
-            elif fold is not None:
+            elif folds:
                 reason = ("one-sided write (fold) and no material parameter reaches a cusp with a supercritical "
                           "sweep" + "".join(f"; {note}" for note in bound_notes))
             else:
