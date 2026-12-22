@@ -1,8 +1,8 @@
 # FieldBridge
 
-**A computational workbench for discovering and deriving physical mechanisms across scientific fields.**
+**FieldBridge calculates what the equations of a model can do, identifies models from other fields that work by the same mechanism, and shows what is missing when a mechanism does not carry over.**
 
-[Demonstration](#demonstration) · [Tutorial](docs/tutorial/index.md) · [Mechanisms and their sources](docs/mechanisms.md) · [Catalog of materials](docs/materials.md) · [Contributing](CONTRIBUTING.md) · [Data model](docs/DATA_MODEL.md)
+[What it does](#what-it-does) · [Discoveries](#how-it-helps-with-discoveries) · [Where to start](#where-to-start) · [Installation](#installation) · [Demonstration](#demonstration) · [Tutorial](docs/tutorial/index.md) · [Mechanisms and their sources](docs/mechanisms.md) · [Catalog of materials](docs/materials.md) · [Contributing](CONTRIBUTING.md)
 
 > **Paper.** V. A. Baulin, A. Cook and S. Rahman, *Constructing physical mechanisms with artificial intelligence*, [arXiv:2611.31653](https://arxiv.org/abs/2611.31653) (2026). Please cite it when using FieldBridge ([BibTeX](#citation)).
 >
@@ -10,99 +10,102 @@
 
 ![FieldBridge: Scientific Mechanism Translation](docs/assets/fieldbridge-hero.svg)
 
-Different fields often study the same physical mechanism in different notation. A single-mode laser at threshold in quantum optics, a genetic toggle switch and a ring of four repressing genes in synthetic biology all reduce to the same pitchfork normal form; oscillators from electronics, neuroscience and superconductivity reduce to the same equation of phase locking.
+## What it does
 
-FieldBridge automates this cross-field translation:
-1. **Derivation Chains:** Derives one target mechanism in models from different fields as a sequence of verified transformations, and tests with field-independent invariants whether the end points agree.
-2. **Obstruction Identification:** When two models fail to reach the same behavior, FieldBridge identifies the exact mathematical obstruction (such as a broken symmetry, a Hopf bifurcation, or missing feedback).
-3. **Material Memory Cards:** For a system of governing equations, it computes a memory card: the stable states, write thresholds, writing protocols, and the law by which a stored state is lost.
-4. **Return to a Set Point:** For a model with an input that is stepped and an output that is measured, it finds the integrator that returns the output exactly, or the fraction of the step that remains, and writes a certificate that a reader can check without repeating the search.
-5. **Computation by a Driven Body:** For a model driven by an input and measured through a few observables, it calculates the decay, rank and delay profile of the equilibrium linear response and tests for symmetry. Global forgetting of initial states requires a separate argument. For one or two state variables, grid/quadrature calculations estimate capacities over specified degrees and delays at the stated input amplitude and measurement noise.
-6. **Inheritance Through a Threshold:** For a body whose order exists only above a critical size and that grows and divides, it finds the threshold and its pitchfork, checks whether division leaves the threshold in place and whether the order survives a generation without noise, and gives the probability that a daughter keeps its parent's sign, against lineages of the full body.
-7. **Collective Decisions of Populations:** For a population of units it computes, from their equations, the coupling at which limit-cycle units synchronize and the growth rate of synchrony; the probability that a population swept through its collective threshold follows a weak bias, for N units and a sweep rate, and when the composition of a random sample sets the outcome instead; and the window of times in which a population leaves a state that a step has made unstable.
+The input is a model: its equations, the parameter an experiment can change, the noise and the quantity that is
+measured, written in one short file. From the equations FieldBridge calculates
 
-The calculations require no API key, GPU, cluster, or archive download; every derivation step is checked by symbolic or numerical calculation.
+- which states of the system are stable, and at which value of the parameter a state is lost;
+- how one of several states can be chosen there, and how strong a signal this needs;
+- how long the chosen state survives noise, and how it is finally lost;
+- which models of its catalog, taken from 19 fields, reduce to the same equation, so that a result obtained for one
+  applies to the other;
+- if a model does not reduce to that equation, at which step the derivation stops and which property of the model is responsible.
 
-## Why models from different fields reach the same equation
+For example, two genes that repress each other form a switch with two stable states. One command calculates its
+properties from the two rate equations:
 
-Near a point where a state loses stability, one mode relaxes more and more slowly while all other modes stay fast.
-The fast modes follow the slow one, so the model reduces to the amplitude of that mode (centre-manifold reduction),
-and a change of variables removes the higher terms that do not alter the motion near the critical point (normal
-form). What remains depends on the number of directions that lose stability, on how a symmetry acts on them and on
-whether the instability oscillates. It does not depend on the material. The writes of FieldBridge, and its phase
-locking, are these forms:
+```bash
+python3 -B -m fieldbridge memory card examples/memory/toggle.json --out-dir build/toggle
+```
 
-| Slow direction | Symmetry | Reduced form | Mechanism |
-| --- | --- | --- | --- |
-| one, losing stability | none | ẋ = μ + x<sup>2</sup> | [One-sided write (fold)](docs/mechanisms.md#one-sided-write-fold) |
-| one, losing stability | x → −x | ẋ = εx − x<sup>3</sup> + h | [Symmetric write](docs/mechanisms.md#symmetric-write-supercritical-pitchfork) |
-| one, losing stability, cubic term of the other sign | x → −x | ẋ = εx + ax<sup>3</sup> − x<sup>5</sup> | [Write to a distant state](docs/mechanisms.md#write-to-a-distant-state-subcritical-pitchfork) |
-| two, losing stability together | that of a square | ż = εz − \|z\|<sup>2</sup>z + g z̄<sup>3</sup> | [Write into a degenerate mode](docs/mechanisms.md#write-into-a-degenerate-mode) |
-| the phase of a limit cycle, neutral at any distance from the onset | shift in time | φ̇ = ν − K sin φ under a weak drive | [Limit cycle](docs/mechanisms.md#limit-cycle) |
+| Question | Calculated answer |
+| --- | --- |
+| How many states does it store? | Two |
+| Where does the single state split into two? | At a synthesis rate α = 2 |
+| Can a signal of 0.4 times the switching threshold set the state at a fixed rate α? | No: the chosen state is reached in 19 % of the trials |
+| Can the same signal set the state while α is swept through 2? | Yes: in 91 % of the trials |
+| How is the stored state lost? | Noise carries the system over the barrier between the two states |
 
-The reduction has the structure of a renormalization-group argument. After rescaling x ∝ ε<sup>1/2</sup>,
-t ∝ ε<sup>−1</sup> and h ∝ ε<sup>3/2</sup>, the control and the bias are relevant, while the higher powers and the
-fast modes are irrelevant. Noise is relevant too: in a swept write it enters only through the ratio
-Γ = D|a<sub>3</sub>|/r of the noise to the sweep rate ([Module 13](docs/tutorial/33_memory_noise_ratio.md)). The
-symmetric write is Landau's equation for one order parameter, with noise. A single mode has no spatial fluctuations
-that could change its exponents, so this mean-field form holds near the critical point. In an extended system a band
-of modes softens together, the amplitude becomes a field, and fluctuations can change the exponents or even the order
-of the transition.
+The signal that is too weak to flip the switch can therefore still choose its state, if it acts while the system passes
+through the transition. This is a statement an experiment can test, and it is not specific to genes. A laser at
+threshold and a convection roll reduce to the same equation and follow the same law.
 
-The forms are local: they hold while the control is small compared with the relaxation rates of the eliminated modes.
-That is enough to decide which state is written, because a weak bias acts only where the landscape is flat. The
-barrier that keeps the written state belongs to the full equations, and the memory card computes it from them. A
-first-order transition is local only where the occupied state loses stability, at a fold or a subcritical pitchfork;
-where the jump lands is decided by the full equations. Several order parameters enter in two ways. If they lose
-stability together, they are kept together and their symmetry fixes the form. If one of them stays stable, it is
-eliminated, and its coupling to the critical mode shifts the cubic coefficient, whose sign decides between the
-symmetric write and the write to a distant state. When a reduction stops at a second critical direction, a cubic term
-of the wrong sign, a fold that no symmetry makes two-sided or an oscillatory pair, FieldBridge reports the obstruction
-([Module 9, §5](docs/tutorial/23_memory_codiscovery.md#5-where-a-derivation-stops)).
+## How it helps with discoveries
 
-The other mechanisms of FieldBridge need no critical point, because they rest on exact properties of the equations
-rather than on an expansion. A spin rotates at one frequency when the commutators of its Hamiltonian terms and the
-observable close into the algebra su(2), and an observable that commutes with the Hamiltonian is conserved
-([Chapter 24](docs/tutorial/24_spin_language.md)). Return-point memory is guaranteed for any drive amplitude when the
-network of couplings, including the drive, is balanced in sign
-([Module 12](docs/tutorial/27_memory_return_point.md)). A stepped input is returned exactly when the model contains an
-integrator of the error ([Regulation 1](docs/tutorial/28_regulation_set_point.md)), and the linear memory and the
-parity rule of a driven body follow from its linear part and its symmetry
-([Computation 1](docs/tutorial/29_computation_capacity.md)). Retention uses the whole landscape: a record is lost by
-relaxation in a curved minimum, by diffusion along a flat direction, or by activation over the barrier between stored
-states, which is computed along the lowest path between them ([laws of retention](docs/mechanisms.md#laws-of-retention)).
-The critical point stands out only for writing, because it is the one place where a weak signal can choose among
-states.
+A law known in one field may never have been tested in another. A transition may lie outside the range that was studied,
+and a mechanism may fail to carry over because the second system contains additional physics. FieldBridge examines these
+cases by calculation, and the result is either a prediction that an experiment can test or a named gap in the model.
 
-## Learning From a Failed Reduction
+**A law known in one system becomes a prediction for another.** When a state is chosen by a weak signal during a sweep,
+theory gives the probability of the correct choice for weak noise, with the constant π<sup>1/4</sup> = 1.331. FieldBridge derived this
+law separately in eight models, among them a laser, a convection roll, a magnetic particle, a chemical reactor and gene
+circuits, and simulated each of them. The measured constants average 1.329 ± 0.005. A further model that reduces to the
+same equation inherits the law, so the outcome of an experiment on it can be predicted beforehand.
+Command: `memory codiscover` ([Module 9](docs/tutorial/23_memory_codiscovery.md)).
 
-The [constructor-learning tutorial](docs/tutorial/37_constructor_learning.md)
-derives missing equation terms and observables from a failed reduction, tests
-the result on withheld interventions, and retains the successful move for reuse.
-The first backend handles deterministic polynomial equations. Coefficients and
-validity are checked again on every model. Recorded equation-level failures can
-enter `memory repair`, which retains verified recipes and conditions on their
-reuse. A four-way comparison separates enumeration, direct symbolic closure,
-stored recipes and family guidance; fewer candidate evaluations alone do not
-establish a gain over the direct symbolic solver.
+**A failed transfer shows which physics is different.** A ring of four genes, each repressing the next, stores one of two
+states, as the switch above does. The same derivation stops for a ring of three, and the report gives the reason: an odd
+ring has no alternating pattern to choose, so it starts to oscillate and stores the phase of an oscillation instead.
+Commands: `memory codiscover` for the reason, `memory complete` for the law that takes its place
+([Module 5](docs/tutorial/19_memory_transfer_and_design.md#5-the-law-at-an-obstruction)).
 
-The [stochastic writing tutorial](docs/tutorial/38_stochastic_self_correction.md)
-tests a failed basin-probability prediction, retains nonlinear dynamics and
-diffusion where they are required, and freezes that correction before applying
-it to new rates and another drift family. A separate protocol search chooses a
-writing rate from committed predictions and checks the resulting stored pattern
-after the force is removed. These numerical calculations use the optional
-`stochastic` dependencies; the existing memory commands are unchanged.
+**Another control parameter can reveal a transition.** FieldBridge removes the terms of a published model one at a time,
+controls it through another parameter or extends the range, and calculates what appears. In a model of a disk dynamo no
+transition of this kind is found along the parameter that the source names as the control, because that parameter does not
+enter the equations directly. If the torque on the disk is varied instead, the state without a magnetic field gives way to
+two states of opposite polarity at a torque of 1 (in the units of the model), and a weak bias selects one of them.
+Command: `memory changes` ([Module 14](docs/tutorial/34_memory_changes.md)).
 
-The [physical-inquiry tutorial](docs/tutorial/39_physical_inquiry.md) follows
-small signed discrepancies even when a prediction passes, and tests physical
-questions beyond the requested target. Its worked calculation compares
-equal-dose coupling pulses at different stages of writing, with identical final
-equations. A source-derived mean-force identity and fresh trajectory comparisons
-connect the changed pattern probabilities to the applied interaction.
-The same investigation calculates two nearby instability thresholds and uses
-the interval between them to construct selective erasure of one stored pattern,
-with finite-noise tests and controls on pulse strength and duration.
+**Three copies of a system can behave differently from two.** Two identical units that exchange a substance become different
+from each other gradually as the exchange increases. Three such units can do so by a jump and remain different when the
+exchange is reduced again. FieldBridge calculates from the equations of one unit whether this happens, the size of the
+jump and the range in which both outcomes are possible.
+Command: `memory pair --copies 3` ([Module 18](docs/tutorial/43_memory_pairs.md#three-or-more-copies)).
+
+**A rule points to a measurement that has not been made.** From the signs of the couplings between switching elements,
+FieldBridge decides whether they must return to an earlier state when the drive returns, and what to measure when they
+need not. The [table of published platforms](examples/counterpart/platforms_R8.md) lists, for beams, springs, corrugated
+sheets and other systems, what the papers report and which quantity remains to be measured. It was compiled from abstracts
+and summaries, so the signs of the couplings should be confirmed in each paper.
+Commands: `memory counterpart`, `memory predictions` ([the constructor](docs/constructor.md)).
+
+FieldBridge calculates the consequences of the equations it is given. Whether these equations describe the real system is
+decided by experiment, and whether a result is new is decided by a search of the literature. Some of the examples above
+reproduce known physics on purpose, so that the method can be checked.
+
+## Where to start
+
+| Starting point | First step |
+| --- | --- |
+| No installation, a first impression | The [web page](https://synthetix-institute.github.io/fieldbridge/), which calculates in the browser |
+| A model of your own | `memory new` writes a template, `memory check` tests it, `memory card` calculates its properties ([Modules 1 and 2](docs/tutorial/index.md)) |
+| A search for the same mechanism in other fields | `memory codiscover` with your file and those in `examples/memory` |
+| A mechanism that does not appear in your model | `memory changes` for the change that produces it, `memory complete` for the law without it |
+| An experiment to plan | `memory design` for the material parameter at which a weak signal can choose the state, `memory predictions` for what the rules predict for a folder of models |
+| A manuscript to check | `review check` ([Reviewing the claims of a manuscript](docs/tutorial/40_review_checks.md)) |
+
+Other families of commands treat questions beyond the storage of states:
+
+| Question | Commands | Tutorial |
+| --- | --- | --- |
+| Does the output of a system return to its set point after the input changes, exactly or in part? | `regulation` | [Regulation 1](docs/tutorial/28_regulation_set_point.md) |
+| Which functions of its past input can a driven system represent? | `computation` | [Computation 1](docs/tutorial/29_computation_capacity.md) |
+| Does a growing and dividing body pass its order to its daughters? | `heredity` | [Inheritance through a threshold](docs/tutorial/31_heredity_threshold.md) |
+| When does a population synchronize, and does it follow a weak bias when it decides? | `decision` | [Collective decisions](docs/tutorial/32_decision_population.md) |
+| Which quantum systems rotate at a single frequency, and which term prevents it in the others? | `quantum` | [Spins and other carriers](docs/tutorial/24_spin_language.md) |
+
+All commands are listed [below](#commands).
 
 ## Installation
 
@@ -171,6 +174,87 @@ and of the delayed switch, and the half-width of phase locking) take about an ho
 [docs/site/law_constants.json](docs/site/law_constants.json), which `demo --law --save-law-record` recomputes, and are
 shown only for specifications that have not changed since.
 
+## Why models from different fields reach the same equation
+
+Near a point where a state loses stability, one mode relaxes more and more slowly while all other modes stay fast.
+The fast modes follow the slow one, so the model reduces to the amplitude of that mode (centre-manifold reduction),
+and a change of variables removes the higher terms that do not alter the motion near the critical point (normal
+form). What remains depends on the number of directions that lose stability, on how a symmetry acts on them and on
+whether the instability oscillates. It does not depend on the material. The writes of FieldBridge, and its phase
+locking, are these forms:
+
+| Slow direction | Symmetry | Reduced form | Mechanism |
+| --- | --- | --- | --- |
+| one, losing stability | none | ẋ = μ + x<sup>2</sup> | [One-sided write (fold)](docs/mechanisms.md#one-sided-write-fold) |
+| one, losing stability | x → −x | ẋ = εx − x<sup>3</sup> + h | [Symmetric write](docs/mechanisms.md#symmetric-write-supercritical-pitchfork) |
+| one, losing stability, cubic term of the other sign | x → −x | ẋ = εx + ax<sup>3</sup> − x<sup>5</sup> | [Write to a distant state](docs/mechanisms.md#write-to-a-distant-state-subcritical-pitchfork) |
+| two, losing stability together | that of a square | ż = εz − \|z\|<sup>2</sup>z + g z̄<sup>3</sup> | [Write into a degenerate mode](docs/mechanisms.md#write-into-a-degenerate-mode) |
+| the phase of a limit cycle, neutral at any distance from the onset | shift in time | φ̇ = ν − K sin φ under a weak drive | [Limit cycle](docs/mechanisms.md#limit-cycle) |
+
+The reduction has the structure of a renormalization-group argument. After rescaling x ∝ ε<sup>1/2</sup>,
+t ∝ ε<sup>−1</sup> and h ∝ ε<sup>3/2</sup>, the control and the bias are relevant, while the higher powers and the
+fast modes are irrelevant. Noise is relevant too: in a swept write it enters only through the ratio
+Γ = D|a<sub>3</sub>|/r of the noise to the sweep rate ([Module 13](docs/tutorial/33_memory_noise_ratio.md)). The
+symmetric write is Landau's equation for one order parameter, with noise. A single mode has no spatial fluctuations
+that could change its exponents, so this mean-field form holds near the critical point. In an extended system a band
+of modes softens together, the amplitude becomes a field, and fluctuations can change the exponents or even the order
+of the transition.
+
+The forms are local: they hold while the control is small compared with the relaxation rates of the eliminated modes.
+That is enough to decide which state is written, because a weak bias acts only where the landscape is flat. The
+barrier that keeps the written state belongs to the full equations, and the memory card computes it from them. A
+first-order transition is local only where the occupied state loses stability, at a fold or a subcritical pitchfork;
+where the jump lands is decided by the full equations. Several order parameters enter in two ways. If they lose
+stability together, they are kept together and their symmetry fixes the form. If one of them stays stable, it is
+eliminated, and its coupling to the critical mode shifts the cubic coefficient, whose sign decides between the
+symmetric write and the write to a distant state. When a reduction stops at a second critical direction, a cubic term
+of the wrong sign, a fold that no symmetry makes two-sided or an oscillatory pair, FieldBridge reports the obstruction
+([Module 9, §5](docs/tutorial/23_memory_codiscovery.md#5-where-a-derivation-stops)).
+
+The other mechanisms of FieldBridge need no critical point, because they rest on exact properties of the equations
+rather than on an expansion. A spin rotates at one frequency when the commutators of its Hamiltonian terms and the
+observable close into the algebra su(2), and an observable that commutes with the Hamiltonian is conserved
+([Chapter 24](docs/tutorial/24_spin_language.md)). Return-point memory is guaranteed for any drive amplitude when the
+network of couplings, including the drive, is balanced in sign
+([Module 12](docs/tutorial/27_memory_return_point.md)). A stepped input is returned exactly when the model contains an
+integrator of the error ([Regulation 1](docs/tutorial/28_regulation_set_point.md)), and the linear memory and the
+parity rule of a driven body follow from its linear part and its symmetry
+([Computation 1](docs/tutorial/29_computation_capacity.md)). Retention uses the whole landscape: a record is lost by
+relaxation in a curved minimum, by diffusion along a flat direction, or by activation over the barrier between stored
+states, which is computed along the lowest path between them ([laws of retention](docs/mechanisms.md#laws-of-retention)).
+The critical point stands out only for writing, because it is the one place where a weak signal can choose among
+states.
+
+## Learning from a failed reduction
+
+The [constructor-learning tutorial](docs/tutorial/37_constructor_learning.md)
+derives missing equation terms and observables from a failed reduction, tests
+the result on withheld interventions, and retains the successful move for reuse.
+The first backend handles deterministic polynomial equations. Coefficients and
+validity are checked again on every model. Recorded equation-level failures can
+enter `memory repair`, which retains verified recipes and conditions on their
+reuse. A four-way comparison separates enumeration, direct symbolic closure,
+stored recipes and family guidance; fewer candidate evaluations alone do not
+establish a gain over the direct symbolic solver.
+
+The [stochastic writing tutorial](docs/tutorial/38_stochastic_self_correction.md)
+tests a failed basin-probability prediction, retains nonlinear dynamics and
+diffusion where they are required, and freezes that correction before applying
+it to new rates and another drift family. A separate protocol search chooses a
+writing rate from committed predictions and checks the resulting stored pattern
+after the force is removed. These numerical calculations use the optional
+`stochastic` dependencies; the existing memory commands are unchanged.
+
+The [physical-inquiry tutorial](docs/tutorial/39_physical_inquiry.md) follows
+small signed discrepancies even when a prediction passes, and tests physical
+questions beyond the requested target. Its worked calculation compares
+equal-dose coupling pulses at different stages of writing, with identical final
+equations. A source-derived mean-force identity and fresh trajectory comparisons
+connect the changed pattern probabilities to the applied interaction.
+The same investigation calculates two nearby instability thresholds and uses
+the interval between them to construct selective erasure of one stored pattern,
+with finite-noise tests and controls on pulse strength and duration.
+
 ## Materials and contributions
 
 The [catalog of materials](docs/materials.md) lists every material
@@ -210,6 +294,7 @@ with the source of its equations.
 | Audit of a derived law | `memory audit` | Each specific way the symmetric-write law of a specification could be wrong (window of the fit, one sign of the bias, the element's own noise, time step, few quanta, published sign), settled by its own test; the verdict is ready for review or the list of confirmed errors ([docs/constructor.md](docs/constructor.md)) |
 | Changes of a published model | `memory changes` | Every removal of a term, choice of another parameter as the control and extension of the range of the control, judged by the symmetric and threshold writes; with `--pairs`, the pairs of changes that do what neither change does alone ([tutorial](docs/tutorial/34_memory_changes.md)) |
 | Quantum-computing hardware | `examples/quantum/semiclassical/survey/survey.py`, `examples/quantum/semiclassical/survey/report.py` | The 31 hardware models of a census of quantum-computing elements: the three derivations with their laws, the law at every obstruction and the single changes of each model ([tutorial](docs/tutorial/35_memory_quantum_hardware.md), [report](examples/quantum/semiclassical/survey/REPORT.md)) |
+| Identical copies that exchange one variable | `memory pair` | Whether two copies settle apart and what holds their difference; with `--copies N`, how N copies split, continuously or by a jump, the size of the jump and the last rate of exchange at which they stay different ([Module 18](docs/tutorial/43_memory_pairs.md)) |
 | A material without a stable state | `memory dynamics` | Whether its motion is chaotic, with the largest Lyapunov exponent and the predictability law, or reaches infinity in finite time, with the exponent of the dominant balance of its drift ([Module 16](docs/tutorial/36_memory_chaos_and_blow_up.md)) |
 | Claims of a manuscript | `review check` | Four checks of each claim: computed for the system it is claimed for, independent of the protocol (a thermodynamic statement from a kinetic observable, a fitted divergence against the observation window), theorems used inside their hypotheses, and a recorded search for prior art ([tutorial](docs/tutorial/40_review_checks.md), [example](examples/review/ideal_glass_2404.07492.json)) |
 | Adding a material | `memory new`, `memory check`, `memory catalog` | A template specification, the checks it must pass, and the catalog of materials |
@@ -342,7 +427,7 @@ calculations. The small route-and-fiber fingerprint used here is not the
 ## Tutorial
 
 The [tutorial](docs/tutorial/index.md) starts from seven entry points: the
-language of mechanisms on quantum carriers, memory in materials (twelve
+language of mechanisms on quantum carriers, memory in materials (eighteen
 modules, from a first memory card to one mechanism derived in models from
 different fields and the return to a turning point of a slow drive), and the
 return of an output to its set point after a step of an input, the functions of an
