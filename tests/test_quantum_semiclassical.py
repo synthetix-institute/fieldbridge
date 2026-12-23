@@ -188,6 +188,27 @@ def test_the_table_of_offsets_in_module_15_is_that_of_the_survey(element, name):
     assert f"| {element} | {cells[0]} | {cells[1]} |" in _module_15()
 
 
+def test_the_report_gives_the_sampling_error_of_every_difference_and_the_margin_of_the_verdict():
+    from fieldbridge.memory import completion
+    report, survey = _survey_script("report"), (FOLDER / "survey" / "survey.py").read_text(encoding="utf-8")
+    assert (report.DEVIATION_SIGMA, report.DEVIATION_FLOOR) == (completion.DEVIATION_SIGMA, completion.DEVIATION_FLOOR)
+    assert f'"--samples", type=int, default={report.SAMPLES}' in survey
+    assert f'"--certificate", type=int, default={report.TRAJECTORIES}' in survey
+    one = report.comparison({"rows": [{"law": [0.5, 0.5], "certificate": [0.55, 0.45]},
+                                      {"law": [0.9, 0.1], "certificate": [0.1, 0.9], "certificate_diverged": 0.5}]}, 8000, 4000)
+    error = np.sqrt(0.55 * 0.45 / 4000 + 0.25 / 8000)
+    assert np.isclose(one["largest"], 0.05) and np.isclose(one["error"], error)      # the diverged bias is left out
+    assert np.isclose(one["margin"], (0.05 - 4 * np.sqrt(0.55 * 0.45 / 4000)) / error)
+    compared = 0
+    for result in _survey_results().values():
+        for row in report.law_rows(result["completion"]):
+            if row.get("comparison") and row.get("certified") is not None:
+                compared += 1
+                unsettled = str(row.get("write_class")).startswith("not settled")    # not certified whatever the difference
+                assert (row["comparison"]["margin"] <= 0) == row["certified"] or (unsettled and not row["certified"])
+    assert compared > 30
+
+
 def test_module_15_quotes_the_laws_of_the_survey():
     text = _module_15()
     kerr = [r for name in ("jba_resonator", "transmon_driven", "ion_duffing") for r, _ in _laws_at_one_floor(name)[1]]

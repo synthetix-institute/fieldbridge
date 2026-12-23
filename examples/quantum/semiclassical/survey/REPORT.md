@@ -102,4 +102,60 @@ Response constant and offset at a bias of one noise floor, from the law of the c
 | rfsquid_triangle | 5 | 0.257 | no |
 | rfsquid_triangle | 6 | 0.227 | no |
 
+## Differences between the laws and the full dynamics
+
+The largest difference of a probability, with its sampling error from 8000 samples of the law and 4000 trajectories of the full dynamics. A law is not certified where a difference exceeds 0.02 and 4 errors of the full dynamics. The margin is the difference minus this limit in sampling errors, the largest over all probabilities, and is positive where the limit is exceeded. With a margin between -1 and 1 another random seed can change the verdict.
+
+| model | write point | second parameter | largest difference | margin | certified |
+| --- | ---: | --- | ---: | ---: | --- |
+| cim_dopo | 1.25 |  | 0.008 ± 0.009 | -2.3 | yes |
+| cim_pair | -0.2 |  | 0.005 ± 0.007 | -2.6 | yes |
+| cim_pair | 0.4 |  | 0.004 ± 0.009 | -2.7 | yes |
+| cim_pair | 0.4 |  | 0.011 ± 0.009 | -2.0 | yes |
+| cim_triangle | -0.2 |  | 0.026 ± 0.009 | -0.3 | yes, within one error of the limit |
+| cim_triangle | 0.7 |  | 0.035 ± 0.003 | +4.7 | no |
+| cim_triangle | 0.7 |  | 0.032 ± 0.003 | +3.8 | no |
+| dissipative_cat | 0.025 |  | 0.031 ± 0.009 | +0.2 | no, within one error of the limit |
+| flux_qubit_tilt | -0.3533 | beta | 0.017 ± 0.009 | -1.3 | yes |
+| flux_qubit_tilt | 0.3533 | beta | 0.009 ± 0.009 | -2.3 | yes |
+| fluxonium | 0.5821 | ell | 0.013 ± 0.009 | -1.8 | yes |
+| fluxonium | 5.701 | ell | 0.012 ± 0.009 | -1.9 | yes |
+| fluxonium | 11.98 | ell | 0.012 ± 0.009 | -2.0 | yes |
+| ion_duffing | 1.304 | k | 0.012 ± 0.010 | -2.0 | yes |
+| ion_duffing | 1.835 | k | 0.012 ± 0.010 | -2.0 | yes |
+| ion_phonon_laser | 0.9374 | Delta | 0.052 ± 0.010 | +2.2 | no |
+| jba_resonator | 2.218 | chi | 0.008 ± 0.010 | -2.4 | yes |
+| jba_resonator | 3.688 | chi | 0.014 ± 0.009 | -1.8 | yes |
+| kerr_cat_kpo | 0.5 |  | not tested |  | no |
+| kpo_pair | 0.5 |  | not tested |  | no |
+| kpo_pair | 1.581 |  | 0.021 ± 0.009 | -0.8 | yes, within one error of the limit |
+| kpo_pair | 1.581 |  | 0.014 ± 0.009 | -1.6 | yes |
+| kpo_triangle | 0.5 |  | not tested |  | no |
+| kpo_triangle | 2.305 |  | 0.039 ± 0.008 | +2.4 | no |
+| kpo_triangle | 2.305 |  | 0.044 ± 0.009 | +2.8 | no |
+| magnon_kerr | 1.112 | Dm | 0.014 ± 0.009 | -1.6 | yes |
+| magnon_kerr | 5.432 | Dm | 0.026 ± 0.010 | -0.5 | yes, within one error of the limit |
+| nuclear_bath | 3.199 | p | 0.008 ± 0.006 | -2.1 | yes |
+| nuclear_bath | 6.042 | p | 0.008 ± 0.006 | -1.9 | yes |
+| optomech_bistable | 116.6 | Dl | 0.315 ± 0.007 | +42.0 | no |
+| phase_qubit_rfsquid | 0.9455 | ell | 0.008 ± 0.009 | -2.3 | yes |
+| phase_qubit_rfsquid | 5.338 | ell | 0.008 ± 0.009 | -2.3 | yes |
+| phase_qubit_rfsquid | 7.229 | ell | 0.015 ± 0.007 | -1.1 | yes |
+| po_amplitude_oscillator | 5.433 |  | 0.010 ± 0.009 | -2.1 | yes |
+| pplo_oscillator | 1 |  | 0.004 ± 0.009 | -2.8 | yes |
+| qfp_latch | 0.6387 |  | 0.009 ± 0.007 | -2.0 | yes |
+| rfsquid_annealer | 1 |  | 0.009 ± 0.009 | -2.2 | yes |
+| rfsquid_pair | 0.95 |  | 0.033 ± 0.003 | +4.7 | no |
+| rfsquid_pair | 1.101 |  | 0.009 ± 0.009 | -2.2 | yes |
+| rfsquid_pair | 1.101 |  | 0.021 ± 0.006 | +0.1 | no, within one error of the limit |
+| rfsquid_triangle | 0.95 |  | 0.024 ± 0.007 | +0.3 | no, within one error of the limit |
+| rfsquid_triangle | 1.177 |  | 0.257 ± 0.008 | +27.9 | no |
+| rfsquid_triangle | 1.177 |  | 0.227 ± 0.009 | +23.7 | no |
+| rydberg_bistability | 4.75 | Om | 0.006 ± 0.009 | -2.5 | yes |
+| snail_po | 0.2915 |  | 0.019 ± 0.009 | -1.2 | yes |
+| spin_ensemble_cavity | 0.157 | dc | 0.129 ± 0.009 | +10.5 | no |
+| spin_ensemble_cavity | 0.157 | ds | 0.100 ± 0.009 | +7.6 | no |
+| transmon_driven | 0.6102 | Delta | 0.021 ± 0.009 | -1.1 | yes |
+| transmon_driven | 1.459 | Delta | 0.011 ± 0.010 | -2.1 | yes |
+
 Calculated statements about the classical images of the hardware elements, not about the devices; the quantum dynamics at a few photons can differ (Module 15).
