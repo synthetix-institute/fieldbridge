@@ -46,7 +46,8 @@ def law_rows(comp: dict):
                     row[src] = (round(mid["response_constant"], 2), round(mid["offset"], 2))
             if max(L.get("critical_dimension") or 1, L.get("dynamical_critical_dimension") or 1) > 1 and L.get("rows"):
                 row["states"] = len(L.get("stable_states", []))
-                row["deviation"] = round(max(r.get("deviation", 0) for r in L["rows"]), 3)
+                tested = [r["deviation"] for r in L["rows"] if r.get("deviation") is not None]
+                row["deviation"] = round(max(tested), 3) if tested else "not tested"
             yield row
 
 
@@ -54,7 +55,7 @@ def law_text(r: dict) -> str:
     head = r["completion"] + (f" ({r['second']})" if r.get("second") else "")
     if not r["status"].startswith("derived"):
         return f"{head}: {r['status'].split(':')[0].split(' (')[0]}"
-    cert = "certified" if r.get("certified") else "not certified"
+    cert = "certified" if r.get("certified") else "not tested" if r.get("certified", False) is None else "not certified"
     if "states" in r:
         return f"{head}: {r['states']} states, largest deviation {r['deviation']}, {cert}"
     if "law" in r:
@@ -99,6 +100,7 @@ def main() -> int:
         rows = list(law_rows(r["completion"]))
         for x in rows:
             tally["law at an obstruction: " + ("certified" if x["status"].startswith("derived") and x.get("certified")
+                                              else "not tested" if x["status"].startswith("derived") and x.get("certified", False) is None
                                               else "not certified" if x["status"].startswith("derived")
                                               else x["status"].split(":")[0].split(" (")[0])] += 1
             if x["completion"] == "second parameter" and "certificate" in x:
@@ -118,7 +120,7 @@ def main() -> int:
               for m, x in offsets if "law" in x]
     lines += ["", "## Writes into a critical plane", "", "| model | written states | largest deviation | certified |",
               "| --- | ---: | ---: | --- |"]
-    lines += [f"| {m} | {x['states']} | {x['deviation']} | {'yes' if x.get('certified') else 'no'} |" for m, x in planes]
+    lines += [f"| {m} | {x['states']} | {x['deviation']} | {'yes' if x.get('certified') else 'not tested' if x.get('certified', False) is None else 'no'} |" for m, x in planes]
     lines += ["", "Calculated statements about the classical images of the hardware elements, not about the devices; "
               "the quantum dynamics at a few photons can differ (Module 15).", ""]
     (HERE / "REPORT.md").write_text("\n".join(lines), encoding="utf-8")

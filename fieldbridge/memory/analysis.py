@@ -342,8 +342,16 @@ def relax(real: Realization, q0: np.ndarray, over: Optional[Dict] = None, max_ti
 
 
 def integrate(real: Realization, q: np.ndarray, T: float, D: float, rng, over: Optional[Dict] = None,
-              write=None, control_path=None, record=None, n_record: int = 40, dt: Optional[float] = None):
-    """Euler-Maruyama; write = (target, h); control_path(t) sets real.control; record(q) -> value."""
+              write=None, control_path=None, record=None, n_record: int = 40, dt: Optional[float] = None,
+              scheme: str = "euler"):
+    """Euler-Maruyama; write = (target, h); control_path(t) sets real.control; record(q) -> value.
+
+    scheme "heun" takes the drift as the mean of its values at both ends of the step, the second at the Euler-Maruyama
+    end with the same noise, at the given dt. Heun's scheme converges to the Stratonovich solution and Euler-Maruyama to
+    the Ito solution; the noise of a Realization is one constant number on a flat carrier, and for it the two are the
+    same equation. A noise that depends on the state would need the Ito-Stratonovich drift here."""
+    if scheme not in ("euler", "heun"):
+        raise ValueError(f"unknown scheme {scheme!r}")
     free = dt is None
     implicit = free and D == 0.0 and write is None and control_path is None
     over, dt = dict(over or {}), dt or safe_dt(real)
@@ -382,12 +390,85 @@ def integrate(real: Realization, q: np.ndarray, T: float, D: float, rng, over: O
             f = f + real.write_force(q, write[0], write[1])
         if stiff:
             q = real.carrier.wrap(q + _drift_implicit(real, q, over, dt, dt * f + amp * rng.standard_normal(q.shape)))
+        elif scheme == "heun":
+            kick = amp * rng.standard_normal(q.shape)
+            if control_path is not None:
+                over[real.control] = control_path((k + 1) * dt)
+            end = real.carrier.wrap(q + dt * f + kick)
+            g = real.F(end, **over)
+            if write is not None:
+                g = g + real.write_force(end, write[0], write[1])
+            q = real.carrier.wrap(q + 0.5 * dt * (f + g) + kick)
         else:
             q = real.carrier.wrap(q + dt * f + amp * rng.standard_normal(q.shape))
         if record is not None and (k + 1) % every == 0:
             out_t.append((k + 1) * dt)
             out_v.append(record(q))
     return q, np.array(out_t), np.array(out_v)
+
+
+DIVERGED_LIMIT = 0.01    # a run in which more than this fraction of the trajectories diverges is not a result
+DAMPING_LIMIT = 0.1      # Euler-Maruyama's step may remove at most this fraction of the damping of a written state
+STEP_HALVINGS = 4        # Heun's scheme is refined to at most 1 / 2^4 of the first step
+STEP_SIGMA, STEP_FLOOR = 4.0, 0.02   # two steps agree when no probability differs by more than both
+
+
+def diverged(q: np.ndarray) -> float:
+    """The fraction of trajectories that are no longer finite."""
+    return float(np.mean(~np.all(np.isfinite(q), axis=1)))
+
+
+def euler_damping_lost(real: Realization, q: np.ndarray, over: Optional[Dict], dt: float) -> float:
+    """The largest fraction of its damping that a decaying direction of the state q loses to Euler-Maruyama's step. The
+    step multiplies the eigenvalue l = a + i w by |1 + l dt|, a decay at the rate -ln|1 + l dt| / dt instead of -a: a
+    rotation loses about w^2 dt / 2. Above 1 the scheme makes the state itself unstable, and the trajectories circle at a
+    finite distance from it without diverging. Zero where no direction loses damping (a real eigenvalue gains some)."""
+    J = jacobian(real, q, over)
+    if not np.all(np.isfinite(J)):
+        return 0.0
+    ev = np.linalg.eigvals(J)
+    ev = ev[ev.real < -1e-3]
+    if not ev.size:
+        return 0.0
+    return float(max(0.0, np.max(1.0 - np.log(np.abs(1.0 + ev * dt)) / (dt * ev.real))))
+
+
+def step_change(a: np.ndarray, b: np.ndarray, n: int) -> Tuple[float, bool]:
+    """The largest difference between two sets of outcome fractions of n trajectories each, and whether it is within the
+    statistical error of their difference (STEP_SIGMA) or below STEP_FLOOR."""
+    d = np.abs(np.asarray(a, float) - np.asarray(b, float))
+    p = 0.5 * (np.asarray(a, float) + np.asarray(b, float))
+    err = np.sqrt(2.0 * np.maximum(p * (1.0 - p), 1.0 / n) / n)
+    return float(d.max()), bool(np.all((d <= STEP_SIGMA * err) | (d <= STEP_FLOOR)))
+
+
+def halved_until_stable(run, outcome, dt: float, finest: Optional[float] = None) -> Tuple[np.ndarray, Dict[str, object]]:
+    """The final states of run(dt), a run by Heun's scheme, at a step whose half gives the same outcome. outcome(q) is the
+    fraction of the trajectories in each class; the diverged ones are a class of their own here. The run at the halved
+    step is returned, with the step, the fraction that diverged, the change under the last halving, and whether the two
+    steps agree. The step is halved at least once, and further down to `finest` (dt / 2^STEP_HALVINGS).
+
+    Euler-Maruyama multiplies the amplitude of a rotation at the frequency w by sqrt(1 + w^2 dt^2) in each step. Where w
+    grows with the amplitude, as under a Kerr shift, a large enough fluctuation is amplified without end and the
+    trajectory diverges although the model keeps it bounded; Heun's factor is sqrt(1 + w^4 dt^4 / 4). Two steps that
+    agree on a fraction of diverged trajectories show an escape that belongs to the model and not to the scheme."""
+    def table(q):
+        lost = diverged(q)
+        return np.append((1.0 - lost) * np.asarray(outcome(q), float), lost)
+
+    finest = dt / 2 ** STEP_HALVINGS if finest is None else finest
+    with np.errstate(all="ignore"):
+        before = table(run(dt))
+        while True:
+            dt = 0.5 * dt
+            q = run(dt)
+            now = table(q)
+            change, agree = step_change(before, now, len(q))
+            if agree or 0.5 * dt < 0.999 * finest:
+                break
+            before = now
+    return q, {"scheme": "heun", "dt": float(dt), "diverged": float(now[-1]), "change_under_halving": change,
+               "steps_agree": agree}
 
 
 def _drift_implicit(real: Realization, q: np.ndarray, over: Dict, dt: float, kick: np.ndarray) -> np.ndarray:

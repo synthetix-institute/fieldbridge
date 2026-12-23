@@ -510,7 +510,7 @@ def retain_record(library, record, *, source):
             kind = "unexplained_law_departure_requires_convergence_checks"
         elif status.startswith("reached"):
             kind = "target_reached_requires_independent_check"
-        elif status.startswith("not derived") or row.get("error"):
+        elif status.startswith("not derived") or row.get("error") or row.get("not_tested"):
             kind = "numerical_or_execution_failure"
         elif status.startswith("obstructed"):
             kind = "target_mismatch_requires_equation_analysis"

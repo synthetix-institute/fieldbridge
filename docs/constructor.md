@@ -190,6 +190,19 @@ certificate can agree on such labels while both are wrong. `unsettled_in` gives 
 for the trajectories of the full dynamics separately: where the outcome map is a flow without noise, samples near the
 unwritten state leave it more slowly than the trajectories do.
 
+The full dynamics of the certificate are integrated by the Euler-Maruyama scheme. This scheme amplifies a fast rotation, and
+where the rotation becomes faster with the amplitude, as under a Kerr shift, a large fluctuation can diverge although the
+model keeps it bounded. Where more than 1 % of the trajectories of one bias diverge, all biases are integrated again by
+Heun's scheme, and the step is halved until the probabilities no longer change (by more than four standard errors and more
+than 0.02). The amplification can also weaken the damping of a written state without a divergence. The program therefore
+follows every stable state back along the sweep, and where the Euler-Maruyama step would remove more than 10 % of its
+damping, the full dynamics are integrated by Heun's scheme from the start. `certificate_scheme` gives the reason for the
+change of scheme, the step, the largest change under the last halving and the fraction that still diverged. The noise of every specification is one constant number, so that both schemes converge to the same solution. A
+bias at which more than 1 % still diverge, or at which the probabilities keep changing, is not a test of the law. Its
+deviation is not given and `not_tested` states the reason. `certified` is then null, unless another bias contradicts the
+law. The check of the law constant follows the same rule: a trajectory that diverged is not counted as a wrong choice, and
+the constant is not measured where more than 1 % are lost.
+
 The certificate compares probabilities with a tolerance of 0.02, so that it cannot test a law whose response is close to
 zero: at a constant of 0.04 every probability lies within 0.02 of one half. The rung has no such law. The linear stage
 with this map gives the constant of the pitchfork at a bias of one noise floor, a probability of 0.84, and where the full

@@ -1625,22 +1625,74 @@ def fast_noise_drift(real: Realization, q: np.ndarray, over: Dict, v: np.ndarray
     return out
 
 
+def damping_lost_on_sweep(real: Realization, sweep: Sweep, stable: Sequence[np.ndarray], dt: float, n: int = 9) -> float:
+    """The largest fraction of its damping that a stable state loses to Euler-Maruyama's step (analysis.euler_damping_lost),
+    over the states in `stable`, each followed back from the end of the sweep to the crossing at n values of the control
+    as long as it exists and is stable. safe_dt bounds the step at random states of the carrier, and the states that the
+    write reaches need not be near any of them."""
+    lost = 0.0
+    for state in stable:
+        q = np.asarray(state, float)
+        for t in np.linspace(sweep.T, sweep.t_cross, n):
+            over = sweep.over(float(t))
+            q1, ok = an.newton(real, q, over)
+            if not ok or not np.all(np.isfinite(q1)) or an.n_unstable(an.kappa_spectrum(real, q1, over)):
+                break
+            q = np.asarray(q1, float)
+            lost = max(lost, an.euler_damping_lost(real, q, over, dt))
+    return lost
+
+
+def full_dynamics(real: Realization, sweep: Sweep, q0: np.ndarray, targets, strengths, D: float, n_traj: int,
+                  rng, stable: Sequence[np.ndarray] = ()) -> Tuple[List[np.ndarray], Dict[str, object]]:
+    """Full stochastic dynamics over the sweep for every bias: the final states, and how they were integrated.
+
+    The scheme is Euler-Maruyama at the step safe_dt. Where more than analysis.DIVERGED_LIMIT of the trajectories of one
+    bias diverge (strong noise against a stiff drift, as a Kerr frequency shift at large amplitude), all biases are run
+    again by Heun's scheme, and each at a step whose half gives the same probabilities of the states in `stable`
+    (analysis.halved_until_stable). Trajectories that still diverge are returned as non-finite.
+
+    Heun's scheme is also taken where Euler-Maruyama's step would remove more than analysis.DAMPING_LIMIT of the damping
+    of a state in `stable` (damping_lost_on_sweep). There the trajectories stay finite, but they fluctuate more than the
+    model lets them, or circle around a state that the scheme makes unstable."""
+    dt0 = an.safe_dt(real)
+    weakened = damping_lost_on_sweep(real, sweep, stable, dt0)
+
+    def run(target, h, scheme, dt):
+        q = np.repeat(q0[None], n_traj, axis=0)
+        return an.integrate(real, q, sweep.T, D, rng, over={}, write=(target, h),
+                            control_path=lambda s: sweep.value(s), dt=dt, scheme=scheme)[0]
+
+    out = []
+    for target, h in zip(targets, strengths):
+        if weakened > an.DAMPING_LIMIT:
+            break
+        with np.errstate(all="ignore"):
+            q = run(target, h, "euler", dt0)
+        if an.diverged(q) > an.DIVERGED_LIMIT:
+            break
+        out.append(q)
+    else:
+        return out, {"scheme": "euler", "dt": float(dt0), "diverged": max(map(an.diverged, out), default=0.0)}
+    out, rows, dt = [], [], dt0
+    for target, h in zip(targets, strengths):
+        q, info = an.halved_until_stable(
+            lambda step: run(target, h, "heun", step),
+            lambda x: _probs(assign(real, x, stable), len(stable)) if len(stable) else [1.0], dt,
+            dt0 / 2 ** an.STEP_HALVINGS)
+        dt = 2 * info["dt"]   # the next bias starts at the coarser of the two steps that agreed
+        out.append(q)
+        rows.append(info)
+    return out, {"scheme": "heun", "dt": min(r["dt"] for r in rows), "diverged": max(r["diverged"] for r in rows),
+                 "change_under_halving": max(r["change_under_halving"] for r in rows),
+                 "steps_agree": all(r["steps_agree"] for r in rows), "because": "damping" if weakened > an.DAMPING_LIMIT else "divergence",
+                 "euler_damping_lost": weakened, "by_row": rows}
+
+
 def certificate(real: Realization, sweep: Sweep, q0: np.ndarray, targets, strengths, D: float, n_traj: int,
                 rng) -> List[np.ndarray]:
-    """Full stochastic dynamics over the sweep. Where more than 1% of the trajectories diverge (strong noise against a
-    stiff drift, as a Kerr frequency shift at large amplitude), the run is repeated at a quarter of the time step;
-    trajectories that still diverge are returned as non-finite and counted separately."""
-    out = []
-    dt0 = an.safe_dt(real)
-    for target, h in zip(targets, strengths):
-        for dt in (dt0, dt0 / 4):
-            q = np.repeat(q0[None], n_traj, axis=0)
-            q, _, _ = an.integrate(real, q, sweep.T, D, rng, over={}, write=(target, h),
-                                   control_path=lambda s: sweep.value(s), dt=dt)
-            if np.mean(~np.all(np.isfinite(q), axis=1)) <= 0.01:
-                break
-        out.append(q)
-    return out
+    """The final states of full_dynamics."""
+    return full_dynamics(real, sweep, q0, targets, strengths, D, n_traj, rng)[0]
 
 
 def assign(real: Realization, finals: np.ndarray, stable: List[np.ndarray]) -> np.ndarray:
@@ -1662,30 +1714,43 @@ def _probs(labels: np.ndarray, m: int) -> List[float]:
 
 
 def hold_check(real: Realization, sweep: "Sweep", finals: List[np.ndarray], targets, strengths, D: float, rng,
-               stable: List[np.ndarray], hold: float) -> Dict[str, object]:
+               stable: List[np.ndarray], hold: float, how: Optional[Dict[str, object]] = None) -> Dict[str, object]:
     """Continue the certificate's final states at the end value of the control, with the same noise and bias, for
     `hold` time units. The fraction of trajectories that change state says whether the written states retain the choice
     made during the sweep (a write, and the deviation from the law belongs to the nonlinear stage) or exchange it with
     the noise (an equilibrium write: the full dynamics gives the steady-state selection under the bias, as the few-photon
-    oscillator does on the open quantum carrier)."""
+    oscillator does on the open quantum carrier). `how` is the scheme and the step of full_dynamics. A hold at
+    Euler-Maruyama's scheme in which trajectories diverge is repeated by Heun's, as the sweep is; `diverged` is the
+    largest fraction that is lost during the hold."""
     over = sweep.over(sweep.T)
     dt0 = an.safe_dt(real)
-    switched, after = [], []
+    how = how or {"scheme": "euler", "dt": dt0}
+    switched, after, lost = [], [], []
     for qf, target, h in zip(finals, targets, strengths):
         ok = np.all(np.isfinite(qf), axis=1)
         if not np.any(ok):
             switched.append(0.0)
             after.append([float("nan")] * len(stable))
+            lost.append(1.0)
             continue
         q = qf[ok]
         lab0 = assign(real, q, stable)
-        q1, _, _ = an.integrate(real, q, hold, D, rng, over=over, write=(target, h), dt=dt0)
+
+        def run(scheme, dt):
+            return an.integrate(real, q, hold, D, rng, over=over, write=(target, h), dt=dt, scheme=scheme)[0]
+
+        with np.errstate(all="ignore"):
+            q1 = run(how["scheme"], how["dt"])
+        if how["scheme"] == "euler" and an.diverged(q1) > an.DIVERGED_LIMIT:
+            q1, _ = an.halved_until_stable(lambda step: run("heun", step),
+                                           lambda x: _probs(assign(real, x, stable), len(stable)), dt0)
+        lost.append(an.diverged(q1))
         lab1 = assign(real, q1, stable)
         fin = (lab1 >= 0) & (lab0 >= 0)
         switched.append(float(np.mean((lab0 != lab1)[fin])) if np.any(fin) else 0.0)
         after.append(_probs(lab1, len(stable)))
     return {"hold_time": float(hold), "switching_fraction": float(np.mean(switched)) if switched else 0.0,
-            "switching_by_row": switched, "after_hold": after}
+            "switching_by_row": switched, "after_hold": after, "diverged": max(lost, default=0.0)}
 
 
 SWITCHING_EQUILIBRIUM = 0.1   # fraction of the certificate's trajectories that change state during a hold as long as the sweep
@@ -1808,7 +1873,7 @@ def law_at(real: Realization, nf: Dict, rng, rate: float = 0.02, noise: Optional
     sims: List[np.ndarray] = []
     from_trajectories = 0
     if certify:
-        sims = certificate(real, sweep, q0, targets, strengths, D, n_traj, rng)
+        sims, how = full_dynamics(real, sweep, q0, targets, strengths, D, n_traj, rng, stable)
         missed = states_of_trajectories(real, sims, stable, sweep.over(sweep.T))
         if missed:
             # the law assigns its samples to the states of the list: it is derived again with the complete one
@@ -1845,6 +1910,13 @@ def law_at(real: Realization, nf: Dict, rng, rate: float = 0.02, noise: Optional
             err = [sqrt(max(p * (1 - p), 1.0 / n_traj) / n_traj) for p in row["certificate"]]
             row["deviation_sigma"] = float(max(abs(a - b) / e for a, b, e in zip(row["law"], row["certificate"], err)))
             row["deviation"] = float(max(abs(a - b) for a, b in zip(row["law"], row["certificate"])))
+        # a run that lost trajectories, or whose probabilities still move with the step, says nothing about the law
+        agree = [r["steps_agree"] for r in how["by_row"]] if "by_row" in how else [True] * len(rows)
+        for row, ok in zip(rows, agree):
+            if row["certificate_diverged"] > an.DIVERGED_LIMIT or not ok:
+                row.update(tested=False, deviation=None, deviation_sigma=None)
+                if "sector_deviation" in row:
+                    row.update(sector_deviation=None, sector_deviation_sigma=None)
     # the states written by +-axis biases, in critical coordinates (for k = 1: which stable state is +mode)
     coords = [(L.T @ real.carrier.diff(qc, s)).tolist() for s in stable]          # diff(a, b) = b - a
     out = {"status": "derived", "law_kind": "reduced (one coordinate along the moving branch)" if reduced is not None
@@ -1930,19 +2002,32 @@ def law_at(real: Realization, nf: Dict, rng, rate: float = 0.02, noise: Optional
     if k == 1:
         out.update(_one_direction(rows, coords, floor))
     if certify:
-        bad = [r for r in rows if r["deviation_sigma"] > DEVIATION_SIGMA and r["deviation"] > DEVIATION_FLOOR]
-        out["certified"] = not bad
+        tested = [r for r in rows if r.get("tested", True)]
+        bad = [r for r in tested if r["deviation_sigma"] > DEVIATION_SIGMA and r["deviation"] > DEVIATION_FLOOR]
+        # None: no tested bias contradicts the law, and at least one was not tested
+        out["certified"] = False if bad else True if len(tested) == len(rows) else None
         if any(r.get("sector_law") is not None for r in rows):
-            bad_s = [r for r in rows if r.get("sector_deviation_sigma", 0.0) > DEVIATION_SIGMA and r.get("sector_deviation", 0.0) > DEVIATION_FLOOR]
-            out["sector_certified"] = not bad_s
+            bad_s = [r for r in tested if r.get("sector_deviation_sigma", 0.0) > DEVIATION_SIGMA and r.get("sector_deviation", 0.0) > DEVIATION_FLOOR]
+            out["sector_certified"] = False if bad_s else True if len(tested) == len(rows) else None
+        if how["scheme"] != "euler":
+            out["certificate_scheme"] = {k_: v for k_, v in how.items() if k_ != "by_row"}
+        if len(tested) < len(rows):
+            out["not_tested"] = (
+                f"the full dynamics do not test the law at {len(rows) - len(tested)} of {len(rows)} biases: "
+                f"{100 * how['diverged']:.0f} % of the trajectories diverge at the step {how['dt']:.3g}"
+                + (", and as many at twice the step: they leave every bounded region, which belongs to the model and not to "
+                   "the integration" if how["steps_agree"] else
+                   ", and the probabilities still change when the step is halved") )
         if bad or hold_always:
             # does the end of the sweep retain the choice? continue the certificate at the end value of the control
-            hold = hold_check(real, sweep, sims, targets, strengths, D, rng, stable, sweep.T)
+            hold = hold_check(real, sweep, sims, targets, strengths, D, rng, stable, sweep.T, how)
             out["hold"] = hold
         dev = f"{max(r['deviation'] for r in bad):.3f} ({max(r['deviation_sigma'] for r in bad):.1f} errors)" if bad else ""
         if (bad or hold_always) and hold["switching_fraction"] > SWITCHING_EQUILIBRIUM:
             out["write_class"] = "equilibrium write"
-            agreement = f"the law differs from the full dynamics by up to {dev}, and" if bad else "the law agrees with the full dynamics, but"
+            agreement = (f"the law differs from the full dynamics by up to {dev}, and" if bad else
+                         "the law agrees with the full dynamics, but" if len(tested) == len(rows) else
+                         "the law is not tested at every bias, and")
             out["obstruction_in_nonlinear_stage"] = (
                 f"{agreement} the written states at the end of the "
                 f"sweep do not retain the choice: {100 * hold['switching_fraction']:.0f} % of the trajectories change "
@@ -1956,6 +2041,8 @@ def law_at(real: Realization, nf: Dict, rng, rate: float = 0.02, noise: Optional
                 "the linear stage (noise during the nonlinear stage, or a further mode brought into play), and the "
                 f"written states retain it ({100 * hold['switching_fraction']:.0f} % change state during a hold of "
                 f"{sweep.T:.3g} time units)")
+        elif len(tested) < len(rows):
+            out["write_class"] = "not tested"
         else:
             out["write_class"] = "linear-stage write"
     if k >= 2 and unsettled > UNSETTLED_LIMIT:
@@ -1963,7 +2050,7 @@ def law_at(real: Realization, nf: Dict, rng, rate: float = 0.02, noise: Optional
         out["unsettled_at_end"] = unsettled
         out["unsettled_in"] = parts
         out["write_class"] = "not settled at the end of the sweep"
-        if certify:
+        if certify and out["certified"] is not None:       # None: the full dynamics did not test the law at all
             out["certified"] = False
             out["sector_certified"] = False
     return out
@@ -1979,6 +2066,8 @@ def _one_direction(rows: List[Dict], coords: List[List[float]], floor: float) ->
         for c in sorted({r["bias_floors"] for r in rows}):
             rp = next(r for r in rows if r["bias_floors"] == c and r["direction"][0] > 0)
             rm = next(r for r in rows if r["bias_floors"] == c and r["direction"][0] < 0)
+            if src == "certificate" and not (rp.get("tested", True) and rm.get("tested", True)):
+                continue
             pp = min(max(rp[src][plus], 1e-4), 1 - 1e-4)
             pm = min(max(rm[src][minus], 1e-4), 1 - 1e-4)
             zp, zm = ND.inv_cdf(pp), ND.inv_cdf(pm)

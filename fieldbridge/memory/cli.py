@@ -312,7 +312,17 @@ def _md_complete(spec_question: str, rep: Dict) -> str:
                                  f"{[round(p, 3) for p in r['law']]} / {[round(p, 3) for p in r.get('certificate', [])]}")
             if "certified" in L:
                 lines.append("  - certificate: " + ("the law agrees with the full stochastic dynamics" if L["certified"]
-                                                     else L.get("obstruction_in_nonlinear_stage", "not certified")))
+                                                     else L.get("obstruction_in_nonlinear_stage",
+                                                                "not certified" if L["certified"] is False else "none")))
+            if "not_tested" in L:
+                lines.append(f"  - {L['not_tested']}")
+            if "certificate_scheme" in L:
+                h = L["certificate_scheme"]
+                why = (f"Euler-Maruyama's step would remove {100 * h['euler_damping_lost']:.0f} % of the damping of a written "
+                       "state" if h["because"] == "damping" else "trajectories diverge under Euler-Maruyama's")
+                lines.append(f"  - the full dynamics are integrated by Heun's scheme at the step {h['dt']:.3g}, since "
+                             f"{why}; halving the step changes no probability by more "
+                             f"than {h['change_under_halving']:.3f}")
         lines.append("")
     return "\n".join(lines) + f"\n{BOUNDARY}\n"
 

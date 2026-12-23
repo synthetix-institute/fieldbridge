@@ -251,7 +251,10 @@ of 0.29 and each of the second kind with 0.04, averaged over the biases, and the
 write points. The law gives the second kind 42 % of the outcomes in all, and the full dynamics 12 %. On the Ising
 machine the shares are 7 % and 0.5 %. The preference is therefore stronger than the law of the linear stage
 contains, and it shows more clearly at the corrected noise, which is larger. On the parametric-oscillator triangle only
-three of the six configurations occur, in the law as in the full dynamics.
+three of the six configurations occur, in the law as in the full dynamics. The written states of this triangle turn twelve
+times faster than they relax, and the Euler-Maruyama step would remove 18 % of their damping. The program now follows every
+written state along the sweep and integrates by Heun's scheme where this fraction exceeds 10 %. The largest differences
+are then 0.037 and 0.049, which is the same result within the statistical error.
 
 At the first of the two write points of the rf-SQUID triangle the survey listed only five of the six frustrated
 configurations, and the 4 % of the trajectories that ended in the sixth were counted in the others. The program looked for
@@ -277,10 +280,15 @@ amplitude, so the Kerr shift moves this mode away from resonance, and the six fr
 stable states up to the end of the sweep.
 
 The program now recognises that the cubic term vanishes in every direction and uses the noise of the material, the
-vacuum noise $\kappa/8 = 0.125$. At this noise the states are too shallow to retain a choice: 86 % of the trajectories
-change state during a hold, and the full dynamics give each of the six configurations a probability near one sixth, an
-equilibrium write. About 16 % of the trajectories of this run still diverge at the declared time step, and none in a
-second-order scheme with the same step. At weaker noise the law of the plane holds. At a noise strength of $10^{-4}$
+vacuum noise $\kappa/8 = 0.125$. At this noise the Euler-Maruyama scheme cannot follow the trajectories: nearly all of
+them diverge at the declared time step of 0.005, and up to 17 % still did at a quarter of it. The program therefore
+integrates such a write point by Heun's scheme, which is of second order in the rotation, and halves the step until the
+probabilities no longer change. No trajectory diverges. The states are too shallow to retain a choice: 83 % of the
+trajectories change state during a hold, and the full dynamics give each of the six configurations a probability between
+0.14 and 0.20, an equilibrium write. In a separate run at a bias of one noise floor, with 8000 trajectories for each of
+four directions, the probabilities at the steps 0.0025 and 0.00125 differ by at most 0.007, about one standard error. If
+trajectories still diverge after these steps, the program reports that the full dynamics do not test the law. At weaker
+noise the law of the plane holds. At a noise strength of $10^{-4}$
 (option `--noise` of `memory complete`) it agrees with the full dynamics to within 0.025 at a bias of one noise floor and 0.019 at two, fewer than 0.1 % of the
 trajectories change state during the hold, and the law is certified.
 
@@ -288,12 +296,17 @@ trajectories change state during the hold, and the law is certified.
 through its amplitude loses its state through a subcritical pitchfork and jumps to a distant branch. The choice is
 made while the deviation still grows linearly, before the jump, so the response keeps the constant of the
 pitchfork: 1.35 from the law and 1.32 from the full dynamics, certified. Module 13 explains why a first-order switch obeys the same law.
+On the distant branch the state turns 15 times faster than it relaxes, and the Euler-Maruyama step of the survey made this
+state unstable: the trajectories circled around it at a finite distance, with their choice unchanged. By Heun's scheme,
+which the program now uses here, the full dynamics give 1.33 and the law is certified as before.
 
 **Where the cubic term vanishes, the vacuum decides.** The Kerr-cat qubit at zero detuning, and the in-phase mode of
 two coupled Kerr parametric oscillators, have no cubic term in the reduced equation, and the leading term is of fifth
 order. The full dynamics give a response of only 0.04 and 0.09, against 1.33 for the pitchfork, and about half of the
 trajectories change state during a hold at the end of the sweep (50 % in both): with the noise of the vacuum the
-written states do not retain the choice. The law keeps the pitchfork's sign rule and
+written states do not retain the choice. In this survey 3.5 to 4.9 % of the trajectories had diverged at these two
+write points, for the numerical reason described above. Recomputed without a divergence, the responses at the same bias of one
+noise floor are 0.11 and 0.05, and the classification is the same. The law keeps the pitchfork's sign rule and
 gives 1.35 for the Kerr-cat qubit, so it is not certified and the class is an equilibrium write. For the pair the terms
 of the next order, through the coupling to the other oscillator, change the statistic by 0.47 per noise floor: the law
 gives 1.98, and it says that it is not claimed there. The

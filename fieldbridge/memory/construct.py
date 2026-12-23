@@ -669,18 +669,36 @@ def swept_write_check(real: Realization, nf: Dict, rng, target_p: float = 0.8, r
         D_s = D * float(w @ w)
         h_s = z * sqrt(D_s) * rate ** 0.25 / np.pi ** 0.25
         strength = h_s / h_per[1] if sg > 0 else -h_s / h_per[sg]
-        q = np.repeat(qc[None], n, axis=0)
-        q, _, _ = an.integrate(real, q, 2 * t_half, D, gen, over={}, write=(targets[sg], strength), control_path=path,
-                               dt=dt)
-        s = real.carrier.diff(np.repeat(qc[None], n, axis=0), q) @ w
-        m = float(np.mean(s > 0 if sg > 0 else s < 0))
-        return {"D": float(D), "D_along_mode": D_s, "gamma": D_s * a3 / rate, "h": float(strength),
+
+        def sweep(scheme, step):
+            return an.integrate(real, np.repeat(qc[None], n, axis=0), 2 * t_half, D, gen, over={},
+                                write=(targets[sg], strength), control_path=path, dt=step, scheme=scheme)[0]
+
+        def on_its_side(x):
+            s = real.carrier.diff(np.repeat(qc[None], len(x), axis=0), x) @ w
+            return s > 0 if sg > 0 else s < 0
+
+        with np.errstate(all="ignore"):
+            q = sweep("euler", dt)
+        how: Dict[str, object] = {}
+        if an.diverged(q) > an.DIVERGED_LIMIT:
+            # the scheme and not the model may have lost them: Heun's scheme, at a step whose half gives the same outcome
+            q, how = an.halved_until_stable(lambda step: sweep("heun", step), lambda x: [float(np.mean(
+                on_its_side(x[np.all(np.isfinite(x), axis=1)]))) if np.any(np.all(np.isfinite(x), axis=1)) else 0.0], dt)
+        lost = an.diverged(q)
+        if lost > 0:
+            how["diverged"] = lost
+        # a trajectory that diverged ended on neither side
+        ends = q[np.all(np.isfinite(q), axis=1)]
+        m = float(np.mean(on_its_side(ends))) if len(ends) else float("nan")
+        return {**({"integration": how} if how else {}), "D": float(D), "D_along_mode": D_s, "gamma": D_s * a3 / rate, "h": float(strength),
                 "h_along_mode": float(h_s), "measured": m, "stderr": float(sqrt(m * (1 - m) / n))}
 
     D_law = gamma * rate / (a3 * float(w @ w))
     n_sign = max(1, n_traj // len(signs))
     inside: Dict[int, Dict] = {}
     extra: Dict[int, Dict] = {sg: {} for sg in signs}
+    lost_in_runs: List[float] = []
     if replicates > 1:
         # independent streams, not consecutive stretches of one stream: a stretch shifted by a few draws assigns
         # nearly the same noise to the trajectories in another order and repeats the count. The streams of the
@@ -691,6 +709,7 @@ def swept_write_check(real: Realization, nf: Dict, rng, target_p: float = 0.8, r
             parts = [run(sg, D_law, np.random.default_rng(s), n_each)
                      for s in seeds[i * replicates:(i + 1) * replicates]]
             ms = np.array([p["measured"] for p in parts])
+            lost_in_runs += [(p.get("integration") or {}).get("diverged", 0.0) for p in parts]
             m = float(ms.mean())
             se_binomial = sqrt(m * (1 - m) / (n_each * replicates))
             se_runs = float(ms.std(ddof=1) / sqrt(replicates))
@@ -700,6 +719,10 @@ def swept_write_check(real: Realization, nf: Dict, rng, target_p: float = 0.8, r
     else:
         for sg in signs:
             inside[sg] = run(sg, D_law, rng, n_sign)
+    lost = max([(r.get("integration") or {}).get("diverged", 0.0) for r in inside.values()] + lost_in_runs)
+    if lost > an.DIVERGED_LIMIT:
+        return {"unresolved": f"the law was not measured: {100 * lost:.0f} % of the trajectories of its check diverge, also "
+                              "by Heun's scheme at a halved step", "dt": dt, "diverged": lost}
     own = {sg: run(sg, real.noise, rng, n_sign) for sg in signs}
     # the equations simulated: drift at three probe states at the start, middle and end of the sweep, the bias toward
     # +mode and the noise of the test

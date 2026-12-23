@@ -92,7 +92,7 @@ def law_summary(law) -> Dict:
     out = {k: law[k] for k in ("status", "law_kind", "critical_dimension", "dynamical_critical_dimension", "second_rate",
                                "slow_modes", "certified", "sector_certified", "obstruction_in_nonlinear_stage", "write_class", "next_order", "next_order_not_small", "selection", "push_kept_whole",
                                "rate", "lag_at_crossing", "rate_at_crossing", "noise_ratio", "quadratic_ratio",
-                               "vanishing_cubic")
+                               "vanishing_cubic", "not_tested", "certificate_scheme", "states_found_from_trajectories")
            if k in law}
     if isinstance(law.get("stable_states"), list):
         out["stable_states"] = len(law["stable_states"])
@@ -390,6 +390,14 @@ def class_text(L: Dict) -> str:
     return ""
 
 
+def certificate_text(L: Dict) -> str:
+    """Whether the full dynamics agree with a law. None says that they do not test it: trajectories diverged, or the
+    probabilities still change with the time step."""
+    if "certified" not in L:
+        return ""
+    return ", not tested" if L["certified"] is None else ", certified" if L["certified"] else ", not certified"
+
+
 def completion_cell(c: Dict) -> str:
     """The completions of a record or of a predictions row, with their laws, certificates, classes and one-direction
     constants."""
@@ -402,7 +410,7 @@ def completion_cell(c: Dict) -> str:
         kind = e.get("completion", "")
         if "law" in e:
             L = e["law"]
-            cert = "" if "certified" not in L else (", certified" if L["certified"] else ", not certified")
+            cert = certificate_text(L)
             od = one_direction_text(L)
             parts.append(f"{kind}: {L.get('status', '')}{cert}{class_text(L)}" + (f"; {od}" if od else ""))
         elif "unfoldings" in e:
@@ -410,7 +418,7 @@ def completion_cell(c: Dict) -> str:
             if done:
                 u = done[0]
                 L = u.get("law", {})
-                cert = "" if "certified" not in L else (", certified" if L["certified"] else ", not certified")
+                cert = certificate_text(L)
                 od = one_direction_text(L)
                 parts.append(f"{kind}: cusp unfolded along {u['second']} ({u.get('kind_along_sweep', '')} along the "
                              f"sweep); law {L.get('status', '')}{cert}{class_text(L)}" + (f"; {od}" if od else ""))
