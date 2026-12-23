@@ -149,14 +149,87 @@ def _relaxed(real: Realization, q: np.ndarray, over: Dict) -> np.ndarray:
     return np.asarray(qq, float)[0]
 
 
+REACHED_OFTEN = 10    # a search for stable states goes on until its starts have reached every state it knows this often
+SEARCH_BATCH = 40     # relaxed starts added at a time, at least one batch
+SEARCH_LIMIT = 320    # ... and at most this many
+SEARCH_STEPS = 4000   # Runge-Kutta steps of a relaxed start: they take it near a state, and Newton does the rest
+SEARCH_SEED = 20261223   # the relaxed starts have their own generator: they do not move the caller's
+MARGINAL = 1e-6       # a state whose slowest rate is below this times its fastest belongs to a family of states
+
+
+def _marginal(kappa: np.ndarray) -> bool:
+    return float(np.min(np.abs(np.real(kappa)))) <= MARGINAL * max(float(np.max(np.abs(kappa))), 1e-12)
+
+
+def _relaxed_starts(real: Realization, rng, over: Dict) -> List[np.ndarray]:
+    """SEARCH_BATCH random states after a noise-free relaxation of at most SEARCH_STEPS steps of the fastest rate
+    (analysis.rate_dt). It need not settle: a weakly damped state would take minutes to."""
+    q, dt = real.carrier.sample(rng, SEARCH_BATCH), an.rate_dt(real)
+    with np.errstate(all="ignore"):
+        for i in range(SEARCH_STEPS):
+            q = real.carrier.wrap(_rk4_step(lambda x, _: real.F(x, **over), q, 0.0, dt))
+            if i % 200 == 199:
+                q = q[np.all(np.isfinite(q), axis=1)]
+                if not len(q) or float(np.max(np.linalg.norm(real.F(q, **over), axis=1))) < 1e-6:
+                    break
+    return [x for x in q if np.all(np.isfinite(x))]
+
+
+def _search(real: Realization, rng, over: Dict, n_starts: int, seeds, same) -> List[np.ndarray]:
+    """The stable zeros of the drift, each once, in the order in which they are found; same(q, kappa, s, kappa_s) says
+    whether two zeros are one. Damped Newton starts first from the seeds and from n_starts random states, and then from
+    the ends of noise-free relaxations of further random states.
+
+    A fixed number of Newton searches misses states, for two reasons. Newton follows the inverse Jacobian and not the
+    dynamics, and prefers saddles where they are many: on the triangle of rf-SQUIDs at beta = 1.5, whose eight states lie
+    outside the box of the starts, 2 of 300 searches end at a stable state, while relaxations from 60 of the same starts
+    reach all eight. And a state that is found seldom can be missed by chance: at the end of the sweep through beta =
+    1.177 each of the six frustrated states is found by 0 to 10 of 40 searches, and the one that was missed holds 4 % of
+    the trajectories.
+
+    How often the known states have been reached says how likely a miss is: a state as easy to reach as the one reached
+    least, n times, is missed with probability about exp(-n), and one half as easy with exp(-n / 2). After a first batch
+    of relaxed starts the search therefore goes on until every known state, those found from the seeds included, has been
+    reached REACHED_OFTEN times, or until SEARCH_LIMIT relaxed starts. States with a marginal direction are left out of
+    this count and are not added by the relaxed starts, since on a continuous family of states every start ends at another
+    point."""
+    found: List[Tuple[np.ndarray, np.ndarray]] = []
+    hits: List[int] = []
+
+    def add(starts, count: int, isolated_only: bool = False) -> None:
+        for q in starts:
+            q, ok = an.newton(real, q, over)
+            if not ok or not np.all(np.isfinite(q)):
+                continue
+            kappa = an.kappa_spectrum(real, q, over)
+            if an.n_unstable(kappa) != 0:
+                continue
+            j = next((i for i, (s, ks) in enumerate(found) if same(q, kappa, s, ks)), None)
+            if j is None:
+                if isolated_only and _marginal(kappa):
+                    continue
+                found.append((np.asarray(q, float), kappa))
+                hits.append(0)
+                j = len(found) - 1
+            hits[j] += count
+
+    first = real.carrier.sample(rng, n_starts)
+    if seeds is not None and len(seeds):
+        add(np.atleast_2d(np.asarray(seeds, float)), 0)
+    add(first, 1)
+    own, relaxed = np.random.default_rng(SEARCH_SEED), 0
+    while n_starts > 0 and relaxed < SEARCH_LIMIT and (
+            relaxed == 0 or any(h < REACHED_OFTEN and not _marginal(k) for h, (_, k) in zip(hits, found))):
+        add(_relaxed_starts(real, own, over), 1, isolated_only=True)
+        relaxed += SEARCH_BATCH
+    return [q for q, _ in found]
+
+
 def stable_states(real: Realization, rng, over: Dict, n_starts: int = 40, seeds=None) -> List[np.ndarray]:
     """Stable fixed points at `over`, from random starts and from the given seeds (states that a sweep reaches: the
-    written states can lie outside the box from which random starts are drawn)."""
-    out = []
-    for q, kap in an.fixed_points(real, rng, n_starts, over, seeds=seeds):
-        if an.n_unstable(kap) == 0:
-            out.append(np.asarray(q, float))
-    return out
+    written states can lie outside the box from which random starts are drawn), each zero once (analysis.same_zero).
+    How the search decides that no state is missing is described in _search."""
+    return _search(real, rng, over, n_starts, seeds, lambda q, kq, s, ks: an.same_zero(real, q, kq, s, ks, over))
 
 
 def stable_zeros(real: Realization, rng, over: Dict, n_starts: int = 40, seeds=None) -> List[np.ndarray]:
@@ -188,12 +261,45 @@ def end_states(real: Realization, rng, over: Dict, n_starts: int = 40, seeds=Non
     (states at +-0.023 on a carrier of scale 3, against a tolerance of 0.15), they are taken as one state and the write
     is reported as having no choice."""
     tol = ROOT_MERGE * an.base_length(real) * np.sqrt(real.carrier.dim)
-    out: List[np.ndarray] = []
-    for q in stable_zeros(real, rng, over, n_starts, seeds):
-        c = an._canon(real, q)
-        if not any(real.carrier.distance(c, an._canon(real, s)) < tol for s in out):
-            out.append(q)
-    return out
+    return _search(real, rng, over, n_starts, seeds,
+                   lambda q, kq, s, ks: real.carrier.distance(an._canon(real, q), an._canon(real, s)) < tol)
+
+
+STATE_CHECKS = 32   # final states of each bias from which Newton looks for a state that the search missed: this many
+                    # farthest from every known state, and as many evenly spaced
+
+
+def states_of_trajectories(real: Realization, finals: Sequence[np.ndarray], stable: List[np.ndarray],
+                           over: Dict) -> List[np.ndarray]:
+    """The stable states that trajectories have reached and that `stable` does not hold. A final state belongs to such a
+    state when Newton from it converges to a stable zero that is none of the known ones and is nearer to it than all of
+    them. The random starts of the search need not reach every state; this check asks the trajectories themselves, so
+    that none is assigned to a state it is not in for want of its own."""
+    tol = ROOT_MERGE * an.base_length(real) * np.sqrt(real.carrier.dim)
+    known, new = list(stable), []
+
+    def nearest(q: np.ndarray) -> np.ndarray:
+        return np.min(np.linalg.norm(real.carrier.diff(q[:, None, :], np.array(known)[None, :, :]), axis=-1), axis=1)
+
+    for q in finals:
+        q = q[np.all(np.isfinite(q), axis=1)]
+        if not len(q):
+            continue
+        far = np.argsort(-nearest(q), kind="stable")[:STATE_CHECKS]
+        even = np.linspace(0, len(q) - 1, min(STATE_CHECKS, len(q))).astype(int)
+        for i in dict.fromkeys(np.concatenate([far, even]).tolist()):
+            z, ok = an.newton(real, q[i], over)
+            if not ok or not np.all(np.isfinite(z)):
+                continue
+            kappa = an.kappa_spectrum(real, z, over)
+            if an.n_unstable(kappa) != 0 or _marginal(kappa):
+                continue
+            if any(real.carrier.distance(an._canon(real, z), an._canon(real, s)) < tol for s in known):
+                continue
+            if float(np.linalg.norm(real.carrier.diff(q[i], z))) < float(nearest(q[i][None])[0]):
+                known.append(np.asarray(z, float))
+                new.append(known[-1])
+    return new
 
 
 def _space_directions(k: int) -> List[np.ndarray]:
@@ -288,6 +394,14 @@ def unsettled_fraction(real: Realization, finals: np.ndarray, stable: List[np.nd
     from_ref = np.linalg.norm(real.carrier.diff(reference[None], q), axis=-1)
     amplitude = np.linalg.norm(real.carrier.diff(reference[None], S[lab]), axis=-1)
     return float(np.mean(from_ref < 0.5 * amplitude))
+
+
+def unsettled_parts(real: Realization, lin: List[Dict], sims: List[np.ndarray], stable: List[np.ndarray]) -> Dict[str, float]:
+    """The largest fraction, over the biases, that has not left the unwritten state at the end of the sweep: of the samples
+    of the law and of the trajectories of the full dynamics. The two differ. Where the outcome map is a flow without noise,
+    a sample near the unwritten state leaves it more slowly than a trajectory, which the noise keeps moving."""
+    return {"law": max([unsettled_fraction(real, r["final"], stable, r["reference_end"]) for r in lin], default=0.0),
+            "full_dynamics": max([unsettled_fraction(real, q, stable, r["reference_end"]) for q, r in zip(sims, lin)], default=0.0)}
 
 
 def _rk4_step(f, q, t, h):
@@ -1680,14 +1794,26 @@ def law_at(real: Realization, nf: Dict, rng, rate: float = 0.02, noise: Optional
             tgt = qc + far * u
             per = float(np.linalg.norm(L.T @ real.write_force(q0, tgt, 1.0)))
             targets.append(tgt); strengths.append(c * floor / max(per, 1e-12)); keys.append((c, e))
-    lin = linear_stage_law(real, sweep, q0, R, L, targets, strengths, D, stable, n_samples, rng, crossing=crossing)
-    reduced, validity = None, None
-    if k == 1 and reduce_one:
-        try:
-            reduced, validity = reduced_law(real, sweep, q0, targets, strengths, D, stable, n_samples, rng,
+    def derive(stable):
+        lin = linear_stage_law(real, sweep, q0, R, L, targets, strengths, D, stable, n_samples, rng, crossing=crossing)
+        if k == 1 and reduce_one:
+            try:
+                return (lin,) + reduced_law(real, sweep, q0, targets, strengths, D, stable, n_samples, rng,
                                             crossing=critical_space(real, nf, k_static))
-        except (ValueError, np.linalg.LinAlgError):
-            reduced = None
+            except (ValueError, np.linalg.LinAlgError):
+                pass
+        return lin, None, None
+
+    lin, reduced, validity = derive(stable)
+    sims: List[np.ndarray] = []
+    from_trajectories = 0
+    if certify:
+        sims = certificate(real, sweep, q0, targets, strengths, D, n_traj, rng)
+        missed = states_of_trajectories(real, sims, stable, sweep.over(sweep.T))
+        if missed:
+            # the law assigns its samples to the states of the list: it is derived again with the complete one
+            stable, from_trajectories = stable + missed, len(missed)
+            lin, reduced, validity = derive(stable)
     rows = []
     for (c, e), r in zip(keys, lin):
         rows.append({"bias_floors": c, "direction": e.tolist(),
@@ -1705,9 +1831,7 @@ def law_at(real: Realization, nf: Dict, rng, rate: float = 0.02, noise: Optional
         # that itself favours one state), the linear-stage law with its outcome map otherwise (the flow of the samples
         # from the mapping time, or, where the deviation has reached the written amplitude by then, the sector law there)
         row["law"] = row["reduced_law"] if reduced is not None else row["linear_stage_law"]
-    sims: List[np.ndarray] = []
     if certify:
-        sims = certificate(real, sweep, q0, targets, strengths, D, n_traj, rng)
         for row, qf in zip(rows, sims):
             lab = assign(real, qf, stable)
             row["certificate"] = _probs(lab, len(stable))
@@ -1777,6 +1901,8 @@ def law_at(real: Realization, nf: Dict, rng, rate: float = 0.02, noise: Optional
                         "at this write point, where the terms overshoot on the case held out, and the law is not claimed")
     if extended is not None:
         out["sweep_extended_for_saturation"] = extended
+    if from_trajectories:
+        out["states_found_from_trajectories"] = from_trajectories
     if validity is not None:
         out["reduction_validity"] = validity
         if not validity["slow"]:
@@ -1788,8 +1914,8 @@ def law_at(real: Realization, nf: Dict, rng, rate: float = 0.02, noise: Optional
                 f"eliminated directions there (ratio {validity['ratio']:.3g}, at or above {REDUCED_SLOW:g}): the one-coordinate "
                 "reduction does not hold over the amplitudes the write crosses, and the law is the linear stage with the "
                 "outcome map")
-    unsettled = max([unsettled_fraction(real, r["final"], stable, r["reference_end"]) for r in lin]
-                    + [unsettled_fraction(real, qf, stable, r["reference_end"]) for qf, r in zip(sims, lin)], default=0.0)
+    parts = unsettled_parts(real, lin, sims, stable)
+    unsettled = max(parts.values())
     if k > k_static:
         out["slow_modes"] = (f"{k - k_static} direction(s) with a rate below {SLOW_FACTOR:g} sqrt(rate) = "
                              f"{SLOW_FACTOR * sqrt(rate):.3g} at the write point relax less than once during the passage: "
@@ -1835,6 +1961,7 @@ def law_at(real: Realization, nf: Dict, rng, rate: float = 0.02, noise: Optional
     if k >= 2 and unsettled > UNSETTLED_LIMIT:
         # labels assigned before the choice: a law and a certificate that agree here agree on nothing
         out["unsettled_at_end"] = unsettled
+        out["unsettled_in"] = parts
         out["write_class"] = "not settled at the end of the sweep"
         if certify:
             out["certified"] = False

@@ -147,6 +147,14 @@ The moments are stepped to second order. The forcing of a moving branch enters t
 
 A sweep starts on the unwritten branch, followed back from the write point, wherever that branch is stable at the start. A sweep whose start lies on another stable state never comes to the write point, and it is reported as such, with no law. A start that does not relax at all is also reported.
 
+The stable states at the end of the sweep, among which the write chooses, are searched for in two ways. Damped Newton runs
+from the states that the sweep reaches and from 40 random states, and then from the ends of noise-free relaxations of
+further random states, 40 at a time, until every known state has been reached ten times (at most 320 relaxations). Newton
+alone prefers saddles where they are many: on the rf-SQUID triangle at β = 1.5, 2 of 300 Newton searches end at one of the
+eight stable states, while 60 relaxations reach all of them. The final states of the full dynamics are checked as well. If
+Newton from one of them converges to a stable state that is not in the list and lies nearer to it than every listed one, this
+state is added, the law is derived again with the complete list, and `states_found_from_trajectories` counts such states.
+
 The class of a completed write reads the hold first: a choice that the noise exchanges during a hold is an equilibrium write, even where the law agrees with its certificate.
 
 The outcome map of the completion starts one e-fold after the crossing (the mapping time). In two or more directions
@@ -178,7 +186,9 @@ the crossing, and at very weak noise (Gamma below about 1.4e-4) the fluctuation 
 directions the rung then runs the sweep one scaled time past the saturation time, which it reports as
 `sweep_extended_for_saturation`. Where more than 5% of the final states are still at the unwritten state, `unsettled_at_end`
 is set, the class says so and nothing is certified: their labels come from where the noise left them, and a law and a
-certificate can agree on such labels while both are wrong.
+certificate can agree on such labels while both are wrong. `unsettled_in` gives the fraction for the samples of the law and
+for the trajectories of the full dynamics separately: where the outcome map is a flow without noise, samples near the
+unwritten state leave it more slowly than the trajectories do.
 
 The certificate compares probabilities with a tolerance of 0.02, so that it cannot test a law whose response is close to
 zero: at a constant of 0.04 every probability lies within 0.02 of one half. The rung has no such law. The linear stage
