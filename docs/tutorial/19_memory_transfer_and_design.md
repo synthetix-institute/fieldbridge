@@ -101,6 +101,15 @@ rather than returned. The driven Kerr resonator depends on its loss rate only th
 $\kappa = 2\Delta/\sqrt{3}$ has a mirror image at negative loss; with `"bounds": {"kappa": [0, null]}` the fold
 followed from the high branch stops at $\kappa = 0$ and the cusp at positive loss is returned.
 
+A fold is followed in both directions of the free parameter, first over a change of $4\max(|p_0|, 1)$ from its
+starting value $p_0$. If no cusp is reached there, the search continues to $100\max(|p_0|, 1)$, because a parameter
+that starts at zero, such as a detuning, gives no scale of its own: the two folds of the spin ensemble of Module 15
+meet at a cavity detuning of 6.6. In the longer range $a_2$ can also become small without a cusp, so only a change of
+its sign, or an end of the fold where $a_2$ is below a hundredth of its starting value, is accepted. Where both
+directions reach a cusp, the one nearer the starting value is returned, and of two at equal distance the one at the
+larger value of the parameter. For a parameter that starts at zero, the mirror cusps at $\pm p$ are therefore reported
+as the positive one.
+
 | Realization | Free parameter | Fold (obstruction) | Cusp | Sweep direction | Kind along the sweep |
 | --- | --- | --- | --- | --- | --- |
 | Schlögl reactor | autocatalytic feed $a$ | $b = 1.49$ and $2.26$; $a_2 = \mp 1.73$ | $a = 4.153$, $b = 2.654$, $x = 1.384$ | $db/da = -1.917$ | supercritical pitchfork |

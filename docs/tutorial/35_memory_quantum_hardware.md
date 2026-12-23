@@ -169,9 +169,11 @@ and $0.345$ in units of the cavity loss. A detuning of the cavity or of the spin
 cases at the same drive, $\eta = 0.373$: the stationary state depends on the two detunings in the same way when each
 is measured in the relaxation rate of its own amplitude, and the cusp lies at 13.2 of these units, a cavity detuning
 of 6.62 or a spin detuning of 13.2. The two folds approach each other as the detuning grows and merge at this cusp.
-The survey lists it for the lower fold only: the search follows a fold until the second parameter has changed by about
-four times its starting value, or by about four units where that value is zero, as it is here, and from the upper fold
-it stopped before the cusp. The response to a bias is that of the pitchfork, 1.25 to 1.30 in the full dynamics with
+The survey lists it for the lower fold only, and for the cavity detuning at its mirror image, a detuning of −6.62. The
+search then followed a fold only until the second parameter had changed by about four times its starting value, or by
+about four units where that value is zero, as it is here, and from the upper fold it stopped before the cusp. It now
+continues to a hundred of these units where no cusp has been reached, and finds the cusp at the positive detuning from
+both folds. The response to a bias is that of the pitchfork, 1.25 to 1.30 in the full dynamics with
 the cavity detuned and 1.29 to 1.33 with the spins detuned, but the offset is not that of the law: 0.58 to 0.61
 against 0.92 to 0.96, and 0.04 to 0.08 against 0.29 to 0.34. The written states do not retain the choice, since 19 %
 and 17 % of the trajectories change state during a hold at the end of the sweep, so both are equilibrium writes and

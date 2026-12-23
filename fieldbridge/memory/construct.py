@@ -176,6 +176,12 @@ def _fold_equations(real, param, second, h):
 
 
 CUSP_TIE = 1e-2  # |a2| relative to its start below which a direction counts as having reached a cusp
+FOLD_RANGE = 4.0  # a fold is followed over this change of the second parameter, in units of max(|p0|, 1), before the
+                  # two directions are compared ...
+FAR_RANGE = 100.0  # ... and over this one where neither direction has reached a cusp by then. A parameter that starts at
+                   # zero, as a detuning, gives no scale of its own, and its cusp can lie at the scale of another rate.
+                   # The steps grow by 1.3, so that the longer range costs some ten steps more
+SAME_DISTANCE = 1e-2  # two cusps whose distances from the starting value differ by less than this share are at equal distance
 
 
 def _follow_fold(real, param, second, q0, v0, p0, h, max_steps: int = 400, stops: Optional[List[Dict]] = None,
@@ -184,13 +190,19 @@ def _follow_fold(real, param, second, q0, v0, p0, h, max_steps: int = 400, stops
     coefficient a2 changes sign or nearly vanishes. |a2| need not fall at the first step, so each direction is
     followed over its whole range before the directions are compared. Returns the point nearest the cusp.
 
+    The range is FOLD_RANGE. Where no direction has reached a cusp within it, the directions that ended at the range
+    are continued to FAR_RANGE. Over that distance a2 can also decay without a cusp, so a continued direction counts
+    only where a2 changes sign or where the fold ends, with |a2| below CUSP_TIE times its value at the start; if none
+    does, the point reached within FOLD_RANGE stands. A change of sign counts only where a2 is that small on both sides
+    of it: the two folds that meet at a cusp have a2 of opposite sign, and a long step can land on the other one.
+
     Where both directions reach a cusp, that is, end with |a2| below CUSP_TIE times its value at the start, the
     smaller |a2| decides nothing: next to a cusp the fold equations turn singular, so one direction can step across
     a2 = 0 while the other stalls just short of it, and which ends nearer zero is set by the steps and by rounding.
     This happens wherever the second parameter enters the steady states only through its square (a loss rate, a
     detuning), which places two mirror cusps at +-p*. The cusp reached by the smaller change of the second parameter
-    from its starting value is then returned, and of two at equal distance the one at the larger value (for mirror
-    cusps, the non-negative parameter).
+    from its starting value is then returned, and of two at equal distance (SAME_DISTANCE) the one at the larger value
+    (for mirror cusps, the non-negative parameter).
 
     The bounds of the realization are not crossed: a step past a bound of the second parameter is shortened to end on
     it, and the direction stops there; a direction also stops before a step that would take the control past its
@@ -206,16 +218,20 @@ def _follow_fold(real, param, second, q0, v0, p0, h, max_steps: int = 400, stops
         return None
     lo, hi = domain(real, second) if bounded else (-np.inf, np.inf)
     c_lo, c_hi = domain(real, param) if bounded else (-np.inf, np.inf)
-    scale = max(abs(p0), 1.0)
-    ends = []
-    for direction in (+1.0, -1.0):
-        best = None
-        dp = 0.01 * scale * direction
-        yy, pv, a2p, vref = y.copy(), p0, a2_0, vec0
-        path = [(pv, float(yy[n]), a2p)]
-        stop = None
-        for _ in range(max_steps):
-            if abs(dp) < 1e-7 * scale or abs(pv - p0) > 4 * scale:
+    scale, tie = max(abs(p0), 1.0), CUSP_TIE * abs(a2_0)
+
+    def follow(d, reach):
+        """Continue the direction d until the second parameter has changed by more than `reach`, or the fold ends.
+        d["end"] says how it ended: "range", "stalled", "bound", "crossed" (a2 through zero) or "lost"."""
+        yy, pv, a2p, vref, dp, best = d["y"], d["p"], d["a2"], d["vec"], d["dp"], d["best"]
+        path, stop, end = d["path"], None, "lost"
+        while d["steps"] < max_steps:
+            d["steps"] += 1
+            if abs(dp) < 1e-7 * scale:
+                end = "stalled"
+                break
+            if abs(pv - p0) > reach:
+                end = "range"
                 break
             trial = pv + dp
             onto = trial < lo or trial > hi
@@ -223,6 +239,7 @@ def _follow_fold(real, param, second, q0, v0, p0, h, max_steps: int = 400, stops
                 trial = lo if trial < lo else hi
                 stop = {"parameter": second, "bound": trial}
                 if trial == pv:
+                    end = "bound"
                     break  # the fold is already on the bound
             sol = root(fold, yy, args=(trial,), method="hybr")
             if not (sol.success and np.all(np.isfinite(sol.x)) and np.max(np.abs(sol.fun)) < 1e-7
@@ -231,6 +248,7 @@ def _follow_fold(real, param, second, q0, v0, p0, h, max_steps: int = 400, stops
                 continue
             if not c_lo <= sol.x[n] <= c_hi:
                 stop = {"parameter": param, "bound": c_lo if sol.x[n] < c_lo else c_hi}
+                end = "bound"
                 break  # the next point of the fold lies beyond the bound of the control
             try:
                 a2n, vn = a2_of(sol.x[:n], {param: sol.x[n], second: trial}, vref)
@@ -239,38 +257,57 @@ def _follow_fold(real, param, second, q0, v0, p0, h, max_steps: int = 400, stops
                 continue
             if real.carrier.kind == "orthant" and np.min(sol.x[:n]) < 1e-3 * real.carrier.scale:
                 break  # the fold reached the boundary of the orthant, where the drift need not be smooth
-            path.append((trial, float(sol.x[n]), a2n))
             if np.sign(a2n) != np.sign(a2p):
                 stop = None
-                # a zero crossing passes through small values; a jump through a singularity does not
-                if max(abs(a2n), abs(a2p)) < 0.5 * abs(a2_0):
-                    cand = {"y": sol.x if abs(a2n) < abs(a2p) else yy, "p": trial if abs(a2n) < abs(a2p) else pv,
-                            "path": list(path), "a2": min(abs(a2n), abs(a2p))}
-                    if best is None or cand["a2"] < abs(best["a2"]):
-                        best = cand
+                if max(abs(a2n), abs(a2p)) >= tie:
+                    # the two folds that meet at a cusp have a2 of opposite sign, and a long step lands on the other one
+                    # before the cusp. A shorter step stays on this fold; through a singularity no step is short enough
+                    dp = (trial - pv) / 2
+                    continue
+                end = "crossed"
+                path.append((trial, float(sol.x[n]), a2n))
+                if best is None or min(abs(a2n), abs(a2p)) < abs(best["a2"]):
+                    closer = abs(a2n) < abs(a2p)
+                    best = {"y": sol.x if closer else yy, "p": trial if closer else pv, "path": list(path),
+                            "a2": min(abs(a2n), abs(a2p))}
                 break
+            path.append((trial, float(sol.x[n]), a2n))
             if best is None or abs(a2n) < abs(best["a2"]):
                 best = {"y": sol.x, "p": trial, "path": list(path), "a2": a2n}
             yy, pv, a2p, vref = sol.x, trial, a2n, vn
             if onto:
+                end = "bound"
                 break  # the fold is on the bound of the second parameter
             dp *= 1.3
         if stop is not None and stops is not None:
             lower = stop["bound"] == (lo if stop["parameter"] == second else c_lo)
             stops.append({**stop, "side": "lower" if lower else "upper", "text": bound_text(real, stop["parameter"]),
                           second: float(pv), param: float(yy[n]), "state": yy[:n].tolist(), "a2": float(a2p)})
-        if best is not None:
-            ends.append(best)
+        return {"y": yy, "p": pv, "a2": a2p, "vec": vref, "dp": dp, "best": best, "path": path, "end": end,
+                "steps": d["steps"]}
+
+    def nearest(points):
+        """The cusp nearest the starting value, the one at the larger value among those at equal distance."""
+        near = min(abs(e["p"] - p0) for e in points)
+        return max((e for e in points if abs(e["p"] - p0) <= (1 + SAME_DISTANCE) * near), key=lambda e: e["p"])
+
+    directions = [follow({"y": y.copy(), "p": p0, "a2": a2_0, "vec": vec0, "dp": 0.01 * scale * sign, "best": None,
+                          "path": [(p0, float(y[n]), a2_0)], "steps": 0}, FOLD_RANGE * scale) for sign in (+1.0, -1.0)]
+    ends = [d["best"] for d in directions if d["best"] is not None]
+    reached = [e for e in ends if abs(e["a2"]) < tie]
+    if not reached:
+        for d in directions:
+            if d["end"] == "range":
+                far = follow({**d, "path": list(d["path"])}, FAR_RANGE * scale)
+                if far["end"] == "crossed" or far["end"] == "stalled" and abs(far["best"]["a2"]) < tie:
+                    reached.append(far["best"])
+    if reached:
+        return nearest(reached)
     if not ends:
         return None
-    reached = [e for e in ends if abs(e["a2"]) < CUSP_TIE * abs(a2_0)]
-    if len(reached) > 1:
-        best = min(reached, key=lambda e: (abs(e["p"] - p0), -e["p"]))
-    else:
-        best = min(ends, key=lambda e: abs(e["a2"]))
-    if abs(best["a2"]) < 0.2 * abs(a2_0):
-        return best
-    return None
+    least = min(abs(e["a2"]) for e in ends)
+    best = max((e for e in ends if abs(e["a2"]) <= (1 + 1e-6) * least), key=lambda e: e["p"])
+    return best if least < 0.2 * abs(a2_0) else None
 
 
 # a sweep direction whose cosine with the growth gradient of the critical mode is at most this crosses no critical line
