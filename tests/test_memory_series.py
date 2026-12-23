@@ -200,7 +200,8 @@ def test_a_drift_that_vanishes_along_the_critical_direction_is_a_line_of_states(
 def test_several_critical_directions_are_not_covered():
     nf = reduced(load(QUANTUM + "kpo_triangle.json"), 0.5)
     assert nf["critical_dimension"] == 2 and not nf["series"]["covered"]
-    assert "2 critical directions" in nf["series"]["reason"] and nf["a3"] == nf["fit"]["a3"]
+    assert "2 critical directions" in nf["series"]["reason"]
+    assert nf["a3"] == 0.0 and nf["critical_plane"]["covered"]   # the terms come from the plane, where the cubic vanishes
 
 
 def test_the_series_runs_through_the_realizations_that_wrap_a_drift():

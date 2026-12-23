@@ -294,6 +294,12 @@ def _md_complete(spec_question: str, rep: Dict) -> str:
                 continue
             lines.append(f"  - critical directions {L['critical_dimension']}, noise {L['noise']:.3g} ({L['noise_rule']}), "
                          f"rate {L['rate']}")
+            if "vanishing_cubic" in L:
+                lines.append(f"  - {L['vanishing_cubic']}")
+            elif L.get("quadratic_ratio", 0.0) > 1e-3:
+                lines.append(f"  - the quadratic term acts at {1 / L['quadratic_ratio']:.3g} of the amplitude at which the "
+                             "cubic does (quadratic_ratio = "
+                             f"{L['quadratic_ratio']:.3g})")
             for src, rows in (L.get("one_direction") or {}).items():
                 for x in rows:
                     lines.append(f"  - {src}: bias {x['bias_floors']} floors, response constant "

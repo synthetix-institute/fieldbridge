@@ -1347,20 +1347,27 @@ def locate_writes(real: Realization, rng, param: Optional[str] = None, values: O
     return sorted(out, key=lambda e: e["v"])
 
 
-def _slow_manifold_drift(real, q, vec, w, s, over, points: bool = False):
+def _slow_manifold_drift(real, q, vec, w, s, over, points: bool = False, plane=None):
     """Drift along vec on the slow manifold: for each s, the transverse coordinates are solved so that the
     drift has no component off vec (adiabatic elimination of the relaxing directions). Returns the drift and
     the largest remaining transverse drift relative to the largest drift along the grid, and with points=True also
-    the states on the manifold at the amplitudes s."""
+    the states on the manifold at the amplitudes s.
+
+    Where several directions are critical, `plane` holds the bases (R, L) of critical_basis. Only the directions that
+    relax are then eliminated: the state is q + s vec + z with L.z = 0, and z is solved so that the drift has no
+    component outside the critical space. The other critical directions keep their drift, since they do not relax."""
     n = q.size
-    if n == 1:
-        f = np.array([float(w[0] * real.F(real.carrier.wrap(q + si * vec), **over)[0]) for si in s])
-        return (f, 0.0, np.array([real.carrier.wrap(q + si * vec) for si in s])) if points else (f, 0.0)
+    if n == 1 or (plane is not None and plane[0].shape[1] == n):
+        X = np.array([real.carrier.wrap(q + si * vec) for si in s])
+        f = np.array([float(w @ real.F(x, **over)) for x in X])
+        return (f, 0.0, X) if points else (f, 0.0)
     from scipy.linalg import null_space
-    C = null_space(vec[None, :])
+    # the state moves along C and the drift is made to vanish along E; they differ only for a critical plane
+    C, E = ((null_space(vec[None, :]),) * 2 if plane is None else
+            (null_space(plane[1].T), null_space(plane[0].T)))
     f = np.empty(len(s))
     X = np.empty((len(s), n))
-    z_side = {1: np.zeros(n - 1), -1: np.zeros(n - 1)}
+    z_side = {1: np.zeros(C.shape[1]), -1: np.zeros(C.shape[1])}
     trans, total = 0.0, 0.0
     cap = 0.5 * float(np.max(np.abs(s)))
     for j in np.argsort(np.abs(s), kind="stable"):
@@ -1368,10 +1375,10 @@ def _slow_manifold_drift(real, q, vec, w, s, over, points: bool = False):
         z = z_side[side].copy()
         for _ in range(60):
             x = real.carrier.wrap(q + s[j] * vec + C @ z)
-            g = C.T @ real.F(x, **over)
+            g = E.T @ real.F(x, **over)
             if np.linalg.norm(g) < 1e-13:
                 break
-            Jc = C.T @ jacobian(real, x, over) @ C
+            Jc = E.T @ jacobian(real, x, over) @ C
             if not (np.all(np.isfinite(g)) and np.all(np.isfinite(Jc))):
                 break  # outside the set where the drift is finite: the window of the normal form is halved
             dz = np.linalg.lstsq(Jc, g, rcond=None)[0]
@@ -1382,13 +1389,13 @@ def _slow_manifold_drift(real, q, vec, w, s, over, points: bool = False):
         X[j] = x
         Fx = real.F(x, **over)
         f[j] = float(w @ Fx)
-        trans = max(trans, float(np.linalg.norm(C.T @ Fx)))
+        trans = max(trans, float(np.linalg.norm(E.T @ Fx)))
         total = max(total, float(np.linalg.norm(Fx)))
     return (f, trans / max(total, 1e-300), X) if points else (f, trans / max(total, 1e-300))
 
 
 def leading_order(real, q, vec, w, over, half: float, rate: float, scale: float,
-                  levels: int = 8) -> Optional[Dict[str, float]]:
+                  levels: int = 8, plane=None) -> Optional[Dict[str, float]]:
     """The leading nonlinear term c s^n of the drift on the slow manifold where its quadratic and cubic coefficients
     are not resolved at the write point and the series of series_reduction does not exist. The drift less its linear part, rate s, is split into its odd and even parts
     at the amplitudes half 2^-k; the larger part is resolved where it exceeds 1e-6 of the largest rate per unit s (the
@@ -1396,7 +1403,7 @@ def leading_order(real, q, vec, w, over, half: float, rate: float, scale: float,
     resolved amplitudes, rounded to an integer within 0.25. None where no two amplitudes resolve it (the drift
     vanishes along the critical direction, a line of states) or the slope is not near an integer."""
     amps = half * 2.0 ** -np.arange(levels)
-    f, _ = _slow_manifold_drift(real, q, vec, w, np.concatenate([amps, -amps]), over)
+    f, _ = _slow_manifold_drift(real, q, vec, w, np.concatenate([amps, -amps]), over, plane=plane)
     if not np.all(np.isfinite(f)):
         return None
     fp, fm = f[:levels], f[levels:]
@@ -1514,6 +1521,212 @@ def leading_series_term(reduced: Dict[str, object], half: float, scale: float) -
     top = max(resolved.values())
     n = min(m for m, t in resolved.items() if t >= 0.1 * top)
     return {"order": n, "coefficient": float(a[n])}
+
+
+PLANE_TERMS = 500       # a form on the critical space with more coefficients than this is sampled and not fitted
+PLANE_FITTED_RAYS = 60  # directions evaluated where the drift has no power series, each by Newton steps
+
+
+def critical_basis(J: np.ndarray, ev: np.ndarray, V: np.ndarray, crit: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+    """An orthonormal basis R (n x k) of the critical eigenspace and its dual L, with L^T R = I and L zero on the
+    eigenvectors of the other directions. ev and V are the eigenvalues and eigenvectors of J, and crit the indices of
+    the critical ones. A null mode of a continuous symmetry shares the eigenvalue zero with them; L is zero on it too.
+    Raises LinAlgError where the critical eigenvalue is defective and no dual exists."""
+    def basis(M, k):
+        return np.linalg.svd(np.concatenate([np.real(M), np.imag(M)], axis=1), full_matrices=False)[0][:, :k]
+
+    k = int(crit.size)
+    same = np.flatnonzero(np.abs(ev) <= 2 * np.abs(ev[crit]).max() + 1e-9 * max(1e-12, float(np.abs(ev).max())))
+    rest = np.setdiff1d(same, crit)
+    R = basis(V[:, crit], k)
+    A = np.concatenate([R, basis(V[:, rest], rest.size)], axis=1) if rest.size else R
+    evl, W = np.linalg.eig(J.T)
+    W = basis(W[:, np.argsort(np.abs(evl), kind="stable")[:same.size]], same.size)
+    M = W.T @ A
+    if np.linalg.cond(M) > 1e10:
+        raise np.linalg.LinAlgError("the critical eigenvalue is defective: the critical eigenspace has no dual")
+    return R, (W @ np.linalg.inv(M).T)[:, :k]
+
+
+def _relaxing_inverse(J: np.ndarray, R: np.ndarray, L: np.ndarray, shift: float = 0.0) -> np.ndarray:
+    """The inverse of J - shift on the relaxing directions (the kernel of L^T), zero on the critical ones."""
+    from scipy.linalg import null_space
+    if R.shape[0] == R.shape[1]:
+        return np.zeros_like(J)
+    C, E = null_space(L.T), null_space(R.T)
+    # a null mode of a continuous symmetry lies among these directions and has no inverse
+    return C @ np.linalg.pinv(E.T @ (J - shift * np.eye(J.shape[0])) @ C, rcond=1e-10) @ E.T
+
+
+def _plane_series(real: Realization, q: np.ndarray, plane, over: Dict, directions: np.ndarray, order: int) -> np.ndarray:
+    """The radial drift c.L^T F on the slow manifold over the critical space, as a power series in the amplitude s along
+    each direction c (one row per direction, the coefficients of s^0 .. s^order).
+
+    On the manifold x = q + s R c + h, L^T h = 0, the relaxing directions are eliminated order by order,
+    (J - j a1) h_j = -[F]_j outside the critical space, a1 the mean critical rate. The terms this omits are the products of
+    the slope of h and the nonlinear drift on the critical space. They begin at order 3 in h and at order 4 in the drift,
+    so the quadratic and cubic coefficients are exact, and so is the first term that does not vanish."""
+    n, size = q.size, order + 1
+    J = np.empty((n, n))
+    for i in range(n):
+        e = np.zeros((n, 1))
+        e[i] = 1.0
+        J[:, i] = _series_drift(real, q, e, over, 2)[:, 1]
+    if not np.all(np.isfinite(J)):
+        raise NotAnalytic("the Jacobian at the write point is not finite")
+    R, L = plane
+    for _ in range(2):   # the basis comes from a finite-difference Jacobian; two steps carry it to rounding
+        G = _relaxing_inverse(J, R, L)
+        R, L = np.linalg.qr(R - G @ J @ R)[0], L - G.T @ J.T @ L
+        L = L @ np.linalg.inv(R.T @ L)
+    a1 = float(np.trace(L.T @ J @ R)) / R.shape[1]
+    # the last order needs no correction of the state: L^T J h = 0
+    inverse = {j: _relaxing_inverse(J, R, L, j * a1) for j in range(2, order)}
+    # the directions are given in the basis of `plane`; the refined basis spans the same space
+    turn = L.T @ plane[0]
+    out = np.empty((len(directions), size))
+    for i, c in enumerate(directions):
+        c = turn @ c
+        c = c / np.linalg.norm(c)
+        h = np.zeros((n, order))
+        h[:, 0] = R @ c
+        for j in range(2, order):
+            h[:, j - 1] = -inverse[j] @ _series_drift(real, q, h, over, size)[:, j]
+        out[i] = (L @ c) @ _series_drift(real, q, h, over, size)
+    if not np.all(np.isfinite(out)):
+        raise NotAnalytic("a coefficient of the drift at the write point is not finite")
+    return out
+
+
+def _plane_fit(real: Realization, q: np.ndarray, plane, over: Dict, directions: np.ndarray, half: float) -> np.ndarray:
+    """The coefficients of s^0 .. s^3 of the radial drift along each direction, from a quintic fitted to the drift on the
+    slow manifold over [-half, half], a window halved where the quintic does not fit."""
+    out = np.empty((len(directions), 4))
+    for i, c in enumerate(directions):
+        h = half
+        for _ in range(8):
+            s = np.linspace(-1.0, 1.0, 21) * h
+            f, transverse = _slow_manifold_drift(real, q, plane[0] @ c, plane[1] @ c, s, over, plane=plane)
+            if np.all(np.isfinite(f)):
+                coef = np.polyfit(s / h, f, 5)
+                misfit = float(np.max(np.abs(np.polyval(coef, s / h) - f))) / max(float(np.max(np.abs(f))), 1e-300)
+                out[i] = coef[::-1][:4] / h ** np.arange(4)
+                if transverse < 1e-6 and misfit < 1e-4:
+                    break
+            else:
+                out[i] = np.nan
+            h /= 2
+    return out
+
+
+def _directions(k: int, degree: int, limit: int) -> Tuple[np.ndarray, bool]:
+    """Unit vectors that determine a form of this degree in k variables, always the same ones, and whether they do (at
+    most `limit` are returned)."""
+    from math import comb
+    terms = comb(k + degree - 1, degree)
+    if k == 2:
+        count = min(2 * terms, limit)
+        th = np.pi * np.arange(count) / count
+        return np.stack([np.cos(th), np.sin(th)], axis=1), count > degree
+    count = terms + terms // 2 + k
+    X = np.concatenate([np.eye(k), np.random.default_rng(0).standard_normal((min(count, limit), k))])[:min(count, limit)]
+    return X / np.linalg.norm(X, axis=1, keepdims=True), count <= limit and terms <= PLANE_TERMS
+
+
+def _form_range(directions: np.ndarray, values: np.ndarray, degree: int, determined: bool) -> Tuple[float, float]:
+    """The smallest and the largest value on the unit sphere of the form of this degree that takes `values` at
+    `directions`. Where the directions do not determine the form, the range of the values themselves."""
+    if not determined or not np.all(np.isfinite(values)):
+        return float(np.min(values)), float(np.max(values))
+    from itertools import combinations_with_replacement
+    from scipy.optimize import minimize
+    k = directions.shape[1]
+    powers = np.array([np.bincount(m, minlength=k) for m in combinations_with_replacement(range(k), degree)])
+
+    def terms(X):
+        return np.prod(X[:, None, :] ** powers[None], axis=2)
+
+    size = float(np.max(np.abs(values)))
+    if size == 0.0:
+        return 0.0, 0.0
+    coef = np.linalg.lstsq(terms(directions), values / size, rcond=None)[0]
+
+    def form(x):
+        return float(terms((x / np.linalg.norm(x))[None])[0] @ coef)
+
+    X = np.concatenate([directions, np.random.default_rng(1).standard_normal((400, k))])
+    X = X / np.linalg.norm(X, axis=1, keepdims=True)
+    v = terms(X) @ coef
+    ends = []
+    for sign in (1.0, -1.0):
+        best = float(np.min(sign * v))
+        for i in np.argsort(sign * v, kind="stable")[:6]:
+            best = min(best, float(minimize(lambda x: sign * form(x), X[i], method="BFGS").fun))
+        ends.append(sign * best * size)
+    return ends[0], ends[1]
+
+
+def critical_plane(real: Realization, q: np.ndarray, plane, over: Dict, window: float, rate: float, resolved: float,
+                   scale: float) -> Dict[str, object]:
+    """The quadratic and cubic terms of the drift on the whole critical space, where several directions become critical
+    together.
+
+    Only the directions that relax are eliminated. Along a unit vector c of the critical space the drift at the amplitude
+    s is a1 s + a2(c) s^2 + a3(c) s^3 + ..., where a2(c) is a cubic form in c and a3(c) a quartic one. Their extreme values
+    over all c do not depend on the basis:
+
+      quadratic      the largest a2(c). It is not negative, since a2(-c) = -a2(c); under the symmetry of a triangle a2(c)
+                     varies as cos 3 theta and its size along one direction says nothing;
+      cubic          the a3(c) of largest size, with its sign (the negative one of two equal sizes). Where a3 is the same
+                     in every direction, as under the symmetry of a triangle, it is that coefficient; for elements that
+                     are not coupled it is the coefficient of one element, whatever their number;
+      cubic_range    the smallest and the largest a3(c).
+
+    `resolved` is the smallest rate that counts as a term (the bound of normal_form). Where the largest |a3(c)| over the
+    window is below it, the cubic vanishes in every direction (cubic_vanishes); where the quadratic does too,
+    leading_term is the first term that does not. The terms are those of the power series of the drift, or of a fit where
+    the drift has none (covered, reason). directions says how many vectors were used where a space of many dimensions is
+    sampled and not covered by the fitted form."""
+    k = plane[0].shape[1]
+    out: Dict[str, object] = {"covered": True}
+    D, determined = _directions(k, 4, 2 * PLANE_TERMS)
+    try:
+        a = _plane_series(real, q, plane, over, D, 3)
+    except (NotAnalytic, TypeError, AttributeError, ValueError, ArithmeticError, np.linalg.LinAlgError) as error:
+        out.update(covered=False, reason=str(error))
+        D, determined = _directions(k, 4, PLANE_FITTED_RAYS)
+        a = _plane_fit(real, q, plane, over, D, window)
+    if not determined:
+        out["directions"] = len(D)
+    low, high = _form_range(D, a[:, 3], 4, determined)
+    q_low, q_high = _form_range(D, a[:, 2], 3, determined)
+    out["quadratic"] = max(abs(q_low), abs(q_high))
+    out["cubic"] = low if abs(low) >= (1 - 1e-6) * abs(high) else high
+    out["cubic_range"] = [low, high]
+    out["cubic_vanishes"] = bool(abs(out["cubic"]) * window ** 2 <= resolved)
+    if not (out["cubic_vanishes"] and out["quadratic"] * window <= resolved):
+        return out
+    lead = None
+    if out["covered"]:
+        orders = []
+        for n in range(4, SERIES_ORDER + 1):
+            D, determined = _directions(k, n + 1, 2 * PLANE_TERMS)
+            orders.append((D, determined, _plane_series(real, q, plane, over, D, n)[:, n]))
+        sizes = [float(np.max(np.abs(v))) * window ** (n - 1) for n, (_, _, v) in enumerate(orders, 4)]
+        # as in leading_series_term: the lowest order within a tenth of the largest, above rounding
+        n = next((j for j, z in enumerate(sizes, 4) if z >= 0.1 * max(sizes) and z > 1e-13 * scale), None)
+        if n is not None:
+            D, determined, v = orders[n - 4]
+            low, high = _form_range(D, v, n + 1, determined)
+            lead = {"order": n, "coefficient": low if abs(low) >= (1 - 1e-6) * abs(high) else high}
+    else:
+        found = [leading_order(real, q, plane[0] @ c, plane[1] @ c, over, window, rate, scale, plane=plane) for c in D]
+        found = [x for x in found if x is not None]
+        if found:
+            n = min(x["order"] for x in found)
+            lead = max((x for x in found if x["order"] == n), key=lambda x: abs(x["coefficient"]))
+    out["leading_term"] = lead
+    return out
 
 
 def slow_spectrum(ev: np.ndarray, cand: np.ndarray, lam: complex, slope: float, resolution: float, scale: float,
@@ -1743,8 +1956,11 @@ def normal_form(real: Realization, q: np.ndarray, param: str, v: float, extra: O
     The reduction holds when one real eigenvalue crosses zero (a complex pair at a Hopf point). critical_dimension
     counts the eigenvalues that cross together (critical_directions); when a symmetry makes the critical mode
     degenerate, as the twisted modes of a ring of an odd number of cells, it exceeds one, the critical eigenspace is
-    not a line, and the kind is a degenerate critical mode. The coefficients along one direction of that eigenspace
-    are kept as a diagnostic.
+    not a line, and the kind is a degenerate critical mode. The coefficients are then those of critical_plane: a2 is the
+    largest quadratic coefficient over the directions of the critical eigenspace and a3 the cubic coefficient of largest
+    size, zero where the cubic vanishes in every direction. Neither depends on the basis of the eigenspace, and
+    `critical_plane` holds the range of the cubic. The mode, and with it the samples s, f and the cubic `fit`, is one
+    direction of the eigenspace and is kept for the drawing of the drift.
 
     Where one direction is critical, the coefficients a0, a1, a2, a3 and the terms up to SERIES_ORDER are those of the
     series closed order by order at the write point (series_reduction, in the coordinate s = w.(x - q)), and the kind is
@@ -1909,6 +2125,41 @@ def normal_form(real: Realization, q: np.ndarray, param: str, v: float, extra: O
     series = (series_reduction(real, q, vec, w, over) if k == 1 else
               {"covered": False, "reason": f"{k} critical directions: the series is closed along one"})
     measure, window = half, half
+    plane = None
+    if k > 1 and not no_dual:
+        crit_index = critical_directions(ev, cand, lam, crossing, WRITE_RESOLUTION * width, scale)
+        try:
+            basis = critical_basis(J, ev, R, crit_index)
+        except np.linalg.LinAlgError:
+            basis = None   # a defective eigenvalue: the coefficients along one direction stand
+        if basis is not None:
+            # the relaxing directions alone are eliminated. The left vector is the one of the critical space that is one
+            # on the mode and zero on every other direction of it
+            Rc, Lc = basis
+            vec = Rc @ (Rc.T @ vec)
+            vec = vec / np.linalg.norm(vec)
+            w = Lc @ (Rc.T @ vec)
+            half = half0
+            for _ in range(8):
+                s = np.linspace(-1.0, 1.0, npts) * half
+                f, transverse = _slow_manifold_drift(real, q, vec, w, s, over, plane=basis)
+                coef = np.polyfit(s, f, 3)
+                misfit = float(np.max(np.abs(np.polyval(coef, s) - f))) / max(float(np.max(np.abs(f))), 1e-300)
+                if np.all(np.isfinite(f)) and transverse < 1e-6 and misfit < 0.05:
+                    break
+                half /= 2
+            fit = {f"a{j}": float(c) for j, c in enumerate(coef[::-1])}
+            a0, a1 = float(w @ real.F(q, **over)), float(w @ J @ vec)
+            bias_along = float(w @ dF)
+            growth = growth_partial = float(w @ dJ @ vec)
+            dq = -_relaxing_inverse(J, Rc, Lc) @ dF   # the state moves with the control in the relaxing directions
+            nq = float(np.linalg.norm(dq))
+            if nq > 0:
+                DJ = (jacobian(real, q + eq * dq / nq, over) - jacobian(real, q - eq * dq / nq, over)) / (2 * eq) * nq
+                growth = growth_partial + float(w @ DJ @ vec)
+            plane = critical_plane(real, q, basis, over, half0, float(lam.real), 1e-6 * min(scale, 0.3 / real.dt), scale)
+            a2, a3 = plane["quadratic"], 0.0 if plane["cubic_vanishes"] else plane["cubic"]
+            measure = window = half
     if series["covered"]:
         a0, a1, a2, a3 = series["coefficients"][:4]
         out.update({f"a{j}": c for j, c in enumerate(series["coefficients"]) if j > 3})
@@ -1920,6 +2171,11 @@ def normal_form(real: Realization, q: np.ndarray, param: str, v: float, extra: O
     if k > 1:
         kind = (f"degenerate critical mode: {k} directions become critical together; the critical eigenspace is "
                 f"{k}-dimensional, not a line")
+        if plane is not None and plane["cubic_vanishes"]:
+            kind += "; the cubic term vanishes in every direction of it"
+            if plane.get("leading_term"):
+                out["leading_term"] = plane["leading_term"]
+                kind += f", and the leading term is of order {plane['leading_term']['order']}"
     elif abs(a2) * window ** 2 + abs(a3) * window ** 3 <= 1e-6 * min(scale, 0.3 / real.dt) * window:
         # neither the quadratic nor the cubic term is resolved against what the rates of the model make over the window.
         # Those are the rates the declared step resolves, at most 0.3 / dt, as in safe_dt (correction 27 of the discovery
@@ -1949,7 +2205,7 @@ def normal_form(real: Realization, q: np.ndarray, param: str, v: float, extra: O
                bias_along_mode=bias_along, bias=bias, kappa_slope=-growth, kappa_slope_partial=-growth_partial,
                asymmetry=asym,
                transverse_residual=transverse, cubic_misfit=misfit, s=s.tolist(), f=f.tolist(), half=half, fit=fit,
-               series=series, **crit)
+               series=series, **({"critical_plane": plane} if plane is not None else {}), **crit)
     return out
 
 

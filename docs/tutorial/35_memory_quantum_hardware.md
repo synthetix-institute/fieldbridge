@@ -221,26 +221,57 @@ certify it.
 
 The coherent Ising machine and the rf-SQUID triangle have two more write points of this kind, at $a = 0.7$ and at
 $\beta = 1.177$. The two states of equal phases are stable above them, and as the control falls through them each of
-these states gives way to the frustrated configurations. There the law is not certified. On the
-Ising machine it differs from the full dynamics by 0.035 and 0.032, and on the rf-SQUID triangle by 0.26 and 0.23, because 17 %
-and 31 % of the trajectories have not settled at the end of the sweep. The two write points of the rf-SQUID triangle
-are mirror images, but the survey computes them at noise strengths that differ by a factor of 1.9, and at the first of
-them the program found only five of the six frustrated configurations. The noise is meant to give both the noise ratio
-0.05, and it is set from a cubic coefficient that the program reads along one direction of the critical plane while it
-lets every other direction relax. The second critical direction does not relax at the write point. Where the reduced
-equation has a quadratic term, as it has here, this term couples the two directions, and the number read depends on the
-direction chosen, although the cubic coefficient itself is the same in all of them. The two write points are therefore
-computed at noise ratios of 0.023 and 0.012. The same holds for the two write points at $a = 0.7$ and for the two upper
-ones of the parametric-oscillator triangle, and the differences quoted for these six are those at the noise used. Where
-a triangle leaves the state of zero amplitude the quadratic term vanishes by symmetry and does not enter the noise.
+these states gives way to the frustrated configurations. There the law is not certified. In the survey it differs from
+the full dynamics by 0.035 and 0.032 on the Ising machine, and by 0.26 and 0.23 on the rf-SQUID triangle, where 17 %
+and 31 % of the trajectories have not settled at the end of the sweep. These differences belong to the noise at which
+the survey was run, which is not the intended one at these four write points and at the two upper ones of the
+parametric-oscillator triangle. The noise is meant to give the noise ratio 0.05, and it was set from a cubic
+coefficient that the program read along one direction of the critical plane while it let every other direction relax.
+The second critical direction does not relax at the write point. Where the reduced equation has a quadratic term, as it
+has here, this term couples the two directions, and the number read depended on the direction chosen, although the cubic
+coefficient itself is the same in all of them. The two write points of the rf-SQUID triangle, which are mirror images,
+were therefore computed at noise strengths that differ by a factor of 1.9. Where a triangle leaves the state of zero
+amplitude the quadratic term vanishes by symmetry and does not enter the noise.
 
-At the write point where the parametric-oscillator triangle leaves the state of zero amplitude, the law gives the six
-configurations probabilities between 0.08 and 0.29 at a bias of half a noise floor, but the full dynamics end in none
-of them: as the amplitude grows, the Kerr shift brings the uniform mode into resonance, and the network writes a state
-that is not frustrated. The plane law holds where the shift moves every other mode away from resonance. At this write
-point the detuning of the critical modes, $\Delta + J$, is zero, and the cubic coefficient vanishes with it. The noise
-strength of the run, 2.26, was set from the small remainder that a fit leaves in its place and corresponds to no noise
-ratio.
+The program now takes the quadratic and the cubic term on the whole critical plane, as described in Module 13, and
+mirror-image write points get the same noise. The six write points were recomputed with the settings of the survey. The
+survey itself has not been repeated yet, so its results and its report still contain the earlier values.
+
+| Write points | Cubic coefficient | Noise, survey | Noise, recomputed | $q$ | Largest difference, survey | Largest difference, recomputed |
+| --- | --- | --- | --- | --- | --- | --- |
+| coherent Ising machine, $a = 0.7$ | 2.5 | $3.1\times10^{-5}$ (both) | $4.0\times10^{-4}$ | 1.13 | 0.035, 0.032 | 0.16, 0.17 |
+| rf-SQUID triangle, $\beta = 1.177$ | 0.59 | $1.5\times10^{-4}$, $0.8\times10^{-4}$ | $3.4\times10^{-4}$ | 0.98 | 0.26, 0.23 | 0.55, 0.56 |
+| parametric oscillators, $p = 2.305$ | −67.5 | $1.2\times10^{-6}$ (both) | $1.5\times10^{-6}$ | 2.30 | 0.039, 0.044 | 0.034, 0.038 |
+
+The law is certified at none of the six. The ratio $q$ of Module 13 is about one or larger, so the quadratic term acts
+no later than the cubic one, and it prefers some configurations to others. The state that loses stability has three
+equal phases, and the quadratic term favours the three configurations in which one element is reversed over the three in
+which two are. On the rf-SQUID triangle the full dynamics reach each configuration of the first kind with a probability
+of 0.29 and each of the second kind with 0.04, averaged over the biases, and these numbers are now the same at both
+write points. The law gives the second kind 42 % of the outcomes in all, and the full dynamics 12 %. On the Ising
+machine the shares are 7 % and 0.5 %. The preference is therefore stronger than the law of the linear stage
+contains, and it shows more clearly at the corrected noise, which is larger. On the parametric-oscillator triangle only
+three of the six configurations occur, in the law as in the full dynamics. At the first of the two write points of the
+rf-SQUID triangle the program still finds only five of the six frustrated configurations, and 8 % of the trajectories
+have not settled at the end of the sweep.
+
+At the write point where the parametric-oscillator triangle leaves the state of zero amplitude, at $p = 0.5$, the
+detuning of the critical modes, $\Delta + J$, is zero, and the cubic coefficient vanishes with it: the Kerr term rotates
+the amplitude and does not limit it, and the leading term is of fifth order. The survey did not recognise this. It set
+the noise strength, 2.26, from the small remainder that a fit leaves in place of the cubic coefficient, and it reports
+that the full dynamics end in none of the six configurations. An earlier version of this module attributed that to a
+resonance of the uniform mode. The cause is numerical: at such a noise the Kerr rotation is too fast for the time step,
+and every trajectory of the run diverged. The detuning of the uniform mode, $\Delta - 2J = 1.5$, grows with the
+amplitude, so the Kerr shift moves this mode away from resonance, and the six frustrated configurations are the only
+stable states up to the end of the sweep.
+
+The program now recognises that the cubic term vanishes in every direction and uses the noise of the material, the
+vacuum noise $\kappa/8 = 0.125$. At this noise the states are too shallow to retain a choice: 86 % of the trajectories
+change state during a hold, and the full dynamics give each of the six configurations a probability near one sixth, an
+equilibrium write. About 16 % of the trajectories of this run still diverge at the declared time step, and none in a
+second-order scheme with the same step. At weaker noise the law of the plane holds. At a noise strength of $10^{-4}$
+(option `--noise` of `memory complete`) it agrees with the full dynamics to within 0.025 at a bias of one noise floor and 0.019 at two, fewer than 0.1 % of the
+trajectories change state during the hold, and the law is certified.
 
 **A jump to a distant branch keeps the law of the linear stage.** A parametric oscillator that measures a qubit
 through its amplitude loses its state through a subcritical pitchfork and jumps to a distant branch. The choice is

@@ -116,6 +116,13 @@ the cubic fitted on the window, which is kept beside the series as `nf["fit"]`. 
 the coordinate along the slow manifold, and $a_3$ does not where $a_2$ vanishes; at a fold, $a_3$ is that of the
 coordinate $s = w \cdot (x - q)$ and is not an invariant of the write point.
 
+Where several directions become critical together, `analysis.critical_plane` eliminates only the directions that relax
+and takes the quadratic and cubic terms along every direction of the critical space. `nf["a2"]` is then the largest
+quadratic coefficient over the directions, and `nf["a3"]` the cubic coefficient of largest magnitude, neither of which
+depends on the basis; `nf["critical_plane"]` gives the range of the cubic coefficient. A cubic that vanishes in every
+direction is reported as such, with the order and the coefficient of the leading term, and `nf["a3"]` is then zero. The
+noise at which `memory complete` derives a law is set from this coefficient (tutorial Module 13).
+
 The first set run this way is the thirty-one elements of quantum-computing hardware written as semiclassical drift
 equations in [examples/quantum/semiclassical](../examples/quantum/semiclassical/README.md). Their records
 (`memory record`, below) are kept in [docs/records/quantum_semiclassical.jsonl](records/quantum_semiclassical.jsonl), and

@@ -46,6 +46,25 @@ the noise with this barrier at the moment the choice is made.
   $c \simeq \pi^{1/2}[\ln(1.6\,\Gamma)]^{1/4}\,\Gamma^{-1/4}$, and a slower sweep improves the accuracy only as
   $[\ln(1/r)]^{1/4}$.
 
+**Several critical directions.** Where a symmetry makes two or more directions lose stability together, the
+coefficients depend on the direction. `memory complete` then uses for $a_3$ the cubic coefficient of largest magnitude
+over all directions of the critical space, which does not depend on the choice of coordinates. For independent
+elements it is the coefficient of one element, whatever their number, so that $\Gamma$ keeps its meaning. Only the
+directions that relax are eliminated from the reduced equation.
+
+**A quadratic term.** Where the critical directions have a quadratic term, as at the write points of a frustrated
+triangle away from zero amplitude, $\Gamma$ keeps the definition of Eq. (2), so that the same cubic term gives the same
+noise with and without it. The quadratic term is measured by a second number, reported as `quadratic_ratio`,
+
+$$
+q = \frac{a_2}{|a_3|^{1/2} r^{1/4}},
+$$
+
+with the largest $a_2$ over the directions. For $q \ll 1$ the quadratic term does not take part in the passage. For
+$q \gtrsim 1$ it limits or accelerates the growth before the cubic term does, the written states appear by a jump, and
+the noise compared with the amplitude at which the nonlinearity first acts is $\Gamma q^2$. Where the cubic term
+vanishes in every direction no noise ratio is defined, and the law is derived at the noise of the material.
+
 ```bash
 python3 -m fieldbridge memory noise-ratio --law --out-dir results/noise_ratio/law
 ```

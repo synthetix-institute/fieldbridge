@@ -46,8 +46,13 @@ def obstruction(nf: Dict) -> Dict[str, object]:
     k = int(nf.get("critical_dimension", 1))
     if k > 1:
         # the coefficients along one direction of the critical eigenspace do not decide the write
+        terms = {"degenerate critical mode": k}
+        lead = nf.get("leading_term")
+        if (nf.get("critical_plane") or {}).get("cubic_vanishes"):
+            terms["vanishing cubic" + (f" (leading term of order {lead['order']})" if lead else "")] = (
+                float(lead["coefficient"]) if lead else 0.0)
         return {"hopf": False, "degenerate": True, "asymmetric": False, "biased": False, "subcritical": False,
-                "realizes_generator": False, "terms": {"degenerate critical mode": k},
+                "realizes_generator": False, "terms": terms,
                 "required": [f"{k} directions become critical together, as the twisted modes of a ring of an odd number "
                              f"of cells do by the symmetry of the ring: the write chooses a direction in a "
                              f"{k}-dimensional critical eigenspace, not one of two states, and the drift reduced to one "

@@ -1581,14 +1581,38 @@ SLOW_FACTOR = 1.0             # a direction with a rate below this times sqrt(ra
 
 
 # ------------------------------------------------------------------------------------------------ one write point
+def write_noise(real: Realization, nf: Dict, dfac: float, rate: float, gamma: float) -> Tuple[float, str]:
+    """The noise at which the law of a write point is derived, and the rule that sets it; dfac is the noise along a
+    critical direction per unit of noise.
+
+    It is set, as in construct.swept_write_check, by Gamma = D_s |a3| / rate (the noise against the growth of the barrier
+    behind the choice) where the cubic coefficient is resolved, and is the material's own noise where it is not (a
+    vanishing cubic).
+
+    Where several directions become critical together, a3 is the cubic coefficient of largest size over all of them
+    (analysis.critical_plane), which does not depend on the basis. At the end of the passage, when the critical rate has
+    reached sqrt(rate), the cubic term balances the growth at the squared amplitude sqrt(rate) / |a3|, and the noise has
+    given the deviation a variance of order D_s / sqrt(rate); Gamma is the ratio of the two. It does not compare the noise
+    with the barriers between neighbouring written states, which a cubic that is the same in every direction does not set.
+
+    A quadratic term a2 does not enter Gamma, so that the same cubic gives the same noise with and without one. It
+    balances the growth at the amplitude sqrt(rate) / a2, and quadratic_ratio in the result of law_at,
+    q = a2 / (|a3|^(1/2) rate^(1/4)) with the largest a2 over the directions, is the amplitude set by the cubic divided by
+    that one. Where q is small the quadratic term plays no part in the passage. Where q is of order one or larger it acts
+    before the cubic, the written states appear by a jump, and the noise against the amplitude at which the nonlinearity
+    first acts is Gamma q^2."""
+    a3 = abs(float(nf.get("a3", 0.0) or 0.0))
+    if a3 > 0 and "degenerate cubic" not in nf.get("kind", "") and "line of states" not in nf.get("kind", ""):
+        return gamma * rate / (a3 * dfac), f"Gamma = {gamma}"
+    return float(real.noise), "material noise"
+
+
 def law_at(real: Realization, nf: Dict, rng, rate: float = 0.02, noise: Optional[float] = None, floors=(1.0,),
            n_samples: int = 4000, n_traj: int = 2000, certify: bool = True, gamma: float = 0.05,
            reduce_one: bool = False, hold_always: bool = True) -> Dict[str, object]:
     """The write law at one write point of `real` (whose normal form is nf), for biases along the critical space.
 
-    The noise is `noise` if given; otherwise it is set, as in construct.swept_write_check, by
-    Gamma = D_s |a3| / rate (the noise against the growth of the barrier behind the choice) where the cubic coefficient
-    is resolved, and is the material's own noise where it is not (a vanishing cubic)."""
+    The noise is `noise` if given; otherwise it is the one that write_noise sets."""
     k_static = max(1, int(nf.get("critical_dimension", 1)))
     # the directions that take part in the write: the critical ones and those too slow to relax during the passage
     k = max(k_static, an.dynamical_critical_dimension(nf, rate, SLOW_FACTOR, real))
@@ -1633,13 +1657,9 @@ def law_at(real: Realization, nf: Dict, rng, rate: float = 0.02, noise: Optional
                 "stable_states": [s.tolist() for s in stable]}
     dfac = float(np.mean(np.diag(L.T @ L)))
     a3 = abs(float(nf.get("a3", 0.0) or 0.0))
-    if noise is not None:
-        D, noise_rule = float(noise), "given"
-    elif a3 > 0 and "degenerate cubic" not in nf.get("kind", "") and "line of states" not in nf.get("kind", ""):
-        D, noise_rule = gamma * rate / (a3 * dfac), f"Gamma = {gamma}"
-    else:
-        D, noise_rule = float(real.noise), "material noise"
+    D, noise_rule = (float(noise), "given") if noise is not None else write_noise(real, nf, dfac, rate, gamma)
     D_s = D * dfac
+    plane = nf.get("critical_plane")
     # at weak noise the fluctuation saturates after the window of the sweep: in two or more directions the choice then
     # falls outside it (in one direction only the sign counts, and the sign is fixed by then)
     extended = None
@@ -1713,6 +1733,14 @@ def law_at(real: Realization, nf: Dict, rng, rate: float = 0.02, noise: Optional
            "lag_at_crossing": rows[0]["lag_at_crossing"] if rows else None,
            "rate_at_crossing": rows[0]["rate_at_crossing"] if rows else None,
            "rows": rows}
+    if plane is not None:
+        if plane["cubic_vanishes"]:
+            out["vanishing_cubic"] = ("the cubic term vanishes in every critical direction, so that no noise ratio "
+                                      "D_s |a3| / rate is defined" + ("; the noise is that of the material"
+                                                                      if noise is None else ""))
+        elif a3 > 0:
+            out["noise_ratio"] = D_s * a3 / rate
+            out["quadratic_ratio"] = float(plane["quadratic"]) / (sqrt(a3) * rate ** 0.25)
     so = lin[0].get("second_order") if lin else None
     if so is not None:
         out["second_order"] = so

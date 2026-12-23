@@ -91,7 +91,8 @@ def law_summary(law) -> Dict:
         return {"status": str(law)[:160]}
     out = {k: law[k] for k in ("status", "law_kind", "critical_dimension", "dynamical_critical_dimension", "second_rate",
                                "slow_modes", "certified", "sector_certified", "obstruction_in_nonlinear_stage", "write_class", "next_order", "next_order_not_small", "selection", "push_kept_whole",
-                               "rate", "lag_at_crossing", "rate_at_crossing")
+                               "rate", "lag_at_crossing", "rate_at_crossing", "noise_ratio", "quadratic_ratio",
+                               "vanishing_cubic")
            if k in law}
     if isinstance(law.get("stable_states"), list):
         out["stable_states"] = len(law["stable_states"])
@@ -221,6 +222,8 @@ def _write_points(real, rng) -> Dict[str, object]:
             p["samples"] = int(ev["samples"])
         if nf.get("leading_term"):
             p["leading_term"] = nf["leading_term"]
+        if nf.get("critical_plane"):
+            p["critical_plane"] = nf["critical_plane"]
         points.append(p)
     out["points"] = points
     return out
