@@ -42,6 +42,12 @@ one-sided write that needs a second parameter, a jump to a distant branch, sever
 vanishing cubic term. A change is a **step** when it reaches a write that the model did not reach or changes one of
 these classes.
 
+A one-sided write becomes symmetric only at particular values of two parameters, the control and a second one. The
+supplied model and every changed model are therefore judged with the same second parameters, all parameters of the model
+except the control, beginning with those the specification names. A parameter keeps the sign of its supplied value unless
+`bounds` in the specification says otherwise, and the bounds also limit the extended ranges. A transition between two
+unstable states does not count as a write, because the system does not remain in either of them.
+
 A **pair** of changes is a change of the changed model. It **closes** when its outcome is the outcome of the model or
 of one of its single changes, or combines classes that single changes produce. It is **open** when it reaches a write
 that no single change reaches, or a reason for stopping that no single change produces. A derivation that fails
@@ -83,8 +89,8 @@ python3 -m fieldbridge memory changes examples/changes/hopf_normal_form.json --p
     --out-dir results/changes/hopf_pairs
 ```
 
-Of 71 pairs, 16 are open. Removing $-\omega y$ and $\omega\mu x$ together, in either order, reaches the symmetric
-write and the threshold write, which no single change reaches. The changed model is
+Of 71 pairs, 13 are open. Removing $-\omega y$ and $\omega\mu x$ together, in either order, reaches the symmetric
+write, which no single change reaches. The changed model is
 
 $$
 \dot x=-\omega x\rho^2,\qquad \dot y=\omega(\mu y+x-y\rho^2). \qquad (2)
@@ -93,8 +99,11 @@ $$
 The direction $x$ is now neutral at linear order and decays through the cubic term, and $y$ is the only direction
 that loses stability. With $x = 0$, $\dot y = \omega(\mu y - y^3)$: a pitchfork with the two stable states
 $y = \pm\sqrt{\mu}$, related by the symmetry $(x, y) \to (-x, -y)$ that Eq. (1) already had. The oscillator has become
-a symmetric switch, and neither removal alone produces it. The other open pairs reach the threshold write, for
-example removing both growth terms after the range of $\mu$ is extended.
+a symmetric switch, and neither removal alone produces it. The threshold write is not reached, because at the supplied
+value $\mu = -0.1$ only the state at the origin exists. Three more open pairs reach the symmetric write by removing one
+rotation term and one growth term. Seven reach the threshold write, and all of them extend the range of $\mu$. Without
+$\omega\mu x$ in $\dot x$, for example, the states satisfy $\rho^4 - \mu\rho^2 + 1 = 0$. They appear at a fold at
+$\mu = 2$, outside the published range, and there the oscillation ends.
 
 ## 4. Changing what is controlled: the Lorenz model and the disk dynamo
 
@@ -105,7 +114,9 @@ The Lorenz model in the chaotic range ([examples/changes/lorenz.json](../../exam
 for $24.74 \le r \le 60$, where no state loses stability. Extending the range of $r$ below the published one reaches
 the symmetric write at $r = 1$, where the conduction state gives way to the two convection rolls,
 $x = y = \pm\sqrt{b(r-1)}$, $z = r - 1$, related by the reflection $(x, y, z) \to (-x, -y, z)$ that reverses the
-sense of rotation of the roll. It is the textbook pitchfork of the model, found by a change of the protocol.
+sense of rotation of the roll. It is the textbook pitchfork of the model, found by a change of the protocol. Two more
+of the six single changes are steps. With the Prandtl number $\sigma$ as the control the convection rolls lose their
+stability to an oscillation, and without the term $r x$, which drives the convection, a single stable state remains.
 
 ```bash
 python3 -m fieldbridge memory changes examples/changes/lorenz.json --out-dir results/changes/lorenz
@@ -114,11 +125,13 @@ python3 -m fieldbridge memory changes examples/changes/lorenz.json --out-dir res
 The modified Bullard disk dynamo ([examples/changes/bullard_dynamo.json](../../examples/changes/bullard_dynamo.json))
 couples two components of the magnetic flux, $x$ and $y$, to the angular velocity $Z$ of the disk. The control of its
 source, the velocity $Z_0$ of the state without field, appears in the stability analysis of the paper but in none of
-the three equations, where that velocity is $g/f$. No state of the specified model loses stability along $Z_0$: the symmetric write finds no write point. Two of the twelve
-single changes are steps, and both make another parameter the control: the torque $g$ or the friction $f$. Either
+the three equations, where that velocity is $g/f$. No state of the specified model loses stability along $Z_0$: the symmetric write finds no write point. Four of the twelve
+single changes are steps. Two of them make another parameter the control, the torque $g$ or the friction $f$, and either
 choice reaches the symmetric write. The equations are unchanged by $(x, y) \to (-x, -y)$, the reversal of the field,
 so at the threshold of the dynamo the state without field gives way to two states of opposite polarity, and a weak
-bias selects one of them. None of the 76 pairs is open: the two steps already contain everything the pairs reach.
+bias selects one of them. The other two steps remove the decay of $y$ or the friction of the disk, which changes the
+model itself. Two of the 76 pairs are open, the removal of both terms in either order; they leave no settled state, and
+no pair reaches a further write.
 
 ```bash
 python3 -m fieldbridge memory changes examples/changes/bullard_dynamo.json --pairs --out-dir results/changes/dynamo
@@ -130,12 +143,13 @@ Two symmetric populations with pairwise and three-body infection
 ([examples/changes/two_population_sis.json](../../examples/changes/two_population_sis.json)) have four coexisting stable
 states at the parameters of the specification: the state without disease, two states in which the infection is high in
 one population only, and a state in which it is high in both. The published control is the pairwise transmission rate
-$\tau$ over $[0, 0.1]$. The two states with one infected population exist only between $\tau = 0.0177$ and
-$\tau = 0.0379$, and they appear and disappear at folds. Each fold is a one-sided write: beyond $\tau = 0.0379$ the
-infection of one population always spreads to the other.
+$\tau$ over $[0, 0.1]$. The state with high infection in both populations appears at $\tau = 0.0106$. The two states
+with one infected population exist only between $\tau = 0.0177$ and $\tau = 0.0379$. All of these transitions are
+folds, and each fold is a one-sided write: beyond $\tau = 0.0379$ the infection of one population always spreads to the
+other.
 
-A symmetric write needs a second parameter, because a fold becomes a pitchfork only at a cusp. For the fold at
-$\tau = 0.0379$ this parameter is the three-body strength of the population with low infection. The cusp lies at
+A symmetric write needs a second parameter, because a fold becomes a pitchfork only at a cusp. The search finds one for
+the supplied model when it varies the three-body strength of one population together with $\tau$. The cusp lies at
 $\tau = 0.0500$ and $h_1 = 0.792$, with $h_2 = 1$. Besides the state without disease,
 a sweep through it leads from one state, $(y_1, y_2) = (0.31, 0.63)$, to two, in which population 1 has a low or a high
 infection while the infection of population 2 stays high, and a weak bias on population 1 selects one of them. The source keeps $h_1 = h_2$, so its protocol does not cross this point. Two
@@ -144,16 +158,23 @@ exchange of the two populations gives the mirror image of each. All of them have
 
 ```bash
 python3 -m fieldbridge memory changes examples/changes/two_population_sis.json --pairs --first 6 \
-    --out-dir results/changes/sis
+    --budget 300 --out-dir results/changes/sis
 ```
 
-The report of this command has to be read with three limits of the search in mind. The stable states are sought from
-random starts, and the folds along $\tau$ were found with 4 of 10 seeds; the saved report used a seed that misses them
-and lists no write point for the published control. The second parameter is not restricted to positive values: with
-$d_2$, $d_3$ or $d_4$ as the control, the first cusp that the program accepts has a negative infection parameter, for
-example $d_1 = -11.7$, and has no meaning for an epidemic. Finally, a second parameter is tried only for a changed
-control, since the specification names none for the published one. The number of steps in the saved report, eight of 17
-single changes, and the absence of open pairs among the 98 therefore describe this run of the search and not the model.
+The supplied model therefore reaches both writes, and none of its 16 single changes is a step. Four of them lose the
+symmetric write. With the three-body rate $\beta$ as the control the write is one-sided, because the search meets no
+cusp at which the system could settle. At $\beta = 3.58$, for example, two unstable states leave the state in which
+both populations are equally infected, but the common infection itself grows there at the rate 0.10, so the system stays
+near none of them. The other three, the range of $\tau$ above the published one and the removal of the pairwise
+infection from either equation, leave no write point along $\tau$. Of 102 pairs, 4 are open. Each of them makes one of
+the contact numbers $d_1$ to $d_4$ the control and removes the recovery of one population, and none reaches a further
+write.
+
+"No write point" has a limited meaning here, because the program follows only states in which every variable is
+positive. The state without disease lies on the boundary of the allowed region, and its loss of stability at
+$\tau = \gamma/7 = 0.143$, above the published range, does not appear in the report. Without the pairwise infection
+the disease dies out in one population, since $\beta y (1 - y)$ never exceeds $0.96\,\gamma$. The fold that the other
+population then has on its own lies on the same boundary and is not reported either.
 
 Three degenerate parametric oscillators of a coherent Ising machine on an antiferromagnetic triangle
 ([examples/quantum/semiclassical/cim_triangle.json](../../examples/quantum/semiclassical/cim_triangle.json), Module 15) write into a
@@ -185,11 +206,12 @@ derivations; whether its mechanism is new to physics is decided by the literatur
 
 ## 7. Exercises
 
-1. Run the single changes of the epidemic model with `--kinds control` and several values of `--seed`. Which outcomes
-   change with the seed? For a change that reaches the symmetric write, find the second parameter with
-   `memory codiscover` on the specification written by `--save`, and decide whether its value is possible in an epidemic.
-2. The pair that removes $\omega x$ from $\dot y$ and $\omega\mu x$ from $\dot x$ also reaches both writes. Find its
-   two stable states by hand and the symmetry that relates them.
+1. Copy the specification of the epidemic model, make the recovery rate $\gamma$ the control over $[0.25, 4]$, and list
+   the other parameters under `material`, so that they can serve as second parameters. Run `memory codiscover` with
+   `--target symmetric-write` on the copy and find the second parameter and the cusp in the report. Repeat this with
+   $\beta$ over $[0.96, 15.4]$. For what reason does the program reject the cusps that it finds?
+2. The pair that removes $\omega x$ from $\dot y$ and $\omega\mu x$ from $\dot x$ also reaches the symmetric
+   write. Find its two stable states by hand and the symmetry that relates them.
 3. Take a model of your own field and find a pair of changes that is open. Which term does it show to be necessary
    for the mechanism of the published model?
 

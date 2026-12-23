@@ -5,11 +5,11 @@
   "source": "Krantz, P., Bengtsson, A., Simoen, M., Gustavsson, S., Shumeiko, V., Oliver, W. D., Wilson, C. M., Delsing, P., Bylander, J., 'Single-shot read-out of a superconducting qubit using a Josephson parametric oscillator', Nat. Commun. 7, 11417 (2016), arXiv:1508.02886 (full text and Methods)",
   "kind": "classical image of census entry 24: Josephson parametric oscillator measurement, amplitude-encoded (qubit coupled directly to the JPO)"
  },
- "implementation_sha256": "00d68f6dff22a268cabe8185136bb790581c97d7193c6d4b12d052061e111e6d",
+ "implementation_sha256": "ec13c4ab2dde04beb0ef3da75dbaad318b217bd8f0e67c751f95df4ddf83dc13",
  "versions": {
   "python": "3.11.3",
-  "numpy": "1.26.0",
-  "scipy": "1.14.1"
+  "numpy": "1.26.4",
+  "scipy": "1.15.2"
  },
  "derivations": {
   "symmetric-write": {
@@ -38,11 +38,11 @@
   }
  },
  "seconds": {
-  "symmetric-write": 1.1,
-  "threshold-write": 1.4,
-  "phase-locking": 3.6,
-  "completion": 96.9,
-  "changes": 445.2
+  "symmetric-write": 5.7,
+  "threshold-write": 6.0,
+  "phase-locking": 5.7,
+  "completion": 122.4,
+  "changes": 155.0
  },
  "completion": {
   "write_points": [
@@ -690,13 +690,13 @@
    "symmetric-write": {
     "status": "obstructed",
     "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-    "seconds": 0.3,
+    "seconds": 5.2,
     "class": "distant branch"
    },
    "threshold-write": {
     "status": "obstructed",
     "obstruction": "a single stable state: there is no second state to switch to",
-    "seconds": 0.4,
+    "seconds": 5.0,
     "class": "single stable state"
    }
   },
@@ -708,13 +708,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-      "seconds": 0.6,
+      "seconds": 4.1,
       "class": "distant branch"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 0.6,
+      "seconds": 6.1,
       "class": "single stable state"
      }
     },
@@ -729,13 +729,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.5,
+      "seconds": 0.6,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 0.5,
+      "seconds": 0.7,
       "class": "single stable state"
      }
     },
@@ -755,13 +755,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 2.5,
+      "seconds": 0.8,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 4.0,
+      "seconds": 0.9,
       "class": "single stable state"
      }
     },
@@ -779,21 +779,24 @@
     "what": "remove 'eps*y' from dx/dt",
     "judged": {
      "symmetric-write": {
-      "status": "obstructed",
-      "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-      "seconds": 2.7,
-      "class": "distant branch"
+      "status": "reached after unfolding",
+      "obstruction": "",
+      "seconds": 3.4,
+      "class": "reached"
      },
      "threshold-write": {
-      "status": "obstructed",
-      "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 5.9,
-      "class": "single stable state"
+      "status": "reached",
+      "obstruction": "",
+      "seconds": 2.7,
+      "class": "reached"
      }
     },
-    "reaches": [],
+    "reaches": [
+     "symmetric-write",
+     "threshold-write"
+    ],
     "changed": {},
-    "step": false
+    "step": true
    },
    {
     "kind": "remove",
@@ -801,20 +804,27 @@
     "judged": {
      "symmetric-write": {
       "status": "obstructed",
-      "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-      "seconds": 2.4,
-      "class": "distant branch"
+      "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the cusp alpha = -1.52e-11, eps = 5.521 lies beyond the bound alpha >= 0",
+      "seconds": 17.1,
+      "class": "one-sided write"
      },
      "threshold-write": {
-      "status": "obstructed",
-      "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 4.1,
-      "class": "single stable state"
+      "status": "reached",
+      "obstruction": "",
+      "seconds": 3.6,
+      "class": "reached"
      }
     },
-    "reaches": [],
-    "changed": {},
-    "step": false
+    "reaches": [
+     "threshold-write"
+    ],
+    "changed": {
+     "symmetric-write": [
+      "distant branch",
+      "one-sided write"
+     ]
+    },
+    "step": true
    },
    {
     "kind": "remove",
@@ -823,13 +833,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-      "seconds": 3.5,
+      "seconds": 6.6,
       "class": "distant branch"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 4.8,
+      "seconds": 6.2,
       "class": "single stable state"
      }
     },
@@ -844,13 +854,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 6.4,
+      "seconds": 0.8,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 5.3,
+      "seconds": 1.0,
       "class": "single stable state"
      }
     },
@@ -870,21 +880,21 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-      "seconds": 5.2,
+      "seconds": 13.0,
       "class": "distant branch"
      },
      "threshold-write": {
       "status": "obstructed",
-      "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 20.2,
-      "class": "oscillation"
+      "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+      "seconds": 14.8,
+      "class": "no settled state"
      }
     },
     "reaches": [],
     "changed": {
      "threshold-write": [
       "single stable state",
-      "oscillation"
+      "no settled state"
      ]
     },
     "step": true
@@ -896,18 +906,19 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 2.5,
+      "seconds": 6.3,
       "class": "reached"
      },
      "threshold-write": {
-      "status": "obstructed",
-      "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 4.8,
-      "class": "single stable state"
+      "status": "reached",
+      "obstruction": "",
+      "seconds": 6.2,
+      "class": "reached"
      }
     },
     "reaches": [
-     "symmetric-write"
+     "symmetric-write",
+     "threshold-write"
     ],
     "changed": {},
     "step": true
@@ -919,13 +930,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-      "seconds": 4.1,
+      "seconds": 6.0,
       "class": "distant branch"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 5.4,
+      "seconds": 6.3,
       "class": "single stable state"
      }
     },
@@ -956,6 +967,6 @@
     "why": "unbounded: a state at amplitude 4 runs away for eps = 8"
    }
   ],
-  "steps": 5
+  "steps": 7
  }
 }

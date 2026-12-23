@@ -5,11 +5,11 @@
   "source": "Goto, Sci. Rep. 6, 21686 (2016); Puri et al., Nat. Commun. 8, 15785 (2017)",
   "kind": "authored quantum carrier (mean field + vacuum noise of the loss channel, truncated Wigner)"
  },
- "implementation_sha256": "00d68f6dff22a268cabe8185136bb790581c97d7193c6d4b12d052061e111e6d",
+ "implementation_sha256": "ec13c4ab2dde04beb0ef3da75dbaad318b217bd8f0e67c751f95df4ddf83dc13",
  "versions": {
   "python": "3.11.3",
-  "numpy": "1.26.0",
-  "scipy": "1.14.1"
+  "numpy": "1.26.4",
+  "scipy": "1.15.2"
  },
  "derivations": {
   "symmetric-write": {
@@ -24,9 +24,13 @@
    "status": "reached by a write field",
    "obstruction": null,
    "obstruction_short": null,
-   "class": "S C R(degenerate cubic) W R(fold) K",
-   "word": "SCRWRK",
-   "law_constant": {}
+   "class": "S C R(degenerate cubic) W R(fold) K L",
+   "word": "SCRWRKL",
+   "law_constant": {
+    "constant": 1.0187928930528793,
+    "stderr": 5e-07,
+    "expected": 1.018792971647471
+   }
   },
   "phase-locking": {
    "status": "obstructed",
@@ -38,11 +42,11 @@
   }
  },
  "seconds": {
-  "symmetric-write": 15.1,
-  "threshold-write": 50.4,
-  "phase-locking": 53.5,
-  "completion": 7505.7,
-  "changes": 617.1
+  "symmetric-write": 38.0,
+  "threshold-write": 45.1,
+  "phase-locking": 13.2,
+  "completion": 1288.1,
+  "changes": 1237.2
  },
  "completion": {
   "write_points": [
@@ -141,14 +145,14 @@
         0.23075
        ],
        "certificate": [
-        0.5059705637322965,
-        0.4940294362677034
+        0.5184415584415585,
+        0.4815584415584416
        ],
-       "sector_deviation": 0.26327943626770345,
-       "sector_deviation_sigma": 33.304881752583135,
-       "certificate_diverged": 0.09975,
-       "deviation_sigma": 33.304881752583135,
-       "deviation": 0.26327943626770345
+       "sector_deviation": 0.25080844155844156,
+       "sector_deviation_sigma": 31.746638114373905,
+       "certificate_diverged": 0.0375,
+       "deviation_sigma": 31.746638114373905,
+       "deviation": 0.25080844155844156
       },
       {
        "bias_floors": 0.5,
@@ -187,14 +191,14 @@
         0.775375
        ],
        "certificate": [
-        0.4935138183869148,
-        0.5064861816130851
+        0.4797191887675507,
+        0.5202808112324493
        ],
-       "sector_deviation": 0.2688888183869149,
-       "sector_deviation_sigma": 34.0149063103426,
-       "certificate_diverged": 0.1135,
-       "deviation_sigma": 34.0149063103426,
-       "deviation": 0.2688888183869149
+       "sector_deviation": 0.25509418876755074,
+       "sector_deviation_sigma": 32.29372265721359,
+       "certificate_diverged": 0.0385,
+       "deviation_sigma": 32.29372265721359,
+       "deviation": 0.25509418876755074
       },
       {
        "bias_floors": 1.0,
@@ -233,14 +237,14 @@
         0.067625
        ],
        "certificate": [
-        0.5140134529147982,
-        0.4859865470852018
+        0.5273579989577906,
+        0.4726420010422095
        ],
-       "sector_deviation": 0.4183615470852018,
-       "sector_deviation_sigma": 52.93981136169649,
-       "certificate_diverged": 0.108,
-       "deviation_sigma": 52.93981136169649,
-       "deviation": 0.4183615470852018
+       "sector_deviation": 0.4050170010422095,
+       "sector_deviation_sigma": 51.307909993799306,
+       "certificate_diverged": 0.0405,
+       "deviation_sigma": 51.307909993799306,
+       "deviation": 0.4050170010422095
       },
       {
        "bias_floors": 1.0,
@@ -279,14 +283,14 @@
         0.930375
        ],
        "certificate": [
-        0.47495046702519106,
-        0.5250495329748089
+        0.47266131122052346,
+        0.5273386887794765
        ],
-       "sector_deviation": 0.40532546702519107,
-       "sector_deviation_sigma": 51.334529943071296,
-       "certificate_diverged": 0.11675,
-       "deviation_sigma": 51.334529943071296,
-       "deviation": 0.40532546702519107
+       "sector_deviation": 0.40303631122052347,
+       "sector_deviation_sigma": 51.05688628813356,
+       "certificate_diverged": 0.03525,
+       "deviation_sigma": 51.05688628813356,
+       "deviation": 0.40303631122052347
       },
       {
        "bias_floors": 2.0,
@@ -325,14 +329,14 @@
         0.00175
        ],
        "certificate": [
-        0.5382660265461734,
-        0.4617339734538266
+        0.5442972200571577,
+        0.4557027799428423
        ],
-       "sector_deviation": 0.45998397345382663,
-       "sector_deviation_sigma": 58.35502994208349,
-       "certificate_diverged": 0.11475,
-       "deviation_sigma": 58.35502994208349,
-       "deviation": 0.45998397345382663
+       "sector_deviation": 0.45395277994284233,
+       "sector_deviation_sigma": 57.647672640897234,
+       "certificate_diverged": 0.03775,
+       "deviation_sigma": 57.647672640897234,
+       "deviation": 0.45395277994284233
       },
       {
        "bias_floors": 2.0,
@@ -371,14 +375,14 @@
         0.9975
        ],
        "certificate": [
-        0.4517766497461929,
-        0.5482233502538071
+        0.4714434060228453,
+        0.5285565939771547
        ],
-       "sector_deviation": 0.44927664974619297,
-       "sector_deviation_sigma": 57.095671935316766,
-       "certificate_diverged": 0.1135,
-       "deviation_sigma": 57.095671935316766,
-       "deviation": 0.44927664974619297
+       "sector_deviation": 0.46894340602284534,
+       "sector_deviation_sigma": 59.41415141330261,
+       "certificate_diverged": 0.037,
+       "deviation_sigma": 59.41415141330261,
+       "deviation": 0.46894340602284534
       }
      ],
      "second_order": {
@@ -629,24 +633,24 @@
       "certificate": [
        {
         "bias_floors": 0.5,
-        "P_toward_plus": 0.5059705637322965,
-        "P_toward_minus": 0.5064861816130851,
-        "response_constant": 0.04157188555184346,
-        "offset": -0.0006463099922626335
+        "P_toward_plus": 0.5184415584415585,
+        "P_toward_minus": 0.5202808112324493,
+        "response_constant": 0.12927396643111674,
+        "offset": -0.0023078819761982866
        },
        {
         "bias_floors": 1.0,
-        "P_toward_plus": 0.5140134529147982,
-        "P_toward_minus": 0.5250495329748089,
-        "response_constant": 0.06521208623713032,
-        "offset": -0.013848719752266123
+        "P_toward_plus": 0.5273579989577906,
+        "P_toward_minus": 0.5273386887794765,
+        "response_constant": 0.09133747784073303,
+        "offset": 2.4258742528648902e-05
        },
        {
         "bias_floors": 2.0,
-        "P_toward_plus": 0.5382660265461734,
-        "P_toward_minus": 0.5482233502538071,
-        "response_constant": 0.07230487606198366,
-        "offset": -0.012553817480791707
+        "P_toward_plus": 0.5442972200571577,
+        "P_toward_minus": 0.5285565939771547,
+        "response_constant": 0.06087791293390442,
+        "offset": 0.019811907580852224
        }
       ]
      },
@@ -654,44 +658,44 @@
      "sector_certified": false,
      "hold": {
       "hold_time": 56.568542494923804,
-      "switching_fraction": 0.5109037576392508,
+      "switching_fraction": 0.5049262088548848,
       "switching_by_row": [
-       0.5125,
-       0.46236559139784944,
-       0.5238095238095238,
-       0.5135135135135135,
-       0.5189873417721519,
-       0.5342465753424658
+       0.5127610208816705,
+       0.4771689497716895,
+       0.5098522167487685,
+       0.5011547344110855,
+       0.5073170731707317,
+       0.5213032581453634
       ],
       "after_hold": [
        [
-        0.6125,
-        0.3875
-       ],
-       [
-        0.5483870967741935,
-        0.45161290322580644
-       ],
-       [
-        0.5,
-        0.5
-       ],
-       [
-        0.527027027027027,
-        0.47297297297297297
-       ],
-       [
-        0.5316455696202531,
-        0.46835443037974683
+        0.48259860788863107,
+        0.5174013921113689
        ],
        [
         0.4931506849315068,
         0.5068493150684932
+       ],
+       [
+        0.4975369458128079,
+        0.5024630541871922
+       ],
+       [
+        0.5034642032332564,
+        0.49653579676674364
+       ],
+       [
+        0.526829268292683,
+        0.47317073170731705
+       ],
+       [
+        0.44360902255639095,
+        0.556390977443609
        ]
       ]
      },
      "write_class": "equilibrium write",
-     "obstruction_in_nonlinear_stage": "the law differs from the full dynamics by up to 0.460 (58.4 errors), and the written states at the end of the sweep do not retain the choice: 51 % of the trajectories change state during a hold of 56.6 time units at the end value of the control. The full dynamics gives the steady-state selection under the bias, an equilibrium write, not the linear-stage law; a retained write needs deeper states at the end of the sweep (a longer sweep, or less noise)"
+     "obstruction_in_nonlinear_stage": "the law differs from the full dynamics by up to 0.469 (59.4 errors), and the written states at the end of the sweep do not retain the choice: 50 % of the trajectories change state during a hold of 56.6 time units at the end value of the control. The full dynamics gives the steady-state selection under the bias, an equilibrium write, not the linear-stage law; a retained write needs deeper states at the end of the sweep (a longer sweep, or less noise)"
     }
    },
    {
@@ -754,13 +758,13 @@
         1.0
        ],
        "linear_stage_law": [
-        0.69,
-        0.31
+        0.682875,
+        0.317125
        ],
        "t_star": 51.149999999989724,
        "sector_law": [
-        0.69,
-        0.31
+        0.682875,
+        0.317125
        ],
        "regime": "linear at the mapping time",
        "t_cross": 28.284271247461902,
@@ -781,18 +785,18 @@
         ]
        ],
        "law": [
-        0.69,
-        0.31
+        0.682875,
+        0.317125
        ],
        "certificate": [
-        0.686,
-        0.314
+        0.70425,
+        0.29575
        ],
-       "sector_deviation": 0.0040000000000000036,
-       "sector_deviation_sigma": 0.5450835868858604,
+       "sector_deviation": 0.021375000000000033,
+       "sector_deviation_sigma": 2.962172287432275,
        "certificate_diverged": 0.0,
-       "deviation_sigma": 0.5450835868858604,
-       "deviation": 0.0040000000000000036
+       "deviation_sigma": 2.962172287432275,
+       "deviation": 0.021375000000000033
       },
       {
        "bias_floors": 0.5,
@@ -800,13 +804,13 @@
         -1.0
        ],
        "linear_stage_law": [
-        0.300625,
-        0.699375
+        0.298,
+        0.702
        ],
        "t_star": 51.149999999989724,
        "sector_law": [
-        0.300625,
-        0.699375
+        0.298,
+        0.702
        ],
        "regime": "linear at the mapping time",
        "t_cross": 28.284271247461902,
@@ -827,18 +831,18 @@
         ]
        ],
        "law": [
-        0.300625,
-        0.699375
+        0.298,
+        0.702
        ],
        "certificate": [
-        0.315,
-        0.685
+        0.31075,
+        0.68925
        ],
-       "sector_deviation": 0.014375000000000027,
-       "sector_deviation_sigma": 1.9572093706217422,
+       "sector_deviation": 0.012750000000000039,
+       "sector_deviation_sigma": 1.742393428222403,
        "certificate_diverged": 0.0,
-       "deviation_sigma": 1.9572093706217422,
-       "deviation": 0.014375000000000027
+       "deviation_sigma": 1.742393428222403,
+       "deviation": 0.012750000000000039
       },
       {
        "bias_floors": 1.0,
@@ -846,13 +850,13 @@
         1.0
        ],
        "linear_stage_law": [
-        0.843,
-        0.157
+        0.839875,
+        0.160125
        ],
        "t_star": 51.149999999989724,
        "sector_law": [
-        0.843,
-        0.157
+        0.839875,
+        0.160125
        ],
        "regime": "linear at the mapping time",
        "t_cross": 28.284271247461902,
@@ -873,18 +877,18 @@
         ]
        ],
        "law": [
-        0.843,
-        0.157
+        0.839875,
+        0.160125
        ],
        "certificate": [
-        0.8425,
-        0.1575
+        0.8395,
+        0.1605
        ],
-       "sector_deviation": 0.0005000000000000004,
-       "sector_deviation_sigma": 0.08681100143060443,
+       "sector_deviation": 0.0003750000000000142,
+       "sector_deviation_sigma": 0.06461203129974791,
        "certificate_diverged": 0.0,
-       "deviation_sigma": 0.08681100143060443,
-       "deviation": 0.0005000000000000004
+       "deviation_sigma": 0.06461203129974791,
+       "deviation": 0.0003750000000000142
       },
       {
        "bias_floors": 1.0,
@@ -892,13 +896,13 @@
         -1.0
        ],
        "linear_stage_law": [
-        0.14925,
-        0.85075
+        0.166375,
+        0.833625
        ],
        "t_star": 51.149999999989724,
        "sector_law": [
-        0.14925,
-        0.85075
+        0.166375,
+        0.833625
        ],
        "regime": "linear at the mapping time",
        "t_cross": 28.284271247461902,
@@ -919,18 +923,18 @@
         ]
        ],
        "law": [
-        0.14925,
-        0.85075
+        0.166375,
+        0.833625
        ],
        "certificate": [
-        0.14775,
-        0.85225
+        0.164,
+        0.836
        ],
-       "sector_deviation": 0.0015000000000000013,
-       "sector_deviation_sigma": 0.26734619352305355,
+       "sector_deviation": 0.002375000000000016,
+       "sector_deviation_sigma": 0.4056659412322332,
        "certificate_diverged": 0.0,
-       "deviation_sigma": 0.26734619352305355,
-       "deviation": 0.0015000000000000013
+       "deviation_sigma": 0.4056659412322332,
+       "deviation": 0.002375000000000016
       },
       {
        "bias_floors": 2.0,
@@ -938,13 +942,13 @@
         1.0
        ],
        "linear_stage_law": [
-        0.978375,
-        0.021625
+        0.976875,
+        0.023125
        ],
        "t_star": 51.149999999989724,
        "sector_law": [
-        0.978375,
-        0.021625
+        0.976875,
+        0.023125
        ],
        "regime": "linear at the mapping time",
        "t_cross": 28.284271247461902,
@@ -965,18 +969,18 @@
         ]
        ],
        "law": [
-        0.978375,
-        0.021625
+        0.976875,
+        0.023125
        ],
        "certificate": [
-        0.9795,
-        0.0205
+        0.976,
+        0.024
        ],
-       "sector_deviation": 0.0011250000000000426,
-       "sector_deviation_sigma": 0.5021151987390053,
+       "sector_deviation": 0.0008750000000000702,
+       "sector_deviation_sigma": 0.361582596433701,
        "certificate_diverged": 0.0,
-       "deviation_sigma": 0.5021151987390053,
-       "deviation": 0.0011250000000000426
+       "deviation_sigma": 0.361582596433701,
+       "deviation": 0.0008750000000000702
       },
       {
        "bias_floors": 2.0,
@@ -984,13 +988,13 @@
         -1.0
        ],
        "linear_stage_law": [
-        0.0215,
-        0.9785
+        0.020875,
+        0.979125
        ],
        "t_star": 51.149999999989724,
        "sector_law": [
-        0.0215,
-        0.9785
+        0.020875,
+        0.979125
        ],
        "regime": "linear at the mapping time",
        "t_cross": 28.284271247461902,
@@ -1011,18 +1015,18 @@
         ]
        ],
        "law": [
-        0.0215,
-        0.9785
+        0.020875,
+        0.979125
        ],
        "certificate": [
         0.022,
         0.978
        ],
-       "sector_deviation": 0.000500000000000056,
-       "sector_deviation_sigma": 0.21558534352335126,
+       "sector_deviation": 0.0011250000000000426,
+       "sector_deviation_sigma": 0.4850670229275045,
        "certificate_diverged": 0.0,
-       "deviation_sigma": 0.21558534352335126,
-       "deviation": 0.000500000000000056
+       "deviation_sigma": 0.4850670229275045,
+       "deviation": 0.0011250000000000426
       }
      ],
      "second_order": {
@@ -1249,47 +1253,47 @@
       "law": [
        {
         "bias_floors": 0.5,
-        "P_toward_plus": 0.69,
-        "P_toward_minus": 0.699375,
-        "response_constant": 1.3559040143244785,
-        "offset": -0.013376723153384507
+        "P_toward_plus": 0.682875,
+        "P_toward_minus": 0.702,
+        "response_constant": 1.3392101415553137,
+        "offset": -0.02720397169116534
        },
        {
         "bias_floors": 1.0,
-        "P_toward_plus": 0.843,
-        "P_toward_minus": 0.85075,
-        "response_constant": 1.362302051292138,
-        "offset": -0.01639559120399281
+        "P_toward_plus": 0.839875,
+        "P_toward_minus": 0.833625,
+        "response_constant": 1.3063953644951571,
+        "offset": 0.012677340716778063
        },
        {
         "bias_floors": 2.0,
-        "P_toward_plus": 0.978375,
-        "P_toward_minus": 0.9785,
-        "response_constant": 1.3463120913533901,
-        "offset": -0.0012111856598666648
+        "P_toward_plus": 0.976875,
+        "P_toward_minus": 0.979125,
+        "response_constant": 1.3410235201733185,
+        "offset": -0.021449494556569637
        }
       ],
       "certificate": [
        {
         "bias_floors": 0.5,
-        "P_toward_plus": 0.686,
-        "P_toward_minus": 0.685,
-        "response_constant": 1.2864302634177136,
-        "offset": 0.0014084664281744097
+        "P_toward_plus": 0.70425,
+        "P_toward_minus": 0.68925,
+        "response_constant": 1.3717935556571723,
+        "offset": 0.021469014631514405
        },
        {
         "bias_floors": 1.0,
-        "P_toward_plus": 0.8425,
-        "P_toward_minus": 0.85225,
-        "response_constant": 1.3652298355088741,
-        "offset": -0.020673197445681635
+        "P_toward_plus": 0.8395,
+        "P_toward_minus": 0.836,
+        "response_constant": 1.3117349706628705,
+        "offset": 0.007127357770382481
        },
        {
         "bias_floors": 2.0,
-        "P_toward_plus": 0.9795,
+        "P_toward_plus": 0.976,
         "P_toward_minus": 0.978,
-        "response_constant": 1.3505135224592866,
-        "offset": 0.0147195977108594
+        "response_constant": 1.3284927099115518,
+        "offset": -0.018361191918096154
        }
       ]
      },
@@ -1297,35 +1301,35 @@
      "sector_certified": true,
      "hold": {
       "hold_time": 56.568542494923804,
-      "switching_fraction": 8.333333333333333e-05,
+      "switching_fraction": 0.00016666666666666666,
       "switching_by_row": [
-       0.00025,
        0.0,
        0.0,
        0.00025,
-       0.0,
+       0.0005,
+       0.00025,
        0.0
       ],
       "after_hold": [
        [
-        0.68625,
-        0.31375
+        0.70425,
+        0.29575
        ],
        [
-        0.315,
-        0.685
+        0.31075,
+        0.68925
        ],
        [
-        0.8425,
-        0.1575
+        0.83975,
+        0.16025
        ],
        [
-        0.1475,
-        0.8525
+        0.1635,
+        0.8365
        ],
        [
-        0.9795,
-        0.0205
+        0.97625,
+        0.02375
        ],
        [
         0.022,
@@ -1396,13 +1400,13 @@
         1.0
        ],
        "linear_stage_law": [
-        0.68925,
-        0.31075
+        0.6915,
+        0.3085
        ],
        "t_star": 51.149999999989724,
        "sector_law": [
-        0.68925,
-        0.31075
+        0.6915,
+        0.3085
        ],
        "regime": "linear at the mapping time",
        "t_cross": 28.284271247461902,
@@ -1423,18 +1427,18 @@
         ]
        ],
        "law": [
-        0.68925,
-        0.31075
+        0.6915,
+        0.3085
        ],
        "certificate": [
-        0.695,
-        0.305
+        0.6905,
+        0.3095
        ],
-       "sector_deviation": 0.005750000000000033,
-       "sector_deviation_sigma": 0.7898698165908284,
+       "sector_deviation": 0.0010000000000000009,
+       "sector_deviation_sigma": 0.13680999515885925,
        "certificate_diverged": 0.0,
-       "deviation_sigma": 0.7898698165908284,
-       "deviation": 0.005750000000000033
+       "deviation_sigma": 0.13680999515885925,
+       "deviation": 0.0010000000000000009
       },
       {
        "bias_floors": 0.5,
@@ -1442,13 +1446,13 @@
         -1.0
        ],
        "linear_stage_law": [
-        0.30125,
-        0.69875
+        0.3095,
+        0.6905
        ],
        "t_star": 51.149999999989724,
        "sector_law": [
-        0.30125,
-        0.69875
+        0.3095,
+        0.6905
        ],
        "regime": "linear at the mapping time",
        "t_cross": 28.284271247461902,
@@ -1469,18 +1473,18 @@
         ]
        ],
        "law": [
-        0.30125,
-        0.69875
+        0.3095,
+        0.6905
        ],
        "certificate": [
-        0.3075,
-        0.6925
+        0.296,
+        0.704
        ],
-       "sector_deviation": 0.006249999999999978,
-       "sector_deviation_sigma": 0.8565990020154568,
+       "sector_deviation": 0.013500000000000012,
+       "sector_deviation_sigma": 1.8703874468874646,
        "certificate_diverged": 0.0,
-       "deviation_sigma": 0.8565990020154568,
-       "deviation": 0.006249999999999978
+       "deviation_sigma": 1.8703874468874646,
+       "deviation": 0.013500000000000012
       },
       {
        "bias_floors": 1.0,
@@ -1488,13 +1492,13 @@
         1.0
        ],
        "linear_stage_law": [
-        0.84275,
-        0.15725
+        0.833125,
+        0.166875
        ],
        "t_star": 51.149999999989724,
        "sector_law": [
-        0.84275,
-        0.15725
+        0.833125,
+        0.166875
        ],
        "regime": "linear at the mapping time",
        "t_cross": 28.284271247461902,
@@ -1515,18 +1519,18 @@
         ]
        ],
        "law": [
-        0.84275,
-        0.15725
+        0.833125,
+        0.166875
        ],
        "certificate": [
-        0.8365,
-        0.1635
+        0.8415,
+        0.1585
        ],
-       "sector_deviation": 0.0062500000000000056,
-       "sector_deviation_sigma": 1.068853446270905,
+       "sector_deviation": 0.008375000000000021,
+       "sector_deviation_sigma": 1.4503509973661814,
        "certificate_diverged": 0.0,
-       "deviation_sigma": 1.068853446270905,
-       "deviation": 0.0062500000000000056
+       "deviation_sigma": 1.4503509973661814,
+       "deviation": 0.008375000000000021
       },
       {
        "bias_floors": 1.0,
@@ -1534,13 +1538,13 @@
         -1.0
        ],
        "linear_stage_law": [
-        0.151125,
-        0.848875
+        0.16575,
+        0.83425
        ],
        "t_star": 51.149999999989724,
        "sector_law": [
-        0.151125,
-        0.848875
+        0.16575,
+        0.83425
        ],
        "regime": "linear at the mapping time",
        "t_cross": 28.284271247461902,
@@ -1561,18 +1565,18 @@
         ]
        ],
        "law": [
-        0.151125,
-        0.848875
+        0.16575,
+        0.83425
        ],
        "certificate": [
-        0.167,
-        0.833
+        0.154,
+        0.846
        ],
-       "sector_deviation": 0.015875000000000083,
-       "sector_deviation_sigma": 2.6919252327720966,
+       "sector_deviation": 0.01175000000000001,
+       "sector_deviation_sigma": 2.058838686934153,
        "certificate_diverged": 0.0,
-       "deviation_sigma": 2.6919252327720966,
-       "deviation": 0.015875000000000083
+       "deviation_sigma": 2.058838686934153,
+       "deviation": 0.01175000000000001
       },
       {
        "bias_floors": 2.0,
@@ -1580,13 +1584,13 @@
         1.0
        ],
        "linear_stage_law": [
-        0.979,
-        0.021
+        0.97825,
+        0.02175
        ],
        "t_star": 51.149999999989724,
        "sector_law": [
-        0.979,
-        0.021
+        0.97825,
+        0.02175
        ],
        "regime": "linear at the mapping time",
        "t_cross": 28.284271247461902,
@@ -1607,18 +1611,18 @@
         ]
        ],
        "law": [
-        0.979,
-        0.021
+        0.97825,
+        0.02175
        ],
        "certificate": [
-        0.978,
-        0.022
+        0.97825,
+        0.02175
        ],
-       "sector_deviation": 0.0010000000000000009,
-       "sector_deviation_sigma": 0.4311706870466547,
+       "sector_deviation": 0.0,
+       "sector_deviation_sigma": 0.0,
        "certificate_diverged": 0.0,
-       "deviation_sigma": 0.4311706870466547,
-       "deviation": 0.0010000000000000009
+       "deviation_sigma": 0.0,
+       "deviation": 0.0
       },
       {
        "bias_floors": 2.0,
@@ -1626,13 +1630,13 @@
         -1.0
        ],
        "linear_stage_law": [
-        0.0225,
-        0.9775
+        0.02025,
+        0.97975
        ],
        "t_star": 51.149999999989724,
        "sector_law": [
-        0.0225,
-        0.9775
+        0.02025,
+        0.97975
        ],
        "regime": "linear at the mapping time",
        "t_cross": 28.284271247461902,
@@ -1653,18 +1657,18 @@
         ]
        ],
        "law": [
-        0.0225,
-        0.9775
+        0.02025,
+        0.97975
        ],
        "certificate": [
-        0.0215,
-        0.9785
+        0.025,
+        0.975
        ],
-       "sector_deviation": 0.0010000000000000009,
-       "sector_deviation_sigma": 0.43604403591252994,
+       "sector_deviation": 0.004750000000000032,
+       "sector_deviation_sigma": 1.9242047974589787,
        "certificate_diverged": 0.0,
-       "deviation_sigma": 0.43604403591252994,
-       "deviation": 0.0010000000000000009
+       "deviation_sigma": 1.9242047974589787,
+       "deviation": 0.004750000000000032
       }
      ],
      "second_order": {
@@ -1891,47 +1895,47 @@
       "law": [
        {
         "bias_floors": 0.5,
-        "P_toward_plus": 0.68925,
-        "P_toward_minus": 0.69875,
-        "response_constant": 1.3506854395065442,
-        "offset": -0.013541592013379455
+        "P_toward_plus": 0.6915,
+        "P_toward_minus": 0.6905,
+        "response_constant": 1.3278402527245279,
+        "offset": 0.0014192607671875968
        },
        {
         "bias_floors": 1.0,
-        "P_toward_plus": 0.84275,
-        "P_toward_minus": 0.848875,
-        "response_constant": 1.3562611946483263,
-        "offset": -0.012897928983706675
+        "P_toward_plus": 0.833125,
+        "P_toward_minus": 0.83425,
+        "response_constant": 1.289854299931224,
+        "offset": -0.0022544416750149843
        },
        {
         "bias_floors": 2.0,
-        "P_toward_plus": 0.979,
-        "P_toward_minus": 0.9775,
-        "response_constant": 1.3440411662123355,
-        "offset": 0.01443284374397713
+        "P_toward_plus": 0.97825,
+        "P_toward_minus": 0.97975,
+        "response_constant": 1.353798243016045,
+        "offset": -0.01486783353793153
        }
       ],
       "certificate": [
        {
         "bias_floors": 0.5,
-        "P_toward_plus": 0.695,
-        "P_toward_minus": 0.6925,
-        "response_constant": 1.3486728661122422,
-        "offset": 0.00356213653676829
+        "P_toward_plus": 0.6905,
+        "P_toward_minus": 0.704,
+        "response_constant": 1.3755465246643797,
+        "offset": -0.019335960509794498
        },
        {
         "bias_floors": 1.0,
-        "P_toward_plus": 0.8365,
-        "P_toward_minus": 0.833,
-        "response_constant": 1.2955642303847361,
-        "offset": 0.007043090804666141
+        "P_toward_plus": 0.8415,
+        "P_toward_minus": 0.846,
+        "response_constant": 1.3446949460597817,
+        "offset": -0.009392894735960722
        },
        {
         "bias_floors": 2.0,
-        "P_toward_plus": 0.978,
-        "P_toward_minus": 0.9785,
-        "response_constant": 1.3439167502382696,
-        "offset": -0.004809589458414587
+        "P_toward_plus": 0.97825,
+        "P_toward_minus": 0.975,
+        "response_constant": 1.3242929444633096,
+        "offset": 0.029456533342116842
        }
       ]
      },
@@ -1939,39 +1943,39 @@
      "sector_certified": true,
      "hold": {
       "hold_time": 56.568542494923804,
-      "switching_fraction": 0.00016666666666666666,
+      "switching_fraction": 0.00037500000000000006,
       "switching_by_row": [
-       0.00025,
        0.0005,
-       0.0,
-       0.00025,
+       0.00075,
+       0.0005,
+       0.0005,
        0.0,
        0.0
       ],
       "after_hold": [
        [
-        0.69475,
-        0.30525
+        0.6905,
+        0.3095
        ],
        [
-        0.307,
-        0.693
+        0.29575,
+        0.70425
        ],
        [
-        0.8365,
-        0.1635
+        0.842,
+        0.158
        ],
        [
-        0.16675,
-        0.83325
+        0.154,
+        0.846
        ],
        [
-        0.978,
-        0.022
+        0.97825,
+        0.02175
        ],
        [
-        0.0215,
-        0.9785
+        0.025,
+        0.975
        ]
       ]
      },
@@ -1986,13 +1990,13 @@
    "symmetric-write": {
     "status": "obstructed",
     "obstruction": "vanishing cubic term: the quadratic and cubic terms of the reduced drift vanish at the write point and the leading term is -6.25 s^5, so the canonical form is not the pitchfork and the swept-write tes",
-    "seconds": 2.3,
+    "seconds": 19.5,
     "class": "vanishing cubic"
    },
    "threshold-write": {
     "status": "reached by a write field",
     "obstruction": "",
-    "seconds": 20.0,
+    "seconds": 21.7,
     "class": "reached"
    }
   },
@@ -2004,13 +2008,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 2.8,
+      "seconds": 52.4,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 7.3,
+      "seconds": 57.3,
       "class": "reached"
      }
     },
@@ -2030,13 +2034,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 14.9,
+      "seconds": 13.3,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 23.0,
+      "seconds": 13.1,
       "class": "reached"
      }
     },
@@ -2056,13 +2060,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 1.7,
+      "seconds": 22.7,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 15.1,
+      "seconds": 27.2,
       "class": "reached"
      }
     },
@@ -2082,13 +2086,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 21.4,
+      "seconds": 24.3,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 22.0,
+      "seconds": 26.5,
       "class": "reached"
      }
     },
@@ -2108,13 +2112,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "degenerate critical mode: 3 directions become critical together at the write point; the critical eigenspace is 3-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-      "seconds": 2.6,
+      "seconds": 56.8,
       "class": "several critical directions"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 15.2,
+      "seconds": 76.1,
       "class": "reached"
      }
     },
@@ -2134,13 +2138,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 3.7,
+      "seconds": 100.5,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 5.6,
+      "seconds": 81.2,
       "class": "reached"
      }
     },
@@ -2160,13 +2164,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "vanishing cubic term: the quadratic and cubic terms of the reduced drift vanish at the write point and the leading term is -6.25 s^5, so the canonical form is not the pitchfork and the swept-write tes",
-      "seconds": 1.4,
+      "seconds": 47.2,
       "class": "vanishing cubic"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 4.2,
+      "seconds": 49.4,
       "class": "reached"
      }
     },
@@ -2181,13 +2185,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 22.7,
+      "seconds": 26.4,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 4.4,
+      "seconds": 26.6,
       "class": "reached"
      }
     },
@@ -2204,13 +2208,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 25.5,
+      "seconds": 19.4,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 14.0,
+      "seconds": 19.7,
       "class": "reached"
      }
     },
@@ -2227,13 +2231,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 10.0,
+      "seconds": 28.1,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 10.4,
+      "seconds": 27.4,
       "class": "reached"
      }
     },
@@ -2250,13 +2254,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "a complex pair crosses: the state oscillates (Hopf), a phase memory rather than a write",
-      "seconds": 22.8,
+      "seconds": 69.1,
       "class": "oscillation"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 12.4,
+      "seconds": 19.4,
       "class": "reached"
      }
     },
@@ -2276,13 +2280,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 5.8,
+      "seconds": 31.3,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 6.8,
+      "seconds": 37.8,
       "class": "reached"
      }
     },
@@ -2299,13 +2303,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 6.3,
+      "seconds": 21.6,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 10.2,
+      "seconds": 19.9,
       "class": "reached"
      }
     },
@@ -2322,13 +2326,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 6.2,
+      "seconds": 31.1,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 13.8,
+      "seconds": 31.8,
       "class": "reached"
      }
     },
@@ -2345,13 +2349,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "a complex pair crosses: the state oscillates (Hopf), a phase memory rather than a write",
-      "seconds": 9.7,
+      "seconds": 70.2,
       "class": "oscillation"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 8.1,
+      "seconds": 20.1,
       "class": "reached"
      }
     },

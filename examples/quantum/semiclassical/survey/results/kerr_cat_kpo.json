@@ -5,11 +5,11 @@
   "source": "Goto, Sci. Rep. 6, 21686 (2016); Puri et al., npj Quantum Inf. 3, 18 (2017); Grimm et al., Nature 584, 205 (2020)",
   "kind": "authored quantum carrier (mean field + vacuum noise of the loss channel, truncated Wigner)"
  },
- "implementation_sha256": "00d68f6dff22a268cabe8185136bb790581c97d7193c6d4b12d052061e111e6d",
+ "implementation_sha256": "ec13c4ab2dde04beb0ef3da75dbaad318b217bd8f0e67c751f95df4ddf83dc13",
  "versions": {
   "python": "3.11.3",
-  "numpy": "1.26.0",
-  "scipy": "1.14.1"
+  "numpy": "1.26.4",
+  "scipy": "1.15.2"
  },
  "derivations": {
   "symmetric-write": {
@@ -38,11 +38,11 @@
   }
  },
  "seconds": {
-  "symmetric-write": 8.1,
-  "threshold-write": 26.1,
-  "phase-locking": 43.7,
-  "completion": 1161.6,
-  "changes": 172.5
+  "symmetric-write": 17.7,
+  "threshold-write": 24.1,
+  "phase-locking": 14.2,
+  "completion": 322.6,
+  "changes": 605.6
  },
  "completion": {
   "write_points": [
@@ -135,14 +135,14 @@
         0.3135
        ],
        "certificate": [
-        0.5044878563885956,
-        0.49551214361140444
+        0.5106604264170567,
+        0.48933957358294333
        ],
-       "sector_deviation": 0.18201214361140444,
-       "sector_deviation_sigma": 23.02384488338936,
-       "certificate_diverged": 0.053,
-       "deviation_sigma": 23.02384488338936,
-       "deviation": 0.18201214361140444
+       "sector_deviation": 0.17583957358294333,
+       "sector_deviation_sigma": 22.247199339582618,
+       "certificate_diverged": 0.0385,
+       "deviation_sigma": 22.247199339582618,
+       "deviation": 0.17583957358294333
       },
       {
        "bias_floors": 0.5,
@@ -181,14 +181,14 @@
         0.695625
        ],
        "certificate": [
-        0.4834961711116979,
-        0.516503828888302
+        0.4810924369747899,
+        0.5189075630252101
        ],
-       "sector_deviation": 0.179121171111698,
-       "sector_deviation_sigma": 22.669587800262367,
-       "certificate_diverged": 0.05325,
-       "deviation_sigma": 22.669587800262367,
-       "deviation": 0.179121171111698
+       "sector_deviation": 0.17671743697478992,
+       "sector_deviation_sigma": 22.369183630746697,
+       "certificate_diverged": 0.048,
+       "deviation_sigma": 22.369183630746697,
+       "deviation": 0.17671743697478992
       },
       {
        "bias_floors": 1.0,
@@ -227,14 +227,14 @@
         0.160375
        ],
        "certificate": [
-        0.5268703898840885,
-        0.4731296101159115
+        0.5050980392156863,
+        0.4949019607843137
        ],
-       "sector_deviation": 0.3127546101159115,
-       "sector_deviation_sigma": 39.61792773576127,
-       "certificate_diverged": 0.051,
-       "deviation_sigma": 39.61792773576127,
-       "deviation": 0.3127546101159115
+       "sector_deviation": 0.3345269607843137,
+       "sector_deviation_sigma": 42.316885081673696,
+       "certificate_diverged": 0.04375,
+       "deviation_sigma": 42.316885081673696,
+       "deviation": 0.3345269607843137
       },
       {
        "bias_floors": 1.0,
@@ -273,14 +273,14 @@
         0.848625
        ],
        "certificate": [
-        0.4817919832329054,
-        0.5182080167670946
+        0.4808444096950743,
+        0.5191555903049258
        ],
-       "sector_deviation": 0.33041698323290536,
-       "sector_deviation_sigma": 41.82255000132714,
-       "certificate_diverged": 0.04575,
-       "deviation_sigma": 41.82255000132714,
-       "deviation": 0.33041698323290536
+       "sector_deviation": 0.3294694096950743,
+       "sector_deviation_sigma": 41.705568000413926,
+       "certificate_diverged": 0.04075,
+       "deviation_sigma": 41.705568000413926,
+       "deviation": 0.3294694096950743
       },
       {
        "bias_floors": 2.0,
@@ -319,14 +319,14 @@
         0.025125
        ],
        "certificate": [
-        0.5417434816960759,
-        0.45825651830392417
+        0.542386185243328,
+        0.4576138147566719
        ],
-       "sector_deviation": 0.43313151830392416,
-       "sector_deviation_sigma": 54.979224619167724,
-       "certificate_diverged": 0.05075,
-       "deviation_sigma": 54.979224619167724,
-       "deviation": 0.43313151830392416
+       "sector_deviation": 0.432488814756672,
+       "sector_deviation_sigma": 54.903622851378294,
+       "certificate_diverged": 0.0445,
+       "deviation_sigma": 54.903622851378294,
+       "deviation": 0.432488814756672
       },
       {
        "bias_floors": 2.0,
@@ -365,14 +365,14 @@
         0.976375
        ],
        "certificate": [
-        0.4592376919004764,
-        0.5407623080995235
+        0.4567446752563765,
+        0.5432553247436235
        ],
-       "sector_deviation": 0.43561269190047647,
-       "sector_deviation_sigma": 55.2851574942149,
-       "certificate_diverged": 0.0555,
-       "deviation_sigma": 55.2851574942149,
-       "deviation": 0.43561269190047647
+       "sector_deviation": 0.4331196752563765,
+       "sector_deviation_sigma": 54.99195584240634,
+       "certificate_diverged": 0.04925,
+       "deviation_sigma": 54.99195584240634,
+       "deviation": 0.4331196752563765
       }
      ],
      "second_order": {
@@ -622,24 +622,24 @@
       "certificate": [
        {
         "bias_floors": 0.5,
-        "P_toward_plus": 0.5044878563885956,
-        "P_toward_minus": 0.516503828888302,
-        "response_constant": 0.07006870733055556,
-        "offset": -0.015065572979218901
+        "P_toward_plus": 0.5106604264170567,
+        "P_toward_minus": 0.5189075630252101,
+        "response_constant": 0.09870107161198767,
+        "offset": -0.010343540894258903
        },
        {
         "bias_floors": 1.0,
-        "P_toward_plus": 0.5268703898840885,
-        "P_toward_minus": 0.5182080167670946,
-        "response_constant": 0.07526150170678396,
-        "offset": 0.010874249710757868
+        "P_toward_plus": 0.5050980392156863,
+        "P_toward_minus": 0.5191555903049258,
+        "response_constant": 0.040481679169759116,
+        "offset": -0.01762758624535284
        },
        {
         "bias_floors": 2.0,
-        "P_toward_plus": 0.5417434816960759,
-        "P_toward_minus": 0.5407623080995235,
-        "response_constant": 0.06895699867146665,
-        "offset": 0.0012363348636857327
+        "P_toward_plus": 0.542386185243328,
+        "P_toward_minus": 0.5432553247436235,
+        "response_constant": 0.07158771090101529,
+        "offset": -0.0010956224304762285
        }
       ]
      },
@@ -647,44 +647,44 @@
      "sector_certified": false,
      "hold": {
       "hold_time": 56.568542494923804,
-      "switching_fraction": 0.5041765919710893,
+      "switching_fraction": 0.4997959936907949,
       "switching_by_row": [
-       0.5179948586118251,
-       0.4831932773109244,
-       0.48241912798874825,
-       0.5240641711229946,
-       0.5287517531556802,
-       0.48863636363636365
+       0.5101522842639594,
+       0.4743935309973046,
+       0.5118421052631579,
+       0.49362244897959184,
+       0.5185185185185185,
+       0.49024707412223667
       ],
       "after_hold": [
        [
-        0.5205655526992288,
-        0.4794344473007712
+        0.501269035532995,
+        0.4987309644670051
        ],
        [
-        0.4803921568627451,
-        0.5196078431372549
+        0.4757412398921833,
+        0.5242587601078167
        ],
        [
-        0.5063291139240507,
-        0.4936708860759494
+        0.5197368421052632,
+        0.48026315789473684
        ],
        [
-        0.47593582887700536,
-        0.5240641711229946
+        0.46938775510204084,
+        0.5306122448979592
        ],
        [
-        0.517531556802244,
-        0.48246844319775595
+        0.5370370370370371,
+        0.46296296296296297
        ],
        [
-        0.42045454545454547,
-        0.5795454545454546
+        0.47074122236671,
+        0.52925877763329
        ]
       ]
      },
      "write_class": "equilibrium write",
-     "obstruction_in_nonlinear_stage": "the law differs from the full dynamics by up to 0.436 (55.3 errors), and the written states at the end of the sweep do not retain the choice: 50 % of the trajectories change state during a hold of 56.6 time units at the end value of the control. The full dynamics gives the steady-state selection under the bias, an equilibrium write, not the linear-stage law; a retained write needs deeper states at the end of the sweep (a longer sweep, or less noise)"
+     "obstruction_in_nonlinear_stage": "the law differs from the full dynamics by up to 0.433 (55.0 errors), and the written states at the end of the sweep do not retain the choice: 50 % of the trajectories change state during a hold of 56.6 time units at the end value of the control. The full dynamics gives the steady-state selection under the bias, an equilibrium write, not the linear-stage law; a retained write needs deeper states at the end of the sweep (a longer sweep, or less noise)"
     }
    }
   ]
@@ -695,13 +695,13 @@
    "symmetric-write": {
     "status": "obstructed",
     "obstruction": "vanishing cubic term: the quadratic and cubic terms of the reduced drift vanish at the write point and the leading term is -25 s^5, so the canonical form is not the pitchfork and the swept-write test,",
-    "seconds": 4.8,
+    "seconds": 12.3,
     "class": "vanishing cubic"
    },
    "threshold-write": {
     "status": "reached by a write field",
     "obstruction": "",
-    "seconds": 16.3,
+    "seconds": 17.5,
     "class": "reached"
    }
   },
@@ -713,13 +713,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 2.4,
+      "seconds": 48.1,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 5.3,
+      "seconds": 58.7,
       "class": "reached"
      }
     },
@@ -739,13 +739,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 1.9,
+      "seconds": 10.5,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 4.8,
+      "seconds": 11.5,
       "class": "reached"
      }
     },
@@ -765,13 +765,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 1.5,
+      "seconds": 18.5,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 4.8,
+      "seconds": 22.2,
       "class": "reached"
      }
     },
@@ -791,13 +791,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "vanishing cubic term: the quadratic and cubic terms of the reduced drift vanish at the write point and the leading term is -25 s^5, so the canonical form is not the pitchfork and the swept-write test,",
-      "seconds": 1.8,
+      "seconds": 50.2,
       "class": "vanishing cubic"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 4.8,
+      "seconds": 44.8,
       "class": "reached"
      }
     },
@@ -812,13 +812,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.6,
+      "seconds": 58.0,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 2.4,
+      "seconds": 56.0,
       "class": "reached"
      }
     },
@@ -838,13 +838,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "vanishing cubic term: the quadratic and cubic terms of the reduced drift vanish at the write point and the leading term is -25 s^5, so the canonical form is not the pitchfork and the swept-write test,",
-      "seconds": 0.5,
+      "seconds": 38.6,
       "class": "vanishing cubic"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 2.2,
+      "seconds": 45.2,
       "class": "reached"
      }
     },
@@ -859,14 +859,14 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 1.7,
+      "seconds": 17.2,
       "class": "no write point"
      },
      "threshold-write": {
-      "status": "obstructed",
-      "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 8.8,
-      "class": "oscillation"
+      "status": "reached by a write field",
+      "obstruction": "",
+      "seconds": 19.9,
+      "class": "reached"
      }
     },
     "reaches": [],
@@ -885,14 +885,14 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "vanishing cubic term: the quadratic and cubic terms of the reduced drift vanish at the write point and the leading term is -50 s^5, so the canonical form is not the pitchfork and the swept-write test,",
-      "seconds": 1.2,
+      "seconds": 24.3,
       "class": "vanishing cubic"
      },
      "threshold-write": {
-      "status": "obstructed",
-      "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 6.3,
-      "class": "oscillation"
+      "status": "reached by a write field",
+      "obstruction": "",
+      "seconds": 20.4,
+      "class": "reached"
      }
     },
     "reaches": [],

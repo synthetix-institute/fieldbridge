@@ -19,24 +19,21 @@ The supplied model: symmetric-write oscillation; threshold-write single stable s
 
 ## Pairs of changes
 
-71 pairs; 16 open.
+71 pairs; 13 open.
 
 - range of mu above: [0.5, 10.5], then remove '+ mu * omega * x' from dx/dt: reaches the threshold-write, which no single change reaches.
-- range of mu above: [0.5, 10.5], then remove '- omega * y' from dx/dt: a reason for stopping that no single change produces (symmetric-write: one-sided write).
 - range of mu above: [0.5, 10.5], then remove '+ mu * omega * y' from dy/dt: reaches the threshold-write, which no single change reaches.
-- remove '- omega * y' from dx/dt, then range of mu above: [0.5, 10.5]: a reason for stopping that no single change produces (symmetric-write: one-sided write).
-- remove '- omega * y' from dx/dt, then remove '+ mu * omega * x' from dx/dt: reaches the symmetric-write and the threshold-write, which no single change reaches.
-- remove '- omega * y' from dx/dt, then remove '+ mu * omega * y' from dy/dt: reaches the threshold-write, which no single change reaches.
-- remove '+ omega * x' from dy/dt, then remove '+ mu * omega * x' from dx/dt: reaches the symmetric-write and the threshold-write, which no single change reaches.
-- remove '+ omega * x' from dy/dt, then remove '+ mu * omega * y' from dy/dt: reaches the threshold-write, which no single change reaches.
+- remove '- omega * y' from dx/dt, then remove '+ mu * omega * x' from dx/dt: reaches the symmetric-write, which no single change reaches.
+- remove '+ omega * x' from dy/dt, then remove '+ mu * omega * x' from dx/dt: reaches the symmetric-write, which no single change reaches.
+- remove '+ omega * x' from dy/dt, then remove '+ mu * omega * y' from dy/dt: reaches the symmetric-write, which no single change reaches.
 - range of mu wider: [-10.5, 10.5], then remove '+ mu * omega * x' from dx/dt: reaches the threshold-write, which no single change reaches.
 - range of mu wider: [-10.5, 10.5], then remove '- x**2 * y * omega' from dy/dt: reaches the threshold-write, which no single change reaches.
 - range of mu wider: [-10.5, 10.5], then remove '+ mu * omega * y' from dy/dt: reaches the threshold-write, which no single change reaches.
 - remove '+ mu * omega * x' from dx/dt, then range of mu wider: [-10.5, 10.5]: reaches the threshold-write, which no single change reaches.
 - remove '+ mu * omega * x' from dx/dt, then range of mu above: [0.5, 10.5]: reaches the threshold-write, which no single change reaches.
-- remove '+ mu * omega * x' from dx/dt, then remove '- omega * y' from dx/dt: reaches the symmetric-write and the threshold-write, which no single change reaches.
-- remove '+ mu * omega * x' from dx/dt, then remove '+ mu * omega * y' from dy/dt: a reason for stopping that no single change produces (threshold-write: oscillation).
-- remove '+ mu * omega * x' from dx/dt, then remove '+ omega * x' from dy/dt: reaches the symmetric-write and the threshold-write, which no single change reaches.
+- remove '+ mu * omega * x' from dx/dt, then remove '- omega * y' from dx/dt: reaches the symmetric-write, which no single change reaches.
+- remove '+ mu * omega * x' from dx/dt, then remove '+ mu * omega * y' from dy/dt: a reason for stopping that no single change produces (threshold-write: no settled state).
+- remove '+ mu * omega * x' from dx/dt, then remove '+ omega * x' from dy/dt: reaches the symmetric-write, which no single change reaches.
 
 A write reached after a change is a property of the changed model, not of the supplied one.
 

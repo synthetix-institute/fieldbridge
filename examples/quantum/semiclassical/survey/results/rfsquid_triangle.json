@@ -5,11 +5,11 @@
   "source": "Harris, R. et al., 'Experimental demonstration of a robust and scalable flux qubit', Phys. Rev. B 81, 134510 (2010), arXiv:0909.4321 (full text); Harris, R. et al., 'Experimental investigation of an eight-qubit unit cell in a superconducting optimization processor', Phys. Rev. B 82, 024511 (2010), arXiv:1004.1628 (full text); Hauke, P., Katzgraber, H. G., Lechner, W., Nishimori, H., Oliver, W. D., 'Perspectives of quantum annealing: methods and implementations', Rep. Prog. Phys. 83, 054401 (2020), arXiv:1903.06559 (full text); Kjaergaard, M., Schwartz, M. E., Braumueller, J., Krantz, P., Wang, J. I.-J., Gustavsson, S., Oliver, W. D., 'Superconducting qubits: current state of play', Annu. Rev. Condens. Matter Phys. 11, 369 (2020), arXiv:1905.13641 (full text)",
   "kind": "classical image of census entry 3: rf-SQUID flux qubit with compound (CJJ) or compound-compound (CCJJ) Josephson junction: quantum-annealer qubit"
  },
- "implementation_sha256": "00d68f6dff22a268cabe8185136bb790581c97d7193c6d4b12d052061e111e6d",
+ "implementation_sha256": "ec13c4ab2dde04beb0ef3da75dbaad318b217bd8f0e67c751f95df4ddf83dc13",
  "versions": {
   "python": "3.11.3",
-  "numpy": "1.26.0",
-  "scipy": "1.14.1"
+  "numpy": "1.26.4",
+  "scipy": "1.15.2"
  },
  "derivations": {
   "symmetric-write": {
@@ -27,8 +27,8 @@
    "class": "C R(degenerate critical mode) W R(fold) K L",
    "word": "CRWRKL",
    "law_constant": {
-    "constant": 1.0187925461879062,
-    "stderr": 1.2264170516917972e-06,
+    "constant": 1.0187925507492273,
+    "stderr": 1.2265978637238106e-06,
     "expected": 1.018792971647471
    }
   },
@@ -42,11 +42,11 @@
   }
  },
  "seconds": {
-  "symmetric-write": 8.1,
-  "threshold-write": 13.1,
-  "phase-locking": 5.4,
-  "completion": 3531.8,
-  "changes": 217.4
+  "symmetric-write": 7.6,
+  "threshold-write": 13.4,
+  "phase-locking": 2.7,
+  "completion": 1361.0,
+  "changes": 325.0
  },
  "completion": {
   "write_points": [
@@ -219,11 +219,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 0.9718586600167071,
+       "spread_at_map": 0.9718586600167105,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        7.51685826902785,
-        1.3121119676751446e-14
+        7.516858269027906,
+        -7.83329252486989e-15
        ],
        "cov_critical": [
         [
@@ -296,11 +296,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 0.9718586600167084,
+       "spread_at_map": 0.97185866001671,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        5.3152214552477615,
-        5.315221455247787
+        5.315221455247817,
+        5.315221455247767
        ],
        "cov_critical": [
         [
@@ -373,11 +373,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 0.9718586600167107,
+       "spread_at_map": 0.9718586600167094,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        -1.2631477725662487e-14,
-        7.516858269027889
+        4.3772813428636134e-14,
+        7.5168582690278685
        ],
        "cov_critical": [
         [
@@ -450,11 +450,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 0.9718586600167118,
+       "spread_at_map": 0.9718586600167085,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        -5.315221455247784,
-        5.31522145524779
+        -5.315221455247728,
+        5.3152214552477695
        ],
        "cov_critical": [
         [
@@ -527,11 +527,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 0.9718586600167114,
+       "spread_at_map": 0.9718586600167078,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        -7.516858269027876,
-        1.9884717385397322e-14
+        -7.51685826902782,
+        -1.0696948162240145e-15
        ],
        "cov_critical": [
         [
@@ -604,11 +604,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 0.9718586600167094,
+       "spread_at_map": 0.9718586600167078,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        -5.315221455247786,
-        -5.315221455247755
+        -5.31522145524773,
+        -5.315221455247776
        ],
        "cov_critical": [
         [
@@ -681,11 +681,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 0.9718586600167078,
+       "spread_at_map": 0.9718586600167092,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        -1.3824937105381594e-14,
-        -7.516858269027857
+        4.2579354048917034e-14,
+        -7.516858269027877
        ],
        "cov_critical": [
         [
@@ -758,11 +758,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 0.9718586600167067,
+       "spread_at_map": 0.9718586600167101,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        5.315221455247758,
-        -5.315221455247759
+        5.315221455247814,
+        -5.315221455247779
        ],
        "cov_critical": [
         [
@@ -835,11 +835,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 1.109551879297423,
+       "spread_at_map": 1.1095518792974264,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        15.033716538055712,
-        9.866367796894397e-15
+        15.033716538055769,
+        -1.1088044404726938e-14
        ],
        "cov_critical": [
         [
@@ -912,11 +912,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 1.109551879297424,
+       "spread_at_map": 1.1095518792974255,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        10.630442910495535,
-        10.630442910495558
+        10.630442910495592,
+        10.630442910495537
        ],
        "cov_critical": [
         [
@@ -989,11 +989,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 1.1095518792974268,
+       "spread_at_map": 1.1095518792974255,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        -1.2534348396884254e-14,
-        15.033716538055762
+        4.386994275741437e-14,
+        15.03371653805574
        ],
        "cov_critical": [
         [
@@ -1066,11 +1066,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 1.109551879297428,
+       "spread_at_map": 1.1095518792974244,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        -10.630442910495555,
-        10.630442910495564
+        -10.630442910495498,
+        10.630442910495542
        ],
        "cov_critical": [
         [
@@ -1143,11 +1143,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 1.1095518792974273,
+       "spread_at_map": 1.109551879297424,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        -15.033716538055739,
-        2.3393563214186146e-14
+        -15.033716538055682,
+        2.4391510125648116e-15
        ],
        "cov_critical": [
         [
@@ -1220,11 +1220,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 1.109551879297425,
+       "spread_at_map": 1.1095518792974235,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        -10.63044291049556,
-        -10.630442910495526
+        -10.630442910495503,
+        -10.630442910495548
        ],
        "cov_critical": [
         [
@@ -1297,11 +1297,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 1.109551879297424,
+       "spread_at_map": 1.1095518792974253,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        -1.492126715632247e-14,
-        -15.03371653805573
+        4.148302399797616e-14,
+        -15.033716538055751
        ],
        "cov_critical": [
         [
@@ -1374,11 +1374,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 1.1095518792974228,
+       "spread_at_map": 1.1095518792974262,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        10.630442910495528,
-        -10.630442910495534
+        10.630442910495585,
+        -10.630442910495555
        ],
        "cov_critical": [
         [
@@ -1451,11 +1451,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 1.3849383178588548,
+       "spread_at_map": 1.3849383178588583,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        30.067433076111435,
-        3.356864037180301e-15
+        30.06743307611149,
+        -1.7597548164441036e-14
        ],
        "cov_critical": [
         [
@@ -1528,11 +1528,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 1.3849383178588552,
+       "spread_at_map": 1.3849383178588566,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        21.26088582099108,
-        21.260885820991103
+        21.260885820991138,
+        21.26088582099108
        ],
        "cov_critical": [
         [
@@ -1605,11 +1605,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 1.3849383178588588,
+       "spread_at_map": 1.3849383178588575,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        -1.2340089739327789e-14,
-        30.06743307611151
+        4.4064201414970836e-14,
+        30.067433076111488
        ],
        "cov_critical": [
         [
@@ -1682,11 +1682,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 1.38493831785886,
+       "spread_at_map": 1.3849383178588566,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        -21.2608858209911,
-        21.260885820991113
+        -21.260885820991042,
+        21.260885820991092
        ],
        "cov_critical": [
         [
@@ -1759,11 +1759,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 1.3849383178588592,
+       "spread_at_map": 1.3849383178588557,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        -30.067433076111467,
-        3.04112548717638e-14
+        -30.06743307611141,
+        9.456842670142464e-15
        ],
        "cov_critical": [
         [
@@ -1836,11 +1836,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 1.3849383178588561,
+       "spread_at_map": 1.3849383178588548,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        -21.26088582099111,
-        -21.260885820991067
+        -21.260885820991053,
+        -21.26088582099109
        ],
        "cov_critical": [
         [
@@ -1913,11 +1913,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 1.384938317858856,
+       "spread_at_map": 1.3849383178588572,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        -1.7113927258204217e-14,
-        -30.067433076111474
+        3.929036389609441e-14,
+        -30.067433076111495
        ],
        "cov_critical": [
         [
@@ -1990,11 +1990,11 @@
        "linear_size_before_crossing": true,
        "lag_at_crossing": 6.165143764283851e-22,
        "rate_at_crossing": 0.019999999990760523,
-       "spread_at_map": 1.3849383178588548,
+       "spread_at_map": 1.3849383178588581,
        "written_amplitude_at_map": 1.234882247791676,
        "mean_critical": [
-        21.260885820991067,
-        -21.26088582099108
+        21.260885820991124,
+        -21.260885820991103
        ],
        "cov_critical": [
         [
@@ -2310,6 +2310,3870 @@
      "write_class": "nonlinear stage",
      "obstruction_in_nonlinear_stage": "the law differs from the full dynamics by up to 0.024 (4.3 errors): the choice is not complete at the end of the linear stage (noise during the nonlinear stage, or a further mode brought into play), and the written states retain it (0 % change state during a hold of 56.6 time units)"
     }
+   },
+   {
+    "write_point": {
+     "beta": 1.1765246518156358,
+     "state": [
+      0.6309576625305547,
+      -8.444146626156527e-27,
+      0.630957663130262,
+      -5.805348638811425e-27,
+      0.6309576619785146,
+      -5.266816833680961e-27
+     ]
+    },
+    "kind": "degenerate critical mode: 2 directions become critical together; the critical eigenspace is 2-dimensional, not a line",
+    "obstruction": {
+     "degenerate critical mode": 2
+    },
+    "completion": "critical space",
+    "law": {
+     "status": "derived",
+     "law_kind": "linear stage and outcome map",
+     "critical_dimension": 2,
+     "dynamical_critical_dimension": 2,
+     "second_rate": 0.24999999997943342,
+     "rate": 0.02,
+     "sweep_end": 56.568542494923804,
+     "noise": 0.0001539752787385365,
+     "start_of_sweep": "the unwritten branch followed back from the write point",
+     "noise_rule": "Gamma = 0.05",
+     "noise_along_critical": 0.0007698758436189547,
+     "bias_floor": 0.007837550952680595,
+     "stable_states": [
+      [
+       -0.7757876250609004,
+       8.271806125530277e-25,
+       0.5470918528159785,
+       5.428372769879244e-25,
+       0.5470918528159805,
+       1.550963648536927e-25
+      ],
+      [
+       0.5470918528159796,
+       -3.618915179919496e-24,
+       -0.7757876250609009,
+       4.756288522179909e-24,
+       0.5470918528159813,
+       2.9726803263624432e-24
+      ],
+      [
+       0.7757876250610114,
+       5.293955920339377e-23,
+       -0.5470918528161284,
+       2.6469779601696886e-23,
+       -0.5470918528161266,
+       2.9778502051908996e-23
+      ],
+      [
+       0.5470918528159795,
+       -2.481541837659083e-24,
+       0.5470918528159808,
+       -7.237830359838992e-25,
+       -0.7757876250609002,
+       1.6026624368214911e-24
+      ],
+      [
+       -0.547091852815979,
+       1.0339757656912846e-25,
+       -0.5470918528159797,
+       -6.462348535570529e-25,
+       0.7757876250609004,
+       -3.360421238496675e-25
+      ]
+     ],
+     "stable_critical_coordinates": [
+      [
+       1.080126356232967,
+       -5.746525934963165e-08
+      ],
+      [
+       -0.5400631310179783,
+       0.9354168908818814
+      ],
+      [
+       -1.0801263562720982,
+       5.447099149513694e-08
+      ],
+      [
+       -0.5400632252733671,
+       -0.9354168367415664
+      ],
+      [
+       0.5400632252344478,
+       0.9354168337472952
+      ]
+     ],
+     "map_regime": "linear at the mapping time",
+     "lag_at_crossing": 0.09326226972164585,
+     "rate_at_crossing": 0.015256364941090608,
+     "rows": [
+      {
+       "bias_floors": 0.5,
+       "direction": [
+        1.0,
+        0.0
+       ],
+       "linear_stage_law": [
+        0.4745,
+        0.167375,
+        0.043375,
+        0.202625,
+        0.112125
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.41725,
+        0.11,
+        0.0795,
+        0.187125,
+        0.206125
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 0.8729906697319552,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        0.8299487385901172,
+        2.7446646571596855e-09
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.4745,
+        0.167375,
+        0.043375,
+        0.202625,
+        0.112125
+       ],
+       "certificate": [
+        0.484,
+        0.1975,
+        0.028,
+        0.23075,
+        0.05975
+       ],
+       "sector_deviation": 0.146375,
+       "sector_deviation_sigma": 39.05766515826648,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 13.975372930242234,
+       "deviation": 0.052375000000000005
+      },
+      {
+       "bias_floors": 0.5,
+       "direction": [
+        0.7071067811865476,
+        0.7071067811865475
+       ],
+       "linear_stage_law": [
+        0.37075,
+        0.259125,
+        0.0475,
+        0.15725,
+        0.165375
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.301375,
+        0.18075,
+        0.0905,
+        0.1375,
+        0.289875
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 0.8729906711809401,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        0.5868623822295854,
+        0.5868623833715281
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.37075,
+        0.259125,
+        0.0475,
+        0.15725,
+        0.165375
+       ],
+       "certificate": [
+        0.41925,
+        0.29525,
+        0.025,
+        0.17575,
+        0.08475
+       ],
+       "sector_deviation": 0.205125,
+       "sector_deviation_sigma": 46.58100641251203,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 18.308805079872187,
+       "deviation": 0.08062499999999999
+      },
+      {
+       "bias_floors": 0.5,
+       "direction": [
+        6.123233995736766e-17,
+        1.0
+       ],
+       "linear_stage_law": [
+        0.250125,
+        0.375375,
+        0.076125,
+        0.15175,
+        0.146625
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.201375,
+        0.2635,
+        0.14225,
+        0.1265,
+        0.266375
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 0.8729906710223501,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        1.607303691956365e-09,
+        0.8299487397341407
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.250125,
+        0.375375,
+        0.076125,
+        0.15175,
+        0.146625
+       ],
+       "certificate": [
+        0.27375,
+        0.43075,
+        0.0415,
+        0.17525,
+        0.07875
+       ],
+       "sector_deviation": 0.187625,
+       "sector_deviation_sigma": 44.05616289470963,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 15.937705830664445,
+       "deviation": 0.067875
+      },
+      {
+       "bias_floors": 0.5,
+       "direction": [
+        -0.7071067811865475,
+        0.7071067811865476
+       ],
+       "linear_stage_law": [
+        0.16475,
+        0.398375,
+        0.13425,
+        0.208875,
+        0.09375
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.136,
+        0.28375,
+        0.238375,
+        0.169875,
+        0.172
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 0.87299067010677,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        -0.5868623799546486,
+        0.5868623811030184
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.16475,
+        0.398375,
+        0.13425,
+        0.208875,
+        0.09375
+       ],
+       "certificate": [
+        0.19275,
+        0.449,
+        0.07175,
+        0.22775,
+        0.05875
+       ],
+       "sector_deviation": 0.16662500000000002,
+       "sector_deviation_sigma": 40.83445150352039,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 15.316748500945385,
+       "deviation": 0.06250000000000001
+      },
+      {
+       "bias_floors": 0.5,
+       "direction": [
+        -1.0,
+        1.2246467991473532e-16
+       ],
+       "linear_stage_law": [
+        0.144125,
+        0.3085,
+        0.1625,
+        0.330375,
+        0.0545
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.1225,
+        0.209625,
+        0.294125,
+        0.265375,
+        0.108375
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 0.8729906697304158,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        -0.8299487385837211,
+        -4.6351669379436433e-10
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.144125,
+        0.3085,
+        0.1625,
+        0.330375,
+        0.0545
+       ],
+       "certificate": [
+        0.159,
+        0.35475,
+        0.08725,
+        0.363,
+        0.036
+       ],
+       "sector_deviation": 0.20687500000000003,
+       "sector_deviation_sigma": 46.3638367687178,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 16.864670534603093,
+       "deviation": 0.07525000000000001
+      },
+      {
+       "bias_floors": 0.5,
+       "direction": [
+        -0.7071067811865477,
+        -0.7071067811865475
+       ],
+       "linear_stage_law": [
+        0.192,
+        0.185,
+        0.13525,
+        0.44425,
+        0.0435
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.1745,
+        0.123875,
+        0.237,
+        0.381375,
+        0.08325
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 0.8729906693560684,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        -0.5868623822230057,
+        -0.5868623810902283
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.192,
+        0.185,
+        0.13525,
+        0.44425,
+        0.0435
+       ],
+       "certificate": [
+        0.187,
+        0.221,
+        0.0815,
+        0.4875,
+        0.023
+       ],
+       "sector_deviation": 0.15549999999999997,
+       "sector_deviation_sigma": 35.945291040060035,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 12.424819250181526,
+       "deviation": 0.053750000000000006
+      },
+      {
+       "bias_floors": 0.5,
+       "direction": [
+        -1.8369701987210297e-16,
+        -1.0
+       ],
+       "linear_stage_law": [
+        0.30025,
+        0.128625,
+        0.076875,
+        0.4465,
+        0.04775
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.27725,
+        0.083625,
+        0.151,
+        0.3975,
+        0.090625
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 0.8729906684431317,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        -1.6008770648340692e-09,
+        -0.8299487374526612
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.30025,
+        0.128625,
+        0.076875,
+        0.4465,
+        0.04775
+       ],
+       "certificate": [
+        0.30625,
+        0.1525,
+        0.051,
+        0.46175,
+        0.0285
+       ],
+       "sector_deviation": 0.1,
+       "sector_deviation_sigma": 28.748275716656874,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 7.438616341684966,
+       "deviation": 0.025875000000000002
+      },
+      {
+       "bias_floors": 0.5,
+       "direction": [
+        0.7071067811865474,
+        -0.7071067811865477
+       ],
+       "linear_stage_law": [
+        0.422625,
+        0.12125,
+        0.05275,
+        0.33575,
+        0.067625
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.384,
+        0.08125,
+        0.094625,
+        0.31,
+        0.130125
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 0.8729906682840743,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        0.5868623799608892,
+        -0.5868623788216842
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.422625,
+        0.12125,
+        0.05275,
+        0.33575,
+        0.067625
+       ],
+       "certificate": [
+        0.44725,
+        0.13925,
+        0.02425,
+        0.35575,
+        0.0335
+       ],
+       "sector_deviation": 0.09662499999999999,
+       "sector_deviation_sigma": 33.96222773956993,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 11.994421957183174,
+       "deviation": 0.034125
+      },
+      {
+       "bias_floors": 1.0,
+       "direction": [
+        1.0,
+        0.0
+       ],
+       "linear_stage_law": [
+        0.65275,
+        0.086125,
+        0.017125,
+        0.135,
+        0.109
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.5765,
+        0.053625,
+        0.031375,
+        0.128,
+        0.2105
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 1.0054261555679669,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        1.6598974771770363,
+        4.3485209743808145e-09
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.65275,
+        0.086125,
+        0.017125,
+        0.135,
+        0.109
+       ],
+       "certificate": [
+        0.6835,
+        0.10425,
+        0.0115,
+        0.13625,
+        0.0645
+       ],
+       "sector_deviation": 0.146,
+       "sector_deviation_sigma": 37.59075930406681,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 11.457457459116252,
+       "deviation": 0.0445
+      },
+      {
+       "bias_floors": 1.0,
+       "direction": [
+        0.7071067811865476,
+        0.7071067811865475
+       ],
+       "linear_stage_law": [
+        0.44375,
+        0.233875,
+        0.0175,
+        0.067125,
+        0.23775
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.33025,
+        0.1455,
+        0.04175,
+        0.057875,
+        0.424625
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 1.0054261575542631,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        1.1737247644559727,
+        1.1737247656022478
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.44375,
+        0.233875,
+        0.0175,
+        0.067125,
+        0.23775
+       ],
+       "certificate": [
+        0.5215,
+        0.277,
+        0.01275,
+        0.07825,
+        0.1105
+       ],
+       "sector_deviation": 0.314125,
+       "sector_deviation_sigma": 63.36922299651841,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 25.670461205911554,
+       "deviation": 0.12724999999999997
+      },
+      {
+       "bias_floors": 1.0,
+       "direction": [
+        6.123233995736766e-17,
+        1.0
+       ],
+       "linear_stage_law": [
+        0.177375,
+        0.501625,
+        0.05625,
+        0.06,
+        0.20475
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.121875,
+        0.358625,
+        0.106125,
+        0.047,
+        0.366375
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 1.0054261568599063,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        3.21140922573022e-09,
+        1.6598974783274731
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.177375,
+        0.501625,
+        0.05625,
+        0.06,
+        0.20475
+       ],
+       "certificate": [
+        0.21225,
+        0.58175,
+        0.031,
+        0.07975,
+        0.09525
+       ],
+       "sector_deviation": 0.271125,
+       "sector_deviation_sigma": 58.41209362250714,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 23.591053025964154,
+       "deviation": 0.10949999999999999
+      },
+      {
+       "bias_floors": 1.0,
+       "direction": [
+        -0.7071067811865475,
+        0.7071067811865476
+       ],
+       "linear_stage_law": [
+        0.0795,
+        0.5665,
+        0.15225,
+        0.126125,
+        0.075625
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.0605,
+        0.419375,
+        0.2775,
+        0.093,
+        0.149625
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 1.0054261554070112,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        -1.1737247599124954,
+        1.1737247610652284
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.0795,
+        0.5665,
+        0.15225,
+        0.126125,
+        0.075625
+       ],
+       "certificate": [
+        0.092,
+        0.6335,
+        0.0765,
+        0.15275,
+        0.04525
+       ],
+       "sector_deviation": 0.21412499999999995,
+       "sector_deviation_sigma": 47.82741247569759,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 18.02450992554275,
+       "deviation": 0.07575
+      },
+      {
+       "bias_floors": 1.0,
+       "direction": [
+        -1.0,
+        1.2246467991473532e-16
+       ],
+       "linear_stage_law": [
+        0.05675,
+        0.3325,
+        0.248125,
+        0.33725,
+        0.025375
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.048625,
+        0.223375,
+        0.42975,
+        0.24625,
+        0.052
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 1.0054261555664277,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        -1.6598974771706403,
+        -2.0678417275272852e-09
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.05675,
+        0.3325,
+        0.248125,
+        0.33725,
+        0.025375
+       ],
+       "certificate": [
+        0.071,
+        0.3915,
+        0.12725,
+        0.39425,
+        0.016
+       ],
+       "sector_deviation": 0.3025,
+       "sector_deviation_sigma": 57.40920732461765,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 22.939960116903006,
+       "deviation": 0.12087500000000001
+      },
+      {
+       "bias_floors": 1.0,
+       "direction": [
+        -0.7071067811865477,
+        -0.7071067811865475
+       ],
+       "linear_stage_law": [
+        0.102625,
+        0.11725,
+        0.14625,
+        0.618625,
+        0.01525
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.09525,
+        0.071,
+        0.280125,
+        0.523375,
+        0.03025
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 1.0054261557294064,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        -1.1737247644492095,
+        -1.1737247633212649
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.102625,
+        0.11725,
+        0.14625,
+        0.618625,
+        0.01525
+       ],
+       "certificate": [
+        0.099,
+        0.15375,
+        0.078,
+        0.66125,
+        0.008
+       ],
+       "sector_deviation": 0.202125,
+       "sector_deviation_sigma": 47.66913449267244,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 16.096071387136146,
+       "deviation": 0.06824999999999999
+      },
+      {
+       "bias_floors": 1.0,
+       "direction": [
+        -1.8369701987210297e-16,
+        -1.0
+       ],
+       "linear_stage_law": [
+        0.25425,
+        0.058875,
+        0.048625,
+        0.6195,
+        0.01875
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.2415,
+        0.038125,
+        0.09925,
+        0.58175,
+        0.039375
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 1.00542615428071,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        -3.2049522878506484e-09,
+        -1.6598974760461307
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.25425,
+        0.058875,
+        0.048625,
+        0.6195,
+        0.01875
+       ],
+       "certificate": [
+        0.26225,
+        0.068,
+        0.031,
+        0.62825,
+        0.0105
+       ],
+       "sector_deviation": 0.06825,
+       "sector_deviation_sigma": 24.905193248678476,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 6.431560893889497,
+       "deviation": 0.017625000000000002
+      },
+      {
+       "bias_floors": 1.0,
+       "direction": [
+        0.7071067811865474,
+        -0.7071067811865477
+       ],
+       "linear_stage_law": [
+        0.542625,
+        0.048625,
+        0.02125,
+        0.351,
+        0.0365
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.514125,
+        0.030625,
+        0.04475,
+        0.33525,
+        0.07525
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 1.00542615358433,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        1.1737247599185803,
+        -1.1737247587841768
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.542625,
+        0.048625,
+        0.02125,
+        0.351,
+        0.0365
+       ],
+       "certificate": [
+        0.5555,
+        0.0645,
+        0.01075,
+        0.34875,
+        0.0205
+       ],
+       "sector_deviation": 0.05474999999999999,
+       "sector_deviation_sigma": 24.43627300529731,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 7.141193937621131,
+       "deviation": 0.015999999999999997
+      },
+      {
+       "bias_floors": 2.0,
+       "direction": [
+        1.0,
+        0.0
+       ],
+       "linear_stage_law": [
+        0.91,
+        0.0135,
+        0.001375,
+        0.02275,
+        0.052375
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.837875,
+        0.007125,
+        0.002625,
+        0.022125,
+        0.13025
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 1.2702971272399908,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        3.3197949543508747,
+        7.556233608823072e-09
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.91,
+        0.0135,
+        0.001375,
+        0.02275,
+        0.052375
+       ],
+       "certificate": [
+        0.9185,
+        0.0205,
+        0.0005,
+        0.03325,
+        0.02725
+       ],
+       "sector_deviation": 0.10300000000000001,
+       "sector_deviation_sigma": 40.01136312089107,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 9.760053382644543,
+       "deviation": 0.025124999999999998
+      },
+      {
+       "bias_floors": 2.0,
+       "direction": [
+        0.7071067811865476,
+        0.7071067811865475
+       ],
+       "linear_stage_law": [
+        0.468,
+        0.128,
+        0.001375,
+        0.00675,
+        0.395875
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.28425,
+        0.0575,
+        0.003375,
+        0.005875,
+        0.649
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 1.2702971303009094,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        2.3474495289087476,
+        2.3474495300636873
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.468,
+        0.128,
+        0.001375,
+        0.00675,
+        0.395875
+       ],
+       "certificate": [
+        0.60475,
+        0.213,
+        0.00075,
+        0.009,
+        0.1725
+       ],
+       "sector_deviation": 0.47650000000000003,
+       "sector_deviation_sigma": 79.76536369181883,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 37.39262983139566,
+       "deviation": 0.223375
+      },
+      {
+       "bias_floors": 2.0,
+       "direction": [
+        6.123233995736766e-17,
+        1.0
+       ],
+       "linear_stage_law": [
+        0.057875,
+        0.673625,
+        0.010375,
+        0.006875,
+        0.25125
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.026125,
+        0.465875,
+        0.025125,
+        0.004875,
+        0.478
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 1.2702971285350189,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        6.41962029327793e-09,
+        3.319794955514138
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.057875,
+        0.673625,
+        0.010375,
+        0.006875,
+        0.25125
+       ],
+       "certificate": [
+        0.109,
+        0.78,
+        0.0065,
+        0.0105,
+        0.094
+       ],
+       "sector_deviation": 0.384,
+       "sector_deviation_sigma": 83.22105065309492,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 34.079453685414514,
+       "deviation": 0.15724999999999997
+      },
+      {
+       "bias_floors": 2.0,
+       "direction": [
+        -0.7071067811865475,
+        0.7071067811865476
+       ],
+       "linear_stage_law": [
+        0.0075,
+        0.8235,
+        0.121625,
+        0.02425,
+        0.023125
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.0055,
+        0.6545,
+        0.268625,
+        0.012,
+        0.059375
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 1.270297126007494,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        -2.3474495198281886,
+        2.3474495209896484
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.0075,
+        0.8235,
+        0.121625,
+        0.02425,
+        0.023125
+       ],
+       "certificate": [
+        0.016,
+        0.878,
+        0.05375,
+        0.04025,
+        0.012
+       ],
+       "sector_deviation": 0.22350000000000003,
+       "sector_deviation_sigma": 60.259247608711284,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 19.03477105964527,
+       "deviation": 0.06787499999999999
+      },
+      {
+       "bias_floors": 2.0,
+       "direction": [
+        -1.0,
+        1.2246467991473532e-16
+       ],
+       "linear_stage_law": [
+        0.003875,
+        0.2645,
+        0.44925,
+        0.278875,
+        0.0035
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.003625,
+        0.129,
+        0.719125,
+        0.141125,
+        0.007125
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 1.2702971272384516,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        -3.3197949543444785,
+        -5.276491794993127e-09
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.003875,
+        0.2645,
+        0.44925,
+        0.278875,
+        0.0035
+       ],
+       "certificate": [
+        0.0075,
+        0.3955,
+        0.19175,
+        0.4035,
+        0.00175
+       ],
+       "sector_deviation": 0.527375,
+       "sector_deviation_sigma": 84.72449542819963,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 41.36820587392539,
+       "deviation": 0.25749999999999995
+      },
+      {
+       "bias_floors": 2.0,
+       "direction": [
+        -0.7071067811865477,
+        -0.7071067811865475
+       ],
+       "linear_stage_law": [
+        0.0155,
+        0.026625,
+        0.118,
+        0.8385,
+        0.001375
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.015,
+        0.014,
+        0.26175,
+        0.70675,
+        0.0025
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 1.2702971284760827,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        -2.347449528901617,
+        -2.347449527783338
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.0155,
+        0.026625,
+        0.118,
+        0.8385,
+        0.001375
+       ],
+       "certificate": [
+        0.014,
+        0.047,
+        0.05625,
+        0.88175,
+        0.001
+       ],
+       "sector_deviation": 0.2055,
+       "sector_deviation_sigma": 56.409477386985664,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 16.9502930834373,
+       "deviation": 0.06174999999999999
+      },
+      {
+       "bias_floors": 2.0,
+       "direction": [
+        -1.8369701987210297e-16,
+        -1.0
+       ],
+       "linear_stage_law": [
+        0.136875,
+        0.00575,
+        0.010125,
+        0.846375,
+        0.000875
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.13575,
+        0.003625,
+        0.025375,
+        0.832625,
+        0.002625
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 1.2702971259558662,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        -6.413102733883807e-09,
+        -3.3197949532330697
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.136875,
+        0.00575,
+        0.010125,
+        0.846375,
+        0.000875
+       ],
+       "certificate": [
+        0.13925,
+        0.008,
+        0.00575,
+        0.84675,
+        0.00025
+       ],
+       "sector_deviation": 0.019625000000000004,
+       "sector_deviation_sigma": 16.415644520008048,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 3.65953858726294,
+       "deviation": 0.004375
+      },
+      {
+       "bias_floors": 2.0,
+       "direction": [
+        0.7071067811865474,
+        -0.7071067811865477
+       ],
+       "linear_stage_law": [
+        0.70175,
+        0.0045,
+        0.002375,
+        0.286,
+        0.005375
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.697125,
+        0.00275,
+        0.0045,
+        0.28475,
+        0.010875
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.17500000000466,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.8352743449239357,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.09326226972164585,
+       "rate_at_crossing": 0.015256364941090608,
+       "spread_at_map": 1.2702971241848415,
+       "written_amplitude_at_map": 1.4606676673961536,
+       "mean_critical": [
+        2.3474495198339627,
+        -2.347449518709162
+       ],
+       "cov_critical": [
+        [
+         2.393129171086871,
+         5.653060219683348e-09
+        ],
+        [
+         5.653060219683348e-09,
+         2.393129171125788
+        ]
+       ],
+       "law": [
+        0.70175,
+        0.0045,
+        0.002375,
+        0.286,
+        0.005375
+       ],
+       "certificate": [
+        0.69775,
+        0.0085,
+        0.00125,
+        0.28875,
+        0.00375
+       ],
+       "sector_deviation": 0.007124999999999999,
+       "sector_deviation_sigma": 7.372504788108997,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 2.755714141261178,
+       "deviation": 0.0040000000000000036
+      }
+     ],
+     "certified": false,
+     "sector_certified": false,
+     "hold": {
+      "hold_time": 56.568542494923804,
+      "switching_fraction": 0.048468750000000005,
+      "switching_by_row": [
+       0.054,
+       0.051,
+       0.05,
+       0.04575,
+       0.05225,
+       0.056,
+       0.0695,
+       0.06625,
+       0.0485,
+       0.04175,
+       0.03675,
+       0.04275,
+       0.04,
+       0.04625,
+       0.0715,
+       0.0765,
+       0.0265,
+       0.036,
+       0.02525,
+       0.01925,
+       0.03175,
+       0.0205,
+       0.0615,
+       0.09375
+      ],
+      "after_hold": [
+       [
+        0.498,
+        0.193,
+        0.0285,
+        0.21525,
+        0.06525
+       ],
+       [
+        0.42325,
+        0.28825,
+        0.0275,
+        0.16425,
+        0.09675
+       ],
+       [
+        0.2695,
+        0.427,
+        0.04775,
+        0.1665,
+        0.08925
+       ],
+       [
+        0.18825,
+        0.44925,
+        0.0805,
+        0.22125,
+        0.06075
+       ],
+       [
+        0.14925,
+        0.35025,
+        0.09975,
+        0.3605,
+        0.04025
+       ],
+       [
+        0.1765,
+        0.21325,
+        0.0895,
+        0.494,
+        0.02675
+       ],
+       [
+        0.29625,
+        0.14625,
+        0.0555,
+        0.4735,
+        0.0285
+       ],
+       [
+        0.45175,
+        0.132,
+        0.02775,
+        0.353,
+        0.0355
+       ],
+       [
+        0.702,
+        0.09475,
+        0.01125,
+        0.1205,
+        0.0715
+       ],
+       [
+        0.5235,
+        0.2655,
+        0.016,
+        0.066,
+        0.129
+       ],
+       [
+        0.20675,
+        0.58375,
+        0.032,
+        0.07225,
+        0.10525
+       ],
+       [
+        0.0845,
+        0.6375,
+        0.08675,
+        0.1425,
+        0.04875
+       ],
+       [
+        0.063,
+        0.38475,
+        0.144,
+        0.39075,
+        0.0175
+       ],
+       [
+        0.08425,
+        0.1425,
+        0.09075,
+        0.67575,
+        0.00675
+       ],
+       [
+        0.24475,
+        0.061,
+        0.03325,
+        0.6505,
+        0.0105
+       ],
+       [
+        0.574,
+        0.06025,
+        0.01125,
+        0.33325,
+        0.02125
+       ],
+       [
+        0.936,
+        0.01475,
+        0.00075,
+        0.0195,
+        0.029
+       ],
+       [
+        0.59625,
+        0.196,
+        0.00075,
+        0.00675,
+        0.20025
+       ],
+       [
+        0.09275,
+        0.77975,
+        0.00625,
+        0.0085,
+        0.11275
+       ],
+       [
+        0.011,
+        0.88125,
+        0.06025,
+        0.03225,
+        0.01525
+       ],
+       [
+        0.00575,
+        0.38125,
+        0.21775,
+        0.3935,
+        0.00175
+       ],
+       [
+        0.009,
+        0.03775,
+        0.06125,
+        0.891,
+        0.001
+       ],
+       [
+        0.11425,
+        0.00575,
+        0.006,
+        0.87375,
+        0.00025
+       ],
+       [
+        0.7195,
+        0.0065,
+        0.001,
+        0.26775,
+        0.00525
+       ]
+      ]
+     },
+     "write_class": "not settled at the end of the sweep",
+     "obstruction_in_nonlinear_stage": "the law differs from the full dynamics by up to 0.257 (41.4 errors): the choice is not complete at the end of the linear stage (noise during the nonlinear stage, or a further mode brought into play), and the written states retain it (5 % change state during a hold of 56.6 time units)",
+     "unsettled_at_end": 0.171375
+    }
+   },
+   {
+    "write_point": {
+     "beta": 1.1765246546313493,
+     "state": [
+      -0.6309576721526202,
+      -4.859687049388058e-26,
+      -0.6309576739682737,
+      -5.1074097114476686e-26,
+      -0.6309576747392673,
+      -5.1278739497019474e-26
+     ]
+    },
+    "kind": "degenerate critical mode: 2 directions become critical together; the critical eigenspace is 2-dimensional, not a line",
+    "obstruction": {
+     "degenerate critical mode": 2
+    },
+    "completion": "critical space",
+    "law": {
+     "status": "derived",
+     "law_kind": "linear stage and outcome map",
+     "critical_dimension": 2,
+     "dynamical_critical_dimension": 2,
+     "second_rate": 0.24999999997943317,
+     "rate": 0.02,
+     "sweep_end": 56.568542494923804,
+     "noise": 7.94465027847274e-05,
+     "start_of_sweep": "the unwritten branch followed back from the write point",
+     "noise_rule": "Gamma = 0.05",
+     "noise_along_critical": 0.00039723226111477734,
+     "bias_floor": 0.005629791187924231,
+     "stable_states": [
+      [
+       0.7802884993905451,
+       1.6543612251060553e-24,
+       -0.5516341293134268,
+       -1.1890721305449773e-23,
+       -0.5516341293134472,
+       -1.4475660719677984e-23
+      ],
+      [
+       0.5516341293133046,
+       -5.293955920339377e-23,
+       -0.7802884993906135,
+       -2.3161057151484775e-23,
+       0.5516341293139007,
+       -2.150669592637872e-23
+      ],
+      [
+       -0.5516341293134411,
+       -8.271806125530277e-25,
+       -0.5516341293134273,
+       -1.6543612251060553e-24,
+       0.7802884993905432,
+       -2.895132143935597e-24
+      ],
+      [
+       -0.5516341293134208,
+       -6.617444900424222e-24,
+       0.7802884993905491,
+       3.88774887899923e-23,
+       -0.551634129313474,
+       4.549493369041652e-24
+      ],
+      [
+       -0.7802884993905426,
+       -4.963083675318166e-24,
+       0.5516341293134304,
+       5.169878828456423e-25,
+       0.5516341293134331,
+       -3.618915179919496e-25
+      ],
+      [
+       0.5516341293120776,
+       -5.293955920339377e-23,
+       0.5516341293181662,
+       1.3234889800848443e-22,
+       -0.7802884993912245,
+       2.448454613156962e-22
+      ]
+     ],
+     "stable_critical_coordinates": [
+      [
+       0.6703014491951408,
+       -0.8563726652766793
+      ],
+      [
+       1.0767912091012186,
+       0.15231175012529907
+      ],
+      [
+       0.4064897600493922,
+       1.008684414664436
+      ],
+      [
+       -1.0767912070902694,
+       -0.152311756818226
+      ],
+      [
+       -0.6703014471843216,
+       0.8563726585833343
+      ],
+      [
+       -0.40648975804329224,
+       -1.0086844213579493
+      ]
+     ],
+     "map_regime": "linear at the mapping time",
+     "lag_at_crossing": 0.0927197317886491,
+     "rate_at_crossing": 0.01517225181625877,
+     "rows": [
+      {
+       "bias_floors": 0.5,
+       "direction": [
+        1.0,
+        0.0
+       ],
+       "linear_stage_law": [
+        0.32875,
+        0.161,
+        0.277875,
+        0.122625,
+        0.052,
+        0.05775
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.22525,
+        0.295375,
+        0.185875,
+        0.082875,
+        0.098125,
+        0.1125
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.6274210043276908,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        0.5982874996816959,
+        -1.1100436182922124e-09
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.32875,
+        0.161,
+        0.277875,
+        0.122625,
+        0.052,
+        0.05775
+       ],
+       "certificate": [
+        0.36525,
+        0.08725,
+        0.328,
+        0.149,
+        0.03525,
+        0.03525
+       ],
+       "sector_deviation": 0.208125,
+       "sector_deviation_sigma": 46.6439807975318,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 16.528497700026286,
+       "deviation": 0.07375000000000001
+      },
+      {
+       "bias_floors": 0.5,
+       "direction": [
+        0.7071067811865476,
+        0.7071067811865475
+       ],
+       "linear_stage_law": [
+        0.2025,
+        0.14575,
+        0.39375,
+        0.13275,
+        0.079125,
+        0.046125
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.131875,
+        0.265375,
+        0.276875,
+        0.08425,
+        0.1555,
+        0.086125
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.6274210055469619,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        0.4230531460456127,
+        0.4230531478289077
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.2025,
+        0.14575,
+        0.39375,
+        0.13275,
+        0.079125,
+        0.046125
+       ],
+       "certificate": [
+        0.24325,
+        0.08875,
+        0.42225,
+        0.158,
+        0.0575,
+        0.03025
+       ],
+       "sector_deviation": 0.17662500000000003,
+       "sector_deviation_sigma": 39.28070004380196,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 12.676574111800203,
+       "deviation": 0.056999999999999995
+      },
+      {
+       "bias_floors": 0.5,
+       "direction": [
+        6.123233995736766e-17,
+        1.0
+       ],
+       "linear_stage_law": [
+        0.139125,
+        0.0825,
+        0.38875,
+        0.209625,
+        0.135875,
+        0.044125
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.092125,
+        0.156375,
+        0.272625,
+        0.142125,
+        0.25325,
+        0.0835
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.6274210078563714,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        -3.317453952860696e-09,
+        0.5982875012894828
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.139125,
+        0.0825,
+        0.38875,
+        0.209625,
+        0.135875,
+        0.044125
+       ],
+       "certificate": [
+        0.1595,
+        0.05725,
+        0.4405,
+        0.23225,
+        0.084,
+        0.0265
+       ],
+       "sector_deviation": 0.16924999999999996,
+       "sector_deviation_sigma": 38.58969029855413,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 11.82771157599702,
+       "deviation": 0.05187499999999999
+      },
+      {
+       "bias_floors": 0.5,
+       "direction": [
+        -0.7071067811865475,
+        0.7071067811865476
+       ],
+       "linear_stage_law": [
+        0.12275,
+        0.059,
+        0.270875,
+        0.319375,
+        0.16825,
+        0.05975
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.083,
+        0.10275,
+        0.18575,
+        0.222,
+        0.292,
+        0.1145
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.6274210086469472,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        -0.4230531511149795,
+        0.4230531516080385
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.12275,
+        0.059,
+        0.270875,
+        0.319375,
+        0.16825,
+        0.05975
+       ],
+       "certificate": [
+        0.14875,
+        0.03275,
+        0.322,
+        0.35775,
+        0.09775,
+        0.041
+       ],
+       "sector_deviation": 0.19424999999999998,
+       "sector_deviation_sigma": 41.368444832936774,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 15.014030171027251,
+       "deviation": 0.07050000000000001
+      },
+      {
+       "bias_floors": 0.5,
+       "direction": [
+        -1.0,
+        1.2246467991473532e-16
+       ],
+       "linear_stage_law": [
+        0.156125,
+        0.03875,
+        0.174125,
+        0.40925,
+        0.121375,
+        0.100375
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.103625,
+        0.078,
+        0.116875,
+        0.293875,
+        0.21825,
+        0.189375
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.6274210061415555,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        -0.5982875009716917,
+        4.234626047329658e-09
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.156125,
+        0.03875,
+        0.174125,
+        0.40925,
+        0.121375,
+        0.100375
+       ],
+       "certificate": [
+        0.17875,
+        0.027,
+        0.19775,
+        0.455,
+        0.07525,
+        0.06625
+       ],
+       "sector_deviation": 0.16112500000000002,
+       "sector_deviation_sigma": 34.28472031795572,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 11.058620452207743,
+       "deviation": 0.046125
+      },
+      {
+       "bias_floors": 0.5,
+       "direction": [
+        -0.7071067811865477,
+        -0.7071067811865475
+       ],
+       "linear_stage_law": [
+        0.23175,
+        0.0485,
+        0.132875,
+        0.358,
+        0.074625,
+        0.15425
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.151875,
+        0.092375,
+        0.08775,
+        0.24875,
+        0.1435,
+        0.27575
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.6274210030639719,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        -0.4230531473354459,
+        -0.42305314470392047
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.23175,
+        0.0485,
+        0.132875,
+        0.358,
+        0.074625,
+        0.15425
+       ],
+       "certificate": [
+        0.27925,
+        0.03575,
+        0.149,
+        0.404,
+        0.045,
+        0.087
+       ],
+       "sector_deviation": 0.18875,
+       "sector_deviation_sigma": 42.356682826036206,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 15.09132143073343,
+       "deviation": 0.06725
+      },
+      {
+       "bias_floors": 0.5,
+       "direction": [
+        -1.8369701987210297e-16,
+        -1.0
+       ],
+       "linear_stage_law": [
+        0.3665,
+        0.071375,
+        0.129125,
+        0.24075,
+        0.041875,
+        0.150375
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.2605,
+        0.133625,
+        0.083375,
+        0.158375,
+        0.090375,
+        0.27375
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.6274210025310284,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        2.0272159002739923e-09,
+        -0.5982874981643327
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.3665,
+        0.071375,
+        0.129125,
+        0.24075,
+        0.041875,
+        0.150375
+       ],
+       "certificate": [
+        0.395,
+        0.047,
+        0.143,
+        0.2795,
+        0.03425,
+        0.10125
+       ],
+       "sector_deviation": 0.1725,
+       "sector_deviation_sigma": 36.16613736048969,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 10.299486943965544,
+       "deviation": 0.049125
+      },
+      {
+       "bias_floors": 0.5,
+       "direction": [
+        0.7071067811865474,
+        -0.7071067811865477
+       ],
+       "linear_stage_law": [
+        0.411875,
+        0.121125,
+        0.1715,
+        0.153875,
+        0.0395,
+        0.102125
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.285875,
+        0.227,
+        0.11425,
+        0.1035,
+        0.0755,
+        0.193875
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.6274210035987651,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        0.42305314982458064,
+        -0.4230531484832935
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.411875,
+        0.121125,
+        0.1715,
+        0.153875,
+        0.0395,
+        0.102125
+       ],
+       "certificate": [
+        0.45175,
+        0.08625,
+        0.191,
+        0.17675,
+        0.03,
+        0.06425
+       ],
+       "sector_deviation": 0.165875,
+       "sector_deviation_sigma": 33.43507341714943,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 9.76936089237828,
+       "deviation": 0.039874999999999994
+      },
+      {
+       "bias_floors": 1.0,
+       "direction": [
+        1.0,
+        0.0
+       ],
+       "linear_stage_law": [
+        0.37625,
+        0.25125,
+        0.265,
+        0.052625,
+        0.023,
+        0.031875
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.25375,
+        0.43275,
+        0.16525,
+        0.0335,
+        0.047875,
+        0.066875
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.7226798155751863,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        1.196575000008686,
+        -3.7827302599178806e-09
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.37625,
+        0.25125,
+        0.265,
+        0.052625,
+        0.023,
+        0.031875
+       ],
+       "certificate": [
+        0.42425,
+        0.14375,
+        0.32875,
+        0.062,
+        0.016,
+        0.02525
+       ],
+       "sector_deviation": 0.28900000000000003,
+       "sector_deviation_sigma": 52.09830806836403,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 19.379128433734017,
+       "deviation": 0.10749999999999998
+      },
+      {
+       "bias_floors": 1.0,
+       "direction": [
+        0.7071067811865476,
+        0.7071067811865475
+       ],
+       "linear_stage_law": [
+        0.147,
+        0.174125,
+        0.536125,
+        0.062875,
+        0.06325,
+        0.016625
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.089875,
+        0.327125,
+        0.386,
+        0.04025,
+        0.125625,
+        0.031125
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.7226798158652797,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        0.8461062927365199,
+        0.8461062940951724
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.147,
+        0.174125,
+        0.536125,
+        0.062875,
+        0.06325,
+        0.016625
+       ],
+       "certificate": [
+        0.17425,
+        0.1055,
+        0.59025,
+        0.07325,
+        0.04425,
+        0.0125
+       ],
+       "sector_deviation": 0.22162500000000002,
+       "sector_deviation_sigma": 45.62809551534998,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 14.128496580895172,
+       "deviation": 0.068625
+      },
+      {
+       "bias_floors": 1.0,
+       "direction": [
+        6.123233995736766e-17,
+        1.0
+       ],
+       "linear_stage_law": [
+        0.064625,
+        0.06075,
+        0.543875,
+        0.14,
+        0.17275,
+        0.018
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.041625,
+        0.122625,
+        0.3965,
+        0.08375,
+        0.320125,
+        0.035375
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.7226798190628859,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        -5.9896135167665914e-09,
+        1.1965750010163225
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.064625,
+        0.06075,
+        0.543875,
+        0.14,
+        0.17275,
+        0.018
+       ],
+       "certificate": [
+        0.07375,
+        0.03725,
+        0.58975,
+        0.17775,
+        0.10925,
+        0.01225
+       ],
+       "sector_deviation": 0.21087499999999998,
+       "sector_deviation_sigma": 42.75298603375745,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 12.874046772465194,
+       "deviation": 0.06349999999999999
+      },
+      {
+       "bias_floors": 1.0,
+       "direction": [
+        -0.7071067811865475,
+        0.7071067811865476
+       ],
+       "linear_stage_law": [
+        0.049,
+        0.025,
+        0.282125,
+        0.37225,
+        0.2405,
+        0.031125
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.030125,
+        0.048625,
+        0.17625,
+        0.243,
+        0.438375,
+        0.063625
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.7226798207825873,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        -0.8461063015846645,
+        0.846106301653434
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.049,
+        0.025,
+        0.282125,
+        0.37225,
+        0.2405,
+        0.031125
+       ],
+       "certificate": [
+        0.0635,
+        0.018,
+        0.31875,
+        0.43675,
+        0.141,
+        0.022
+       ],
+       "sector_deviation": 0.29737500000000006,
+       "sector_deviation_sigma": 54.04161416653301,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 18.08201970431285,
+       "deviation": 0.0995
+      },
+      {
+       "bias_floors": 1.0,
+       "direction": [
+        -1.0,
+        1.2246467991473532e-16
+       ],
+       "linear_stage_law": [
+        0.0705,
+        0.01425,
+        0.10625,
+        0.591125,
+        0.127625,
+        0.09025
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.0435,
+        0.031,
+        0.0665,
+        0.44275,
+        0.245375,
+        0.170875
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.7226798173889568,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        -1.1965750012980891,
+        6.906609071325861e-09
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.0705,
+        0.01425,
+        0.10625,
+        0.591125,
+        0.127625,
+        0.09025
+       ],
+       "certificate": [
+        0.10525,
+        0.0105,
+        0.11725,
+        0.63575,
+        0.08175,
+        0.0495
+       ],
+       "sector_deviation": 0.19300000000000006,
+       "sector_deviation_sigma": 37.77072369214932,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 11.88171001207376,
+       "deviation": 0.045874999999999985
+      },
+      {
+       "bias_floors": 1.0,
+       "direction": [
+        -0.7071067811865477,
+        -0.7071067811865475
+       ],
+       "linear_stage_law": [
+        0.189625,
+        0.01725,
+        0.05675,
+        0.480375,
+        0.04475,
+        0.21125
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.114625,
+        0.040125,
+        0.03475,
+        0.33825,
+        0.09025,
+        0.382
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.7226798133822383,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        -0.8461062940255973,
+        -0.846106290970484
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.189625,
+        0.01725,
+        0.05675,
+        0.480375,
+        0.04475,
+        0.21125
+       ],
+       "certificate": [
+        0.24125,
+        0.0135,
+        0.06075,
+        0.5265,
+        0.0255,
+        0.1325
+       ],
+       "sector_deviation": 0.2495,
+       "sector_deviation_sigma": 46.54337421389446,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 14.690543965307366,
+       "deviation": 0.07874999999999999
+      },
+      {
+       "bias_floors": 1.0,
+       "direction": [
+        -1.8369701987210297e-16,
+        -1.0
+       ],
+       "linear_stage_law": [
+        0.455375,
+        0.042,
+        0.0545,
+        0.203125,
+        0.0195,
+        0.2255
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.313875,
+        0.087625,
+        0.034,
+        0.130625,
+        0.039375,
+        0.3945
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.7226798137375645,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        4.6997261895027855e-09,
+        -1.1965749978913085
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.455375,
+        0.042,
+        0.0545,
+        0.203125,
+        0.0195,
+        0.2255
+       ],
+       "certificate": [
+        0.50375,
+        0.02875,
+        0.06725,
+        0.25625,
+        0.01425,
+        0.12975
+       ],
+       "sector_deviation": 0.26475000000000004,
+       "sector_deviation_sigma": 49.829928637035295,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 18.021588921609553,
+       "deviation": 0.09575
+      },
+      {
+       "bias_floors": 1.0,
+       "direction": [
+        0.7071067811865474,
+        -0.7071067811865477
+       ],
+       "linear_stage_law": [
+        0.58825,
+        0.12925,
+        0.101125,
+        0.07875,
+        0.014375,
+        0.08825
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.4335,
+        0.24625,
+        0.0625,
+        0.0495,
+        0.0315,
+        0.17675
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.7226798157344877,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        0.8461063002944558,
+        -0.84610629852923
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.58825,
+        0.12925,
+        0.101125,
+        0.07875,
+        0.014375,
+        0.08825
+       ],
+       "certificate": [
+        0.616,
+        0.08025,
+        0.129,
+        0.103,
+        0.01075,
+        0.061
+       ],
+       "sector_deviation": 0.1825,
+       "sector_deviation_sigma": 38.64387466823532,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 11.40692685990079,
+       "deviation": 0.049
+      },
+      {
+       "bias_floors": 2.0,
+       "direction": [
+        1.0,
+        0.0
+       ],
+       "linear_stage_law": [
+        0.3705,
+        0.4365,
+        0.18375,
+        0.005125,
+        0.001875,
+        0.00225
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.19925,
+        0.703,
+        0.0815,
+        0.003125,
+        0.004875,
+        0.00825
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.9131974380701776,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        2.3931500006626667,
+        -9.128103543169217e-09
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.3705,
+        0.4365,
+        0.18375,
+        0.005125,
+        0.001875,
+        0.00225
+       ],
+       "certificate": [
+        0.49375,
+        0.2185,
+        0.279,
+        0.0045,
+        0.00125,
+        0.003
+       ],
+       "sector_deviation": 0.48449999999999993,
+       "sector_deviation_sigma": 74.1538262831569,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 33.36539552059486,
+       "deviation": 0.218
+      },
+      {
+       "bias_floors": 2.0,
+       "direction": [
+        0.7071067811865476,
+        0.7071067811865475
+       ],
+       "linear_stage_law": [
+        0.04275,
+        0.183375,
+        0.75225,
+        0.005875,
+        0.014625,
+        0.001125
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.019625,
+        0.383625,
+        0.554,
+        0.004125,
+        0.035625,
+        0.003
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.9131974365019155,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        1.6922125861183341,
+        1.6922125866277016
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.04275,
+        0.183375,
+        0.75225,
+        0.005875,
+        0.014625,
+        0.001125
+       ],
+       "certificate": [
+        0.06225,
+        0.0945,
+        0.827,
+        0.0055,
+        0.0095,
+        0.00125
+       ],
+       "sector_deviation": 0.28912499999999997,
+       "sector_deviation_sigma": 62.51086519110199,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 19.21540214045548,
+       "deviation": 0.08887500000000001
+      },
+      {
+       "bias_floors": 2.0,
+       "direction": [
+        6.123233995736766e-17,
+        1.0
+       ],
+       "linear_stage_law": [
+        0.0055,
+        0.014375,
+        0.769125,
+        0.038125,
+        0.1715,
+        0.001375
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.002625,
+        0.037375,
+        0.583625,
+        0.014625,
+        0.358625,
+        0.003125
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.9131974414759148,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        -1.1333932644578382e-08,
+        2.393150000470002
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.0055,
+        0.014375,
+        0.769125,
+        0.038125,
+        0.1715,
+        0.001375
+       ],
+       "certificate": [
+        0.00725,
+        0.009,
+        0.839,
+        0.05625,
+        0.088,
+        0.0005
+       ],
+       "sector_deviation": 0.270625,
+       "sector_deviation_sigma": 60.41699965191745,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 18.64136525056853,
+       "deviation": 0.08350000000000002
+      },
+      {
+       "bias_floors": 2.0,
+       "direction": [
+        -0.7071067811865475,
+        0.7071067811865476
+       ],
+       "linear_stage_law": [
+        0.003375,
+        0.002625,
+        0.191875,
+        0.36,
+        0.43825,
+        0.003875
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.002375,
+        0.0055,
+        0.08825,
+        0.1885,
+        0.707625,
+        0.00775
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.9131974450538678,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        -1.6922126025240347,
+        1.692212601744225
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.003375,
+        0.002625,
+        0.191875,
+        0.36,
+        0.43825,
+        0.003875
+       ],
+       "certificate": [
+        0.00725,
+        0.0025,
+        0.299,
+        0.4785,
+        0.21075,
+        0.002
+       ],
+       "sector_deviation": 0.49687499999999996,
+       "sector_deviation_sigma": 77.05237945889299,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 35.279328456650376,
+       "deviation": 0.22749999999999998
+      },
+      {
+       "bias_floors": 2.0,
+       "direction": [
+        -1.0,
+        1.2246467991473532e-16
+       ],
+       "linear_stage_law": [
+        0.0115,
+        0.000625,
+        0.0195,
+        0.856125,
+        0.079625,
+        0.032625
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.006125,
+        0.001625,
+        0.009,
+        0.699875,
+        0.1965,
+        0.086875
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.9131974398837591,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        -2.393150001950884,
+        1.2250575119318266e-08
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.0115,
+        0.000625,
+        0.0195,
+        0.856125,
+        0.079625,
+        0.032625
+       ],
+       "certificate": [
+        0.0155,
+        0.00075,
+        0.02425,
+        0.891,
+        0.0455,
+        0.023
+       ],
+       "sector_deviation": 0.191125,
+       "sector_deviation_sigma": 45.82614007505591,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 10.356404172591278,
+       "deviation": 0.03487499999999999
+      },
+      {
+       "bias_floors": 2.0,
+       "direction": [
+        -0.7071067811865477,
+        -0.7071067811865475
+       ],
+       "linear_stage_law": [
+        0.08,
+        0.001875,
+        0.006125,
+        0.59625,
+        0.007,
+        0.30875
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.035,
+        0.00375,
+        0.00325,
+        0.3855,
+        0.018875,
+        0.553625
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.9131974340187711,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        -1.6922125874059004,
+        -1.692212583503611
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.08,
+        0.001875,
+        0.006125,
+        0.59625,
+        0.007,
+        0.30875
+       ],
+       "certificate": [
+        0.14225,
+        0.00075,
+        0.00725,
+        0.69475,
+        0.004,
+        0.151
+       ],
+       "sector_deviation": 0.402625,
+       "sector_deviation_sigma": 71.11945415137177,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 27.864871511652026,
+       "deviation": 0.15775000000000003
+      },
+      {
+       "bias_floors": 2.0,
+       "direction": [
+        -1.8369701987210297e-16,
+        -1.0
+       ],
+       "linear_stage_law": [
+        0.57575,
+        0.005875,
+        0.004875,
+        0.086,
+        0.0015,
+        0.326
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.3625,
+        0.0145,
+        0.0035,
+        0.039875,
+        0.002875,
+        0.57675
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.9131974361506365,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        1.0044746767960372e-08,
+        -2.39314999734526
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.57575,
+        0.005875,
+        0.004875,
+        0.086,
+        0.0015,
+        0.326
+       ],
+       "certificate": [
+        0.6755,
+        0.00725,
+        0.0055,
+        0.1395,
+        0.00125,
+        0.171
+       ],
+       "sector_deviation": 0.40574999999999994,
+       "sector_deviation_sigma": 68.15742960575044,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 26.036726035468437,
+       "deviation": 0.155
+      },
+      {
+       "bias_floors": 2.0,
+       "direction": [
+        0.7071067811865474,
+        -0.7071067811865477
+       ],
+       "linear_stage_law": [
+        0.86175,
+        0.07325,
+        0.019,
+        0.010375,
+        0.001,
+        0.034625
+       ],
+       "t_star": 56.57000000001049,
+       "sector_law": [
+        0.703,
+        0.188,
+        0.0105,
+        0.0055,
+        0.0015,
+        0.0915
+       ],
+       "regime": "linear at the mapping time",
+       "t_cross": 28.284271247461902,
+       "t_map": 45.20000000000467,
+       "linear_stage_ended_by": "end of the sweep",
+       "growth": 2.837550661815216,
+       "linear_size_before_crossing": false,
+       "lag_at_crossing": 0.0927197317886491,
+       "rate_at_crossing": 0.01517225181625877,
+       "spread_at_map": 0.9131974400059328,
+       "written_amplitude_at_map": 1.4633216587416946,
+       "mean_critical": [
+        1.6922126012342058,
+        -1.6922125986211032
+       ],
+       "cov_critical": [
+        [
+         1.2412380031177233,
+         -6.612482432157489e-09
+        ],
+        [
+         -6.612482432157489e-09,
+         1.2412380004494525
+        ]
+       ],
+       "law": [
+        0.86175,
+        0.07325,
+        0.019,
+        0.010375,
+        0.001,
+        0.034625
+       ],
+       "certificate": [
+        0.89225,
+        0.0425,
+        0.02775,
+        0.01675,
+        0.00125,
+        0.0195
+       ],
+       "sector_deviation": 0.18925000000000003,
+       "sector_deviation_sigma": 45.61725336241904,
+       "certificate_diverged": 0.0,
+       "deviation_sigma": 9.640759731232889,
+       "deviation": 0.030749999999999993
+      }
+     ],
+     "certified": false,
+     "sector_certified": false,
+     "hold": {
+      "hold_time": 56.568542494923804,
+      "switching_fraction": 0.03880208333333333,
+      "switching_by_row": [
+       0.0515,
+       0.047,
+       0.047,
+       0.0445,
+       0.04775,
+       0.0485,
+       0.04325,
+       0.04325,
+       0.0515,
+       0.04325,
+       0.04175,
+       0.04475,
+       0.041,
+       0.03925,
+       0.0435,
+       0.03625,
+       0.0395,
+       0.02025,
+       0.01875,
+       0.04475,
+       0.01475,
+       0.032,
+       0.0285,
+       0.01875
+      ],
+      "after_hold": [
+       [
+        0.35,
+        0.10825,
+        0.3175,
+        0.138,
+        0.04075,
+        0.0455
+       ],
+       [
+        0.2325,
+        0.103,
+        0.4175,
+        0.1465,
+        0.065,
+        0.0355
+       ],
+       [
+        0.15,
+        0.06475,
+        0.43525,
+        0.21975,
+        0.098,
+        0.03225
+       ],
+       [
+        0.1425,
+        0.03875,
+        0.3125,
+        0.3485,
+        0.11375,
+        0.044
+       ],
+       [
+        0.169,
+        0.02925,
+        0.18775,
+        0.45075,
+        0.0865,
+        0.07675
+       ],
+       [
+        0.2685,
+        0.039,
+        0.1425,
+        0.39475,
+        0.05175,
+        0.1035
+       ],
+       [
+        0.38725,
+        0.05325,
+        0.13525,
+        0.27275,
+        0.0375,
+        0.114
+       ],
+       [
+        0.447,
+        0.09525,
+        0.185,
+        0.1695,
+        0.03025,
+        0.073
+       ],
+       [
+        0.41525,
+        0.17025,
+        0.313,
+        0.056,
+        0.01825,
+        0.02725
+       ],
+       [
+        0.16225,
+        0.121,
+        0.58825,
+        0.0655,
+        0.049,
+        0.014
+       ],
+       [
+        0.06575,
+        0.0445,
+        0.58675,
+        0.16325,
+        0.126,
+        0.01375
+       ],
+       [
+        0.05675,
+        0.0205,
+        0.3085,
+        0.4275,
+        0.162,
+        0.02475
+       ],
+       [
+        0.0945,
+        0.0135,
+        0.107,
+        0.634,
+        0.0915,
+        0.0595
+       ],
+       [
+        0.232,
+        0.014,
+        0.05275,
+        0.5165,
+        0.03375,
+        0.151
+       ],
+       [
+        0.5,
+        0.03075,
+        0.06075,
+        0.243,
+        0.01625,
+        0.14925
+       ],
+       [
+        0.61325,
+        0.0935,
+        0.1175,
+        0.09275,
+        0.01225,
+        0.07075
+       ],
+       [
+        0.48275,
+        0.25125,
+        0.25825,
+        0.00425,
+        0.001,
+        0.0025
+       ],
+       [
+        0.0535,
+        0.10175,
+        0.8305,
+        0.00425,
+        0.009,
+        0.001
+       ],
+       [
+        0.00625,
+        0.0085,
+        0.84025,
+        0.04825,
+        0.09675,
+        0.0
+       ],
+       [
+        0.0055,
+        0.00175,
+        0.2795,
+        0.46325,
+        0.2475,
+        0.0025
+       ],
+       [
+        0.0125,
+        0.00075,
+        0.01975,
+        0.895,
+        0.0485,
+        0.0235
+       ],
+       [
+        0.12625,
+        0.0005,
+        0.0055,
+        0.6895,
+        0.00525,
+        0.173
+       ],
+       [
+        0.67,
+        0.00825,
+        0.00425,
+        0.124,
+        0.001,
+        0.1925
+       ],
+       [
+        0.8995,
+        0.0435,
+        0.02225,
+        0.01325,
+        0.001,
+        0.0205
+       ]
+      ]
+     },
+     "write_class": "not settled at the end of the sweep",
+     "obstruction_in_nonlinear_stage": "the law differs from the full dynamics by up to 0.227 (35.3 errors): the choice is not complete at the end of the linear stage (noise during the nonlinear stage, or a further mode brought into play), and the written states retain it (4 % change state during a hold of 56.6 time units)",
+     "unsettled_at_end": 0.306125
+    }
    }
   ]
  },
@@ -2319,13 +6183,13 @@
    "symmetric-write": {
     "status": "obstructed",
     "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-    "seconds": 2.1,
+    "seconds": 4.3,
     "class": "several critical directions"
    },
    "threshold-write": {
     "status": "reached by a write field",
     "obstruction": "",
-    "seconds": 5.0,
+    "seconds": 5.4,
     "class": "reached"
    }
   },
@@ -2337,13 +6201,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.5,
+      "seconds": 5.7,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 2.6,
+      "seconds": 5.4,
       "class": "reached"
      }
     },
@@ -2362,14 +6226,14 @@
     "judged": {
      "symmetric-write": {
       "status": "obstructed",
-      "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-      "seconds": 18.5,
-      "class": "distant branch"
+      "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the fold reaches the bound gam >= 0 at gam = 0, eps = -0.4622 before its quadratic coefficient vanishes: a c",
+      "seconds": 39.7,
+      "class": "one-sided write"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 12.7,
+      "seconds": 8.9,
       "class": "reached"
      }
     },
@@ -2377,7 +6241,7 @@
     "changed": {
      "symmetric-write": [
       "several critical directions",
-      "distant branch"
+      "one-sided write"
      ]
     },
     "step": true
@@ -2389,13 +6253,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-      "seconds": 1.9,
+      "seconds": 9.9,
       "class": "several critical directions"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 2.4,
+      "seconds": 7.6,
       "class": "reached"
      }
     },
@@ -2410,13 +6274,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-      "seconds": 0.4,
+      "seconds": 4.3,
       "class": "several critical directions"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 1.8,
+      "seconds": 5.2,
       "class": "reached"
      }
     },
@@ -2431,13 +6295,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.4,
+      "seconds": 4.6,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 1.8,
+      "seconds": 5.7,
       "class": "reached"
      }
     },
@@ -2463,7 +6327,7 @@
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 3.2,
+      "seconds": 1.3,
       "class": "reached"
      }
     },
@@ -2483,14 +6347,14 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-      "seconds": 0.4,
+      "seconds": 10.2,
       "class": "several critical directions"
      },
      "threshold-write": {
       "status": "obstructed",
-      "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 3.6,
-      "class": "oscillation"
+      "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+      "seconds": 16.6,
+      "class": "no settled state"
      }
     },
     "reaches": [],
@@ -2502,25 +6366,22 @@
     "what": "remove '- (th1 - eps)' from dv1/dt",
     "judged": {
      "symmetric-write": {
-      "status": "obstructed",
-      "obstruction": "no write point along the control",
-      "seconds": 0.3,
-      "class": "no write point"
+      "status": "reached after unfolding",
+      "obstruction": "",
+      "seconds": 6.3,
+      "class": "reached"
      },
      "threshold-write": {
-      "status": "reached by a write field",
+      "status": "reached",
       "obstruction": "",
-      "seconds": 6.1,
+      "seconds": 5.8,
       "class": "reached"
      }
     },
-    "reaches": [],
-    "changed": {
-     "symmetric-write": [
-      "several critical directions",
-      "no write point"
-     ]
-    },
+    "reaches": [
+     "symmetric-write"
+    ],
+    "changed": {},
     "step": true
    },
    {
@@ -2530,13 +6391,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 2.8,
+      "seconds": 5.0,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 2.5,
+      "seconds": 6.1,
       "class": "reached"
      }
     },
@@ -2553,13 +6414,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 2.4,
+      "seconds": 6.5,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 2.6,
+      "seconds": 6.2,
       "class": "reached"
      }
     },
@@ -2576,14 +6437,14 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-      "seconds": 0.5,
+      "seconds": 8.9,
       "class": "several critical directions"
      },
      "threshold-write": {
       "status": "obstructed",
-      "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 3.3,
-      "class": "oscillation"
+      "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+      "seconds": 14.7,
+      "class": "no settled state"
      }
     },
     "reaches": [],
@@ -2595,25 +6456,22 @@
     "what": "remove '- (th2 - eps)' from dv2/dt",
     "judged": {
      "symmetric-write": {
-      "status": "obstructed",
-      "obstruction": "no write point along the control",
-      "seconds": 0.4,
-      "class": "no write point"
+      "status": "reached after unfolding",
+      "obstruction": "",
+      "seconds": 10.3,
+      "class": "reached"
      },
      "threshold-write": {
-      "status": "reached by a write field",
+      "status": "reached",
       "obstruction": "",
-      "seconds": 2.0,
+      "seconds": 8.3,
       "class": "reached"
      }
     },
-    "reaches": [],
-    "changed": {
-     "symmetric-write": [
-      "several critical directions",
-      "no write point"
-     ]
-    },
+    "reaches": [
+     "symmetric-write"
+    ],
+    "changed": {},
     "step": true
    },
    {
@@ -2623,13 +6481,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 1.9,
+      "seconds": 3.7,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 2.4,
+      "seconds": 3.8,
       "class": "reached"
      }
     },
@@ -2646,13 +6504,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 1.2,
+      "seconds": 5.4,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 2.9,
+      "seconds": 6.0,
       "class": "reached"
      }
     },
@@ -2669,14 +6527,14 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-      "seconds": 0.6,
+      "seconds": 8.7,
       "class": "several critical directions"
      },
      "threshold-write": {
       "status": "obstructed",
-      "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 3.3,
-      "class": "oscillation"
+      "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+      "seconds": 14.8,
+      "class": "no settled state"
      }
     },
     "reaches": [],
@@ -2688,25 +6546,22 @@
     "what": "remove '- (th3 - eps)' from dv3/dt",
     "judged": {
      "symmetric-write": {
-      "status": "obstructed",
-      "obstruction": "no write point along the control",
-      "seconds": 0.3,
-      "class": "no write point"
+      "status": "reached after unfolding",
+      "obstruction": "",
+      "seconds": 7.2,
+      "class": "reached"
      },
      "threshold-write": {
-      "status": "reached by a write field",
+      "status": "reached",
       "obstruction": "",
-      "seconds": 1.7,
+      "seconds": 6.4,
       "class": "reached"
      }
     },
-    "reaches": [],
-    "changed": {
-     "symmetric-write": [
-      "several critical directions",
-      "no write point"
-     ]
-    },
+    "reaches": [
+     "symmetric-write"
+    ],
+    "changed": {},
     "step": true
    },
    {
@@ -2716,13 +6571,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 1.4,
+      "seconds": 3.0,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 2.5,
+      "seconds": 3.7,
       "class": "reached"
      }
     },
@@ -2739,13 +6594,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 1.2,
+      "seconds": 5.1,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 2.1,
+      "seconds": 6.0,
       "class": "reached"
      }
     },

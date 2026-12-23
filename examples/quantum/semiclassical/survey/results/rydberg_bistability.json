@@ -5,11 +5,11 @@
   "source": "Carr, C., Ritter, R., Wade, C. G., Adams, C. S., Weatherill, K. J., 'Nonequilibrium phase transition in a dilute Rydberg ensemble', Phys. Rev. Lett. 111, 113901 (2013), arXiv:1302.6621 (full text of arXiv v3; the arXiv abstract page lists the title 'Cooperative non-equilibrium phase transition in a dilute Rydberg ensemble'; journal title checked against Crossref); Marcuzzi, M., Levi, E., Diehl, S., Garrahan, J. P., Lesanovsky, I., 'Universal nonequilibrium properties of dissipative Rydberg gases', Phys. Rev. Lett. 113, 210401 (2014), arXiv:1406.1015 (full text); Saffman, M., Walker, T. G., Molmer, K., 'Quantum information with Rydberg atoms', Rev. Mod. Phys. 82, 2313 (2010), arXiv:0909.4777 (full text)",
   "kind": "classical image of census entry 50: Driven-dissipative Rydberg ensemble (optical bistability of a Rydberg gas)"
  },
- "implementation_sha256": "00d68f6dff22a268cabe8185136bb790581c97d7193c6d4b12d052061e111e6d",
+ "implementation_sha256": "ec13c4ab2dde04beb0ef3da75dbaad318b217bd8f0e67c751f95df4ddf83dc13",
  "versions": {
   "python": "3.11.3",
-  "numpy": "1.26.0",
-  "scipy": "1.14.1"
+  "numpy": "1.26.4",
+  "scipy": "1.15.2"
  },
  "derivations": {
   "symmetric-write": {
@@ -39,43 +39,43 @@
     ],
     "replicates": 8,
     "signature": [
-     -0.112001588,
-     -0.1039671505,
-     0.2724818133,
-     -0.0629631677,
-     -0.04190204387,
-     0.140182905,
-     -0.3694127114,
-     0.3254396201,
-     0.7307559243,
+     -0.1120006603,
+     -0.1039667178,
+     0.2724796938,
+     -0.06296237047,
+     -0.04190181053,
+     0.1401810838,
+     -0.3694114345,
+     0.3254386782,
+     0.7307530072,
      0.03545482683,
-     -0.03520570746,
-     -0.06437466262,
+     -0.03520570744,
+     -0.06437466261,
      0.06374244006,
-     -0.004821631101,
+     -0.004821631079,
      -0.1492694361,
      -0.1664658449,
      0.1757262239,
      0.2671344106,
-     0.1829112417,
-     0.03355573554,
-     -0.4012311385,
-     0.1904480478,
-     0.03225878167,
-     -0.4387217772,
-     0.03648102166,
-     0.0260128277,
-     -0.196487103,
-     0.004065082294,
+     0.1829103139,
+     0.03355530291,
+     -0.401229019,
+     0.1904472506,
+     0.03225854837,
+     -0.438719956,
+     0.03647974474,
+     0.0260137697,
+     -0.1964841859,
+     0.004065082293,
      0.001006064869,
      0.004927449222,
-     0.004065030421,
+     0.004065030419,
      0.00100618085,
-     0.004927468335,
-     0.00406467779,
+     0.004927468334,
+     0.004064677789,
      0.001005710107,
      0.00492785532,
-     0.0005913710665
+     0.0005913710662
     ]
    }
   },
@@ -86,8 +86,8 @@
    "class": "C R(fold) K L",
    "word": "CRKL",
    "law_constant": {
-    "constant": 1.0187930349509522,
-    "stderr": 2.9575261535352837e-06,
+    "constant": 1.0187930238080254,
+    "stderr": 2.9537386623257333e-06,
     "expected": 1.018792971647471
    }
   },
@@ -101,11 +101,11 @@
   }
  },
  "seconds": {
-  "symmetric-write": 29.9,
-  "threshold-write": 9.9,
-  "phase-locking": 9.3,
-  "completion": 139.7,
-  "changes": 136.6
+  "symmetric-write": 24.8,
+  "threshold-write": 11.7,
+  "phase-locking": 7.8,
+  "completion": 940.6,
+  "changes": 191.1
  },
  "completion": {
   "write_points": [
@@ -129,52 +129,52 @@
       "second": "Om",
       "success": true,
       "cusp": {
-       "Delta": 6.0611830366622,
-       "Om": 2.449079412308958
+       "Delta": 6.061183036463872,
+       "Om": 2.4490794120824217
       },
       "direction": {
-       "Delta": -0.658711306901726,
-       "Om": -0.7523957829226717
+       "Delta": -0.6587113068835564,
+       "Om": -0.752395782938579
       },
       "kind_along_sweep": "supercritical pitchfork: symmetric write; a small bias chooses the state",
       "asymmetry_at_fold": 0.7420172014692128,
-      "asymmetry_along_sweep": 4.84317517787682e-10,
+      "asymmetry_along_sweep": 4.5881984016683135e-10,
       "law": {
        "status": "derived",
        "law_kind": "linear stage and outcome map",
        "critical_dimension": 1,
        "dynamical_critical_dimension": 1,
-       "second_rate": 1.00000000002153,
+       "second_rate": 0.9999999999568494,
        "rate": 0.02,
        "sweep_end": 56.568542494923804,
-       "noise": 0.0005913710664978,
+       "noise": 0.0005913710662087689,
        "start_of_sweep": "the unwritten branch followed back from the write point",
        "noise_rule": "Gamma = 0.05",
-       "noise_along_critical": 0.0007399076828809868,
-       "bias_floor": 0.0076834947555794045,
+       "noise_along_critical": 0.0007399076825073426,
+       "bias_floor": 0.007683494753639368,
        "stable_states": [
         [
-         -0.5079525642255982,
-         0.06074122925078818,
-         -0.8451772700843313
+         -0.5079527423218508,
+         0.06074125379366492,
+         -0.8451771368842996
         ],
         [
-         0.04912435507855289,
-         0.3638175462575846,
-         -0.07266898616332457
+         0.049124232256302025,
+         0.36381740638381244,
+         -0.07266891956147165
         ]
        ],
        "stable_critical_coordinates": [
         [
-         0.17766292911994327
+         0.177663042766288
         ],
         [
-         -0.7919234448167256
+         -0.7919233166063551
         ]
        ],
        "map_regime": "saturated at the mapping time",
-       "lag_at_crossing": 0.0009802217612352709,
-       "rate_at_crossing": 0.019873619765188706,
+       "lag_at_crossing": 0.0009802212825184287,
+       "rate_at_crossing": 0.01987358813128631,
        "rows": [
         {
          "bias_floors": 0.5,
@@ -194,18 +194,18 @@
          "t_cross": 28.284271247461902,
          "t_map": 38.13500000000106,
          "linear_stage_ended_by": "growth",
-         "growth": 5.000879213728306,
+         "growth": 5.000876362051787,
          "linear_size_before_crossing": true,
-         "lag_at_crossing": 0.0009802217612352709,
-         "rate_at_crossing": 0.019873619765188706,
-         "spread_at_map": 4.69571592767023,
-         "written_amplitude_at_map": 0.3612960258934497,
+         "lag_at_crossing": 0.0009802212825184287,
+         "rate_at_crossing": 0.01987358813128631,
+         "spread_at_map": 4.69570977565961,
+         "written_amplitude_at_map": 0.36129593748955113,
          "mean_critical": [
-          43.953412679050494
+          43.953248766231866
          ],
          "cov_critical": [
           [
-           5582.962110978938
+           5582.921243871095
           ]
          ],
          "law": [
@@ -213,14 +213,14 @@
           0.281375
          ],
          "certificate": [
-          0.70575,
-          0.29425
+          0.725,
+          0.275
          ],
-         "sector_deviation": 0.012875000000000025,
-         "sector_deviation_sigma": 1.7868724552584176,
+         "sector_deviation": 0.0063750000000000195,
+         "sector_deviation_sigma": 0.9029731455405543,
          "certificate_diverged": 0.0,
-         "deviation_sigma": 1.7868724552584176,
-         "deviation": 0.012875000000000025
+         "deviation_sigma": 0.9029731455405543,
+         "deviation": 0.0063750000000000195
         },
         {
          "bias_floors": 0.5,
@@ -240,18 +240,18 @@
          "t_cross": 28.284271247461902,
          "t_map": 38.13500000000106,
          "linear_stage_ended_by": "growth",
-         "growth": 5.000879213728306,
+         "growth": 5.000876362051787,
          "linear_size_before_crossing": true,
-         "lag_at_crossing": 0.0009802217612352709,
-         "rate_at_crossing": 0.019873619765188706,
-         "spread_at_map": 4.881468181674684,
-         "written_amplitude_at_map": 0.3612960258934497,
+         "lag_at_crossing": 0.0009802212825184287,
+         "rate_at_crossing": 0.01987358813128631,
+         "spread_at_map": 4.881461773234189,
+         "written_amplitude_at_map": 0.36129593748955113,
          "mean_critical": [
-          -31.037213055130685
+          -31.03711150144106
          ],
          "cov_critical": [
           [
-           5582.962110978938
+           5582.921243871095
           ]
          ],
          "law": [
@@ -259,14 +259,14 @@
           0.6665
          ],
          "certificate": [
-          0.343,
-          0.657
+          0.336,
+          0.664
          ],
-         "sector_deviation": 0.009500000000000008,
-         "sector_deviation_sigma": 1.265679821125968,
+         "sector_deviation": 0.0025000000000000022,
+         "sector_deviation_sigma": 0.3347467166596271,
          "certificate_diverged": 0.0,
-         "deviation_sigma": 1.265679821125968,
-         "deviation": 0.009500000000000008
+         "deviation_sigma": 0.3347467166596271,
+         "deviation": 0.0025000000000000022
         },
         {
          "bias_floors": 1.0,
@@ -286,18 +286,18 @@
          "t_cross": 28.284271247461902,
          "t_map": 38.13500000000106,
          "linear_stage_ended_by": "growth",
-         "growth": 5.000879213728306,
+         "growth": 5.000876362051787,
          "linear_size_before_crossing": true,
-         "lag_at_crossing": 0.0009802217612352709,
-         "rate_at_crossing": 0.019873619765188706,
-         "spread_at_map": 5.382123513167212,
-         "written_amplitude_at_map": 0.3612960258934497,
+         "lag_at_crossing": 0.0009802212825184287,
+         "rate_at_crossing": 0.01987358813128631,
+         "spread_at_map": 5.382116531785593,
+         "written_amplitude_at_map": 0.36129593748955113,
          "mean_critical": [
-          81.4593407395318
+          81.45904407162269
          ],
          "cov_critical": [
           [
-           5582.962110978938
+           5582.921243871095
           ]
          ],
          "law": [
@@ -305,14 +305,14 @@
           0.13825
          ],
          "certificate": [
-          0.854,
-          0.146
+          0.85825,
+          0.14175
          ],
-         "sector_deviation": 0.007750000000000035,
-         "sector_deviation_sigma": 1.388117837295237,
+         "sector_deviation": 0.0035000000000000586,
+         "sector_deviation_sigma": 0.6346431548426016,
          "certificate_diverged": 0.0,
-         "deviation_sigma": 1.388117837295237,
-         "deviation": 0.007750000000000035
+         "deviation_sigma": 0.6346431548426016,
+         "deviation": 0.0035000000000000586
         },
         {
          "bias_floors": 1.0,
@@ -332,18 +332,18 @@
          "t_cross": 28.284271247461902,
          "t_map": 38.13500000000106,
          "linear_stage_ended_by": "growth",
-         "growth": 5.000879213728306,
+         "growth": 5.000876362051787,
          "linear_size_before_crossing": true,
-         "lag_at_crossing": 0.0009802217612352709,
-         "rate_at_crossing": 0.019873619765188706,
-         "spread_at_map": 5.567043782140284,
-         "written_amplitude_at_map": 0.3612960258934497,
+         "lag_at_crossing": 0.0009802212825184287,
+         "rate_at_crossing": 0.01987358813128631,
+         "spread_at_map": 5.56703654494107,
+         "written_amplitude_at_map": 0.36129593748955113,
          "mean_critical": [
-          -68.49768070492644
+          -68.49744653558358
          ],
          "cov_critical": [
           [
-           5582.962110978938
+           5582.921243871095
           ]
          ],
          "law": [
@@ -351,14 +351,14 @@
           0.82575
          ],
          "certificate": [
-          0.17375,
-          0.82625
+          0.17675,
+          0.82325
          ],
-         "sector_deviation": 0.000500000000000056,
-         "sector_deviation_sigma": 0.08346066814208099,
+         "sector_deviation": 0.0025000000000000022,
+         "sector_deviation_sigma": 0.4144998936042384,
          "certificate_diverged": 0.0,
-         "deviation_sigma": 0.08346066814208099,
-         "deviation": 0.000500000000000056
+         "deviation_sigma": 0.4144998936042384,
+         "deviation": 0.0025000000000000022
         },
         {
          "bias_floors": 2.0,
@@ -378,18 +378,18 @@
          "t_cross": 28.284271247461902,
          "t_map": 38.13500000000106,
          "linear_stage_ended_by": "growth",
-         "growth": 5.000879213728306,
+         "growth": 5.000876362051787,
          "linear_size_before_crossing": true,
-         "lag_at_crossing": 0.0009802217612352709,
-         "rate_at_crossing": 0.019873619765188706,
-         "spread_at_map": 6.75486203135152,
-         "written_amplitude_at_map": 0.3612960258934497,
+         "lag_at_crossing": 0.0009802212825184287,
+         "rate_at_crossing": 0.01987358813128631,
+         "spread_at_map": 6.754853391833999,
+         "written_amplitude_at_map": 0.36129593748955113,
          "mean_critical": [
-          156.46700848200723
+          156.46644634679888
          ],
          "cov_critical": [
           [
-           5582.962110978938
+           5582.921243871095
           ]
          ],
          "law": [
@@ -424,18 +424,18 @@
          "t_cross": 28.284271247461902,
          "t_map": 38.13500000000106,
          "linear_stage_ended_by": "growth",
-         "growth": 5.000879213728306,
+         "growth": 5.000876362051787,
          "linear_size_before_crossing": true,
-         "lag_at_crossing": 0.0009802217612352709,
-         "rate_at_crossing": 0.019873619765188706,
-         "spread_at_map": 6.931191491677735,
-         "written_amplitude_at_map": 0.3612960258934497,
+         "lag_at_crossing": 0.0009802212825184287,
+         "rate_at_crossing": 0.01987358813128631,
+         "spread_at_map": 6.93118261382969,
+         "written_amplitude_at_map": 0.36129593748955113,
          "mean_critical": [
-          -143.03593893343634
+          -143.03544134663633
          ],
          "cov_critical": [
           [
-           5582.962110978938
+           5582.921243871095
           ]
          ],
          "law": [
@@ -443,198 +443,198 @@
           0.9715
          ],
          "certificate": [
-          0.03325,
-          0.96675
+          0.0285,
+          0.9715
          ],
-         "sector_deviation": 0.004750000000000032,
-         "sector_deviation_sigma": 1.6756013056484589,
+         "sector_deviation": 0.0,
+         "sector_deviation_sigma": 0.0,
          "certificate_diverged": 0.0,
-         "deviation_sigma": 1.6756013056484589,
-         "deviation": 0.004750000000000032
+         "deviation_sigma": 0.0,
+         "deviation": 0.0
         }
        ],
        "second_order": {
-        "sigma": 74.71922183065705,
+        "sigma": 74.71894835897447,
         "mu": [
-         53.47675018119592,
-         -21.66136918988776,
-         91.04618189224325,
-         -59.23005684992409,
-         166.18504531433794,
-         -134.36743216999673
+         53.47655245647155,
+         -21.661300796317356,
+         91.04585110692781,
+         -59.22985539864998,
+         166.18444840784036,
+         -134.36696460331524
         ],
-        "d_end": 2.4069288229178198e-17,
-        "Delta_cov": -0.12803643647768603,
+        "d_end": 5.854691731421724e-18,
+        "Delta_cov": -0.12803645443441877,
         "Delta_mean": [
-         -0.0015623800228371765,
-         0.0005663108743722677,
-         -0.002551594473208825,
-         0.001705677086576399,
-         -0.00437974541074405,
-         0.004134356770291739
+         -0.001562378961788192,
+         0.00056631093818455,
+         -0.0025515929070805067,
+         0.0017056766582184697,
+         -0.004379742821494064,
+         0.004134355370517859
         ],
-        "Delta_unconditioned": -52.88079563914747,
+        "Delta_unconditioned": -52.880595381218946,
         "Delta": [
-         -0.12745498773701136,
-         -0.12548101593579564,
-         -0.12830488484528102,
-         -0.12403266024379112,
-         -0.13006073396154427,
-         -0.11601441437767912
+         -0.12745500170166468,
+         -0.12548103139887912,
+         -0.1283048978318988,
+         -0.12403267632206261,
+         -0.13006074462334505,
+         -0.1160144372171148
         ],
         "z_linear": [
-         0.7157027184035071,
-         -0.289903570449126,
-         1.2185108418097486,
-         -0.7927017358955175,
-         2.2241270886222315,
-         -1.7982980667883002
+         0.7157026916325502,
+         -0.28990371615308774,
+         1.2185108745041955,
+         -0.79270194106708,
+         2.2241272402474865,
+         -1.798298390895065
         ],
         "z": [
-         0.5861039019029839,
-         -0.4173736960524398,
-         1.0879228108588537,
-         -0.9190324952866271,
-         2.0917109067338013,
-         -1.9222001464956944
+         0.5861038582363433,
+         -0.41737385964932194,
+         1.0879228271626962,
+         -0.9190327188432803,
+         2.0917110429915735,
+         -1.9222004899589658
         ],
-        "eta": 0.0061336727987400235,
+        "eta": 0.006133673877444183,
         "selection": "push kept whole",
         "next_order": {
-         "sigma": 74.72054007058978,
-         "unconditioned_spread": 5565.912942068366,
+         "sigma": 74.72026659174203,
+         "unconditioned_spread": 5565.8706803716905,
          "rows": [
           {
            "bias": 0,
-           "z0": 0.7156900917830026,
-           "Delta": -0.12973121545249267,
-           "eta": 0.004926250033965706,
-           "g_slope": 0.09429549101684624,
-           "v_slope_over_2sigma": -0.00122535973644707,
-           "third_order": 0.00037847565555909434,
-           "slope_of_push": 0.012233068661305066,
-           "slope_of_spread": 0.00122535973644707,
-           "sharpness": -0.0017628341694774679,
-           "delta2": 0.012074069883833763
+           "z0": 0.7156900650349353,
+           "Delta": -0.1297312316562408,
+           "eta": 0.00492625068713678,
+           "g_slope": 0.09429540605833853,
+           "v_slope_over_2sigma": -0.00122535938410807,
+           "third_order": 0.0003784832813360348,
+           "slope_of_push": 0.012233059167473607,
+           "slope_of_spread": 0.00122535938410807,
+           "sharpness": -0.0017628343373276582,
+           "delta2": 0.012074067495590054
           },
           {
            "bias": 1,
-           "z0": -0.2898984558921,
-           "Delta": -0.12760273643596923,
-           "eta": 0.004794365354830189,
-           "g_slope": 0.004816468715196007,
-           "v_slope_over_2sigma": -0.00038316268806463125,
-           "third_order": 0.010577878423972042,
-           "slope_of_push": 0.0006145945880172475,
-           "slope_of_spread": 0.00038316268806463125,
-           "sharpness": 0.0006949395566739259,
-           "delta2": 0.012270575256727846
+           "z0": -0.28989860160257147,
+           "Delta": -0.12760275363312926,
+           "eta": 0.004794366028227538,
+           "g_slope": 0.004816405556430352,
+           "v_slope_over_2sigma": -0.0003831621361944004,
+           "third_order": 0.010577884162426922,
+           "slope_of_push": 0.000614586611614417,
+           "slope_of_spread": 0.0003831621361944004,
+           "sharpness": 0.000694940003577019,
+           "delta2": 0.012270572913812759
           },
           {
            "bias": 2,
-           "z0": 1.2184893445126381,
-           "Delta": -0.13072130004953783,
-           "eta": 0.005194111760461317,
-           "g_slope": 0.13903049381654906,
-           "v_slope_over_2sigma": -0.0016464769578674,
-           "third_order": -0.004323228882012469,
-           "slope_of_push": 0.018174246898228524,
-           "slope_of_spread": 0.0016464769578674,
-           "sharpness": -0.0031644849171649472,
-           "delta2": 0.01233301005691851
+           "z0": 1.2184893772446745,
+           "Delta": -0.13072131575374274,
+           "eta": 0.005194112494693348,
+           "g_slope": 0.1390303979623171,
+           "v_slope_over_2sigma": -0.001646476705194059,
+           "third_order": -0.004323220182433383,
+           "slope_of_push": 0.018174236551400564,
+           "slope_of_spread": 0.001646476705194059,
+           "sharpness": -0.00316448544949884,
+           "delta2": 0.012333007624662398
           },
           {
            "bias": 3,
-           "z0": -0.7926877508375667,
-           "Delta": -0.12646445203915624,
-           "eta": 0.004930340304620203,
-           "g_slope": -0.03992755078673,
-           "v_slope_over_2sigma": 3.791713885087525e-05,
-           "third_order": 0.01600909029946901,
-           "slope_of_push": -0.005049415831509391,
-           "slope_of_spread": -3.791713885087525e-05,
-           "sharpness": 0.0019541101834665963,
-           "delta2": 0.012875867512575339
+           "z0": -0.7926879560303385,
+           "Delta": -0.1264644697301983,
+           "eta": 0.004930341079304361,
+           "g_slope": -0.03992760304145421,
+           "v_slope_over_2sigma": 3.7917790460682854e-05,
+           "third_order": 0.016009095187069285,
+           "slope_of_push": -0.005049423146235359,
+           "slope_of_spread": -3.7917790460682854e-05,
+           "sharpness": 0.0019541109963430933,
+           "delta2": 0.012875865246716337
           },
           {
            "bias": 4,
-           "z0": 2.2240878499719097,
-           "Delta": -0.13255314352245898,
-           "eta": 0.0061336727987400235,
-           "g_slope": 0.22850049941597783,
-           "v_slope_over_2sigma": -0.0024887114008263793,
-           "third_order": -0.0127660447345062,
-           "slope_of_push": 0.030288459494039664,
-           "slope_of_spread": 0.0024887114008263793,
-           "sharpness": -0.006820913573690442,
-           "delta2": 0.013190212586669402
+           "z0": 2.2240880016641538,
+           "Delta": -0.13255315822186203,
+           "eta": 0.006133673877444183,
+           "g_slope": 0.22850038177032245,
+           "v_slope_over_2sigma": -0.0024887113476317,
+           "third_order": -0.012766033531808605,
+           "slope_of_push": 0.030288447258557432,
+           "slope_of_spread": 0.0024887113476317,
+           "sharpness": -0.0068209152384722275,
+           "delta2": 0.013190209835908299
           },
           {
            "bias": 5,
-           "z0": -1.7982663407285,
-           "Delta": -0.1240398875923568,
-           "eta": 0.005606121496777613,
-           "g_slope": -0.1294155897905522,
-           "v_slope_over_2sigma": 0.0008800767927284906,
-           "third_order": 0.027366927938149467,
-           "slope_of_push": -0.016052695210318654,
-           "slope_of_spread": -0.0008800767927284906,
-           "sharpness": 0.00504064979484483,
-           "delta2": 0.015474805729947153
+           "z0": -1.7982666648858727,
+           "Delta": -0.12403990626548722,
+           "eta": 0.00560612265638368,
+           "g_slope": -0.12941562023724337,
+           "v_slope_over_2sigma": 0.0008800776437402926,
+           "third_order": 0.02736693121659744,
+           "slope_of_push": -0.01605270140351756,
+           "slope_of_spread": -0.0008800776437402926,
+           "sharpness": 0.005040651746118105,
+           "delta2": 0.015474803915457693
           }
          ],
          "push_kept_whole": {
           "probability": [
-           0.7218169880029298,
-           0.33893019419951,
-           0.8621887850556047,
-           0.17964091867761706,
-           0.9818729651389515,
-           0.0277901203035944
+           0.721816974333712,
+           0.3389301352176092,
+           0.8621887893952946,
+           0.1796408606944398,
+           0.9818729714166601,
+           0.027790098151440734
           ],
           "z": [
-           0.5882477306664957,
-           -0.41538458638492165,
-           1.0902059569644675,
-           -0.9167343961393086,
-           2.0940663546606872,
-           -1.9143124811659793
+           0.5882476899308855,
+           -0.41538474755196686,
+           1.0902059766722967,
+           -0.9167346173891426,
+           2.0940664956241415,
+           -1.9143128281121797
           ],
           "weight_wrong_sign": [
-           1.9145470342596393e-05,
-           7.81405326769069e-05,
-           9.100707029807698e-06,
-           0.00015162376767385854,
-           1.8953778878061378e-06,
-           0.000526836197642433
+           1.9145406110365748e-05,
+           7.814029220598595e-05,
+           9.100675212814213e-06,
+           0.00015162332173651594,
+           1.895370717708289e-06,
+           0.0005268347892112835
           ],
           "q_slope": [
-           0.09429549101684624,
-           0.004816468715196005,
-           0.13903049381654917,
-           -0.03992755078672995,
-           0.22850049941597791,
-           -0.12941558979055257
+           0.09429540605833879,
+           0.004816405556430364,
+           0.1390303979623171,
+           -0.03992760304145427,
+           0.22850038177032223,
+           -0.12941562023724343
           ],
-          "spread_of_slope": 0.265763272095805,
+          "spread_of_slope": 0.2657632015427153,
           "W_mean_over_sigma": [
-           -0.0015624950210809162,
-           0.0005659839954425128,
-           -0.0025525796181260422,
-           0.001704268392255522,
-           -0.004384423091047196,
-           0.004128832839054926
+           -0.0015624939638340862,
+           0.0005659840592774336,
+           -0.0025525780613360523,
+           0.001704267962208413,
+           -0.0043844205294552826,
+           0.004128831426919454
           ],
-          "size_expanded": 0.011553904527005068,
+          "size_expanded": 0.011553901651168272,
           "in_regime": true
          },
          "Delta_second_order": [
-          -0.1295988165005232,
-          -0.12747012560331378,
-          -0.13058803095089486,
-          -0.12633075939110963,
-          -0.13241618188843007,
-          -0.1239020797073943
+          -0.12959883339620695,
+          -0.12747014349623423,
+          -0.13058804734149929,
+          -0.1263307777762003,
+          -0.13241619725591283,
+          -0.12390209906390091
          ],
          "applied": true
         }
@@ -643,45 +643,45 @@
         "corrections": [
          {
           "bias_floors": 0.5,
-          "R_f": 0.012172322570280805,
-          "R_b": -0.00019650537289408326
+          "R_f": 0.012172320204701405,
+          "R_b": -0.00019650541822270433
          },
          {
           "bias_floors": 1.0,
-          "R_f": 0.012604438784746924,
-          "R_b": -0.0002714287278284145
+          "R_f": 0.012604436435689367,
+          "R_b": -0.0002714288110269693
          },
          {
           "bias_floors": 2.0,
-          "R_f": 0.014332509158308276,
-          "R_b": -0.0005711482858194376
+          "R_f": 0.014332506875682997,
+          "R_b": -0.0005711485198873485
          }
         ],
-        "size": 0.014332509158308276,
+        "size": 0.014332506875682997,
         "limit": 0.1
        },
        "selection": "push kept whole",
        "push_kept_whole": {
         "in_regime": true,
-        "size_expanded": 0.011553904527005068,
+        "size_expanded": 0.011553901651168272,
         "weight_wrong_sign": [
-         1.9145470342596393e-05,
-         7.81405326769069e-05,
-         9.100707029807698e-06,
-         0.00015162376767385854,
-         1.8953778878061378e-06,
-         0.000526836197642433
+         1.9145406110365748e-05,
+         7.814029220598595e-05,
+         9.100675212814213e-06,
+         0.00015162332173651594,
+         1.895370717708289e-06,
+         0.0005268347892112835
         ]
        },
        "reduction_validity": {
         "slow": false,
-        "ratio": 1.958176349912089,
+        "ratio": 1.958173864054171,
         "limit": 1.0,
         "where": {
          "t": 51.85449728701349,
-         "s": 0.4407244505039307,
-         "drift_rate": 1.4616270961735849,
-         "eliminated_relaxation": 0.7464226070543665,
+         "s": 0.44072422743477535,
+         "drift_rate": 1.4616255244135077,
+         "eliminated_relaxation": 0.7464227519549169,
          "kind": "rate ratio"
         }
        },
@@ -713,24 +713,24 @@
         "certificate": [
          {
           "bias_floors": 0.5,
-          "P_toward_plus": 0.70575,
-          "P_toward_minus": 0.657,
-          "response_constant": 1.2585117075024983,
-          "offset": 0.0683608554580804
+          "P_toward_plus": 0.725,
+          "P_toward_minus": 0.664,
+          "response_constant": 1.359512874993592,
+          "offset": 0.0871777018241478
          },
          {
           "bias_floors": 1.0,
-          "P_toward_plus": 0.854,
-          "P_toward_minus": 0.82625,
-          "response_constant": 1.3268047090372053,
-          "offset": 0.057147392656446305
+          "P_toward_plus": 0.85825,
+          "P_toward_minus": 0.82325,
+          "response_constant": 1.3315429414394608,
+          "offset": 0.07233409011981201
          },
          {
           "bias_floors": 2.0,
           "P_toward_plus": 0.98175,
-          "P_toward_minus": 0.96675,
-          "response_constant": 1.3068226739180921,
-          "offset": 0.1281373850695089
+          "P_toward_minus": 0.9715,
+          "response_constant": 1.3295460453138228,
+          "offset": 0.09400117564611432
          }
         ]
        },
@@ -749,28 +749,28 @@
         ],
         "after_hold": [
          [
-          0.70575,
-          0.29425
+          0.725,
+          0.275
          ],
          [
-          0.343,
-          0.657
+          0.336,
+          0.664
          ],
          [
-          0.854,
-          0.146
+          0.85825,
+          0.14175
          ],
          [
-          0.17375,
-          0.82625
+          0.17675,
+          0.82325
          ],
          [
           0.98175,
           0.01825
          ],
          [
-          0.03325,
-          0.96675
+          0.0285,
+          0.9715
          ]
         ]
        },
@@ -787,13 +787,13 @@
    "symmetric-write": {
     "status": "reached after unfolding",
     "obstruction": "",
-    "seconds": 2.6,
+    "seconds": 7.2,
     "class": "reached"
    },
    "threshold-write": {
     "status": "reached",
     "obstruction": "",
-    "seconds": 1.7,
+    "seconds": 3.7,
     "class": "reached"
    }
   },
@@ -805,13 +805,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 1.5,
+      "seconds": 1.0,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 1.2,
+      "seconds": 2.2,
       "class": "single stable state"
      }
     },
@@ -826,196 +826,7 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 1.2,
-      "class": "no write point"
-     },
-     "threshold-write": {
-      "status": "obstructed",
-      "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 1.8,
-      "class": "single stable state"
-     }
-    },
-    "reaches": [],
-    "changed": {},
-    "step": false
-   },
-   {
-    "kind": "control",
-    "what": "control = V over [-44, -2.75]",
-    "judged": {
-     "symmetric-write": {
-      "status": "obstructed",
-      "obstruction": "no write point along the control",
-      "seconds": 1.1,
-      "class": "no write point"
-     },
-     "threshold-write": {
-      "status": "obstructed",
-      "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 1.4,
-      "class": "single stable state"
-     }
-    },
-    "reaches": [],
-    "changed": {},
-    "step": false
-   },
-   {
-    "kind": "range",
-    "what": "range of Delta wider: [-215, 205]",
-    "judged": {
-     "symmetric-write": {
-      "status": "reached after unfolding",
-      "obstruction": "",
-      "seconds": 3.0,
-      "class": "reached"
-     },
-     "threshold-write": {
-      "status": "reached",
-      "obstruction": "",
-      "seconds": 1.8,
-      "class": "reached"
-     }
-    },
-    "reaches": [],
-    "changed": {},
-    "step": false
-   },
-   {
-    "kind": "range",
-    "what": "range of Delta above: [5, 205]",
-    "judged": {
-     "symmetric-write": {
-      "status": "reached after unfolding",
-      "obstruction": "",
-      "seconds": 3.1,
-      "class": "reached"
-     },
-     "threshold-write": {
-      "status": "reached",
-      "obstruction": "",
-      "seconds": 1.4,
-      "class": "reached"
-     }
-    },
-    "reaches": [],
-    "changed": {},
-    "step": false
-   },
-   {
-    "kind": "range",
-    "what": "range of Delta below: [-215, -15]",
-    "judged": {
-     "symmetric-write": {
-      "status": "obstructed",
-      "obstruction": "no write point along the control",
-      "seconds": 0.8,
-      "class": "no write point"
-     },
-     "threshold-write": {
-      "status": "obstructed",
-      "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 3.0,
-      "class": "single stable state"
-     }
-    },
-    "reaches": [],
-    "changed": {},
-    "step": false
-   },
-   {
-    "kind": "remove",
-    "what": "remove '-(0.5*Gam + K)*u' from du/dt",
-    "judged": {
-     "symmetric-write": {
-      "status": "obstructed",
-      "obstruction": "the drift vanishes along the critical direction: the write point is a line of states and no state is chosen",
-      "seconds": 5.7,
-      "class": "unclassified"
-     },
-     "threshold-write": {
-      "status": "obstructed",
-      "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 8.1,
-      "class": "oscillation"
-     }
-    },
-    "reaches": [],
-    "changed": {},
-    "step": false
-   },
-   {
-    "kind": "remove",
-    "what": "remove '-(0.5*Gam + K)*v' from dv/dt",
-    "judged": {
-     "symmetric-write": {
-      "status": "reached after unfolding",
-      "obstruction": "",
-      "seconds": 3.3,
-      "class": "reached"
-     },
-     "threshold-write": {
-      "status": "reached",
-      "obstruction": "",
-      "seconds": 2.3,
-      "class": "reached"
-     }
-    },
-    "reaches": [],
-    "changed": {},
-    "step": false
-   },
-   {
-    "kind": "remove",
-    "what": "remove '+ (Delta + V*0.5*(1 + w))*u' from dv/dt",
-    "judged": {
-     "symmetric-write": {
-      "status": "obstructed",
-      "obstruction": "no write point along the control",
-      "seconds": 2.7,
-      "class": "no write point"
-     },
-     "threshold-write": {
-      "status": "obstructed",
-      "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 2.2,
-      "class": "single stable state"
-     }
-    },
-    "reaches": [],
-    "changed": {},
-    "step": false
-   },
-   {
-    "kind": "remove",
-    "what": "remove '- 2*Om*w' from dv/dt",
-    "judged": {
-     "symmetric-write": {
-      "status": "obstructed",
-      "obstruction": "no write point along the control",
       "seconds": 2.0,
-      "class": "no write point"
-     },
-     "threshold-write": {
-      "status": "obstructed",
-      "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 2.4,
-      "class": "single stable state"
-     }
-    },
-    "reaches": [],
-    "changed": {},
-    "step": false
-   },
-   {
-    "kind": "remove",
-    "what": "remove '-Gam*(w + 1)' from dw/dt",
-    "judged": {
-     "symmetric-write": {
-      "status": "obstructed",
-      "obstruction": "no write point along the control",
-      "seconds": 1.3,
       "class": "no write point"
      },
      "threshold-write": {
@@ -1030,19 +841,208 @@
     "step": false
    },
    {
+    "kind": "control",
+    "what": "control = V over [-44, -2.75]",
+    "judged": {
+     "symmetric-write": {
+      "status": "obstructed",
+      "obstruction": "no write point along the control",
+      "seconds": 1.9,
+      "class": "no write point"
+     },
+     "threshold-write": {
+      "status": "obstructed",
+      "obstruction": "a single stable state: there is no second state to switch to",
+      "seconds": 6.4,
+      "class": "single stable state"
+     }
+    },
+    "reaches": [],
+    "changed": {},
+    "step": false
+   },
+   {
+    "kind": "range",
+    "what": "range of Delta wider: [-215, 205]",
+    "judged": {
+     "symmetric-write": {
+      "status": "reached after unfolding",
+      "obstruction": "",
+      "seconds": 2.1,
+      "class": "reached"
+     },
+     "threshold-write": {
+      "status": "reached",
+      "obstruction": "",
+      "seconds": 1.5,
+      "class": "reached"
+     }
+    },
+    "reaches": [],
+    "changed": {},
+    "step": false
+   },
+   {
+    "kind": "range",
+    "what": "range of Delta above: [5, 205]",
+    "judged": {
+     "symmetric-write": {
+      "status": "reached after unfolding",
+      "obstruction": "",
+      "seconds": 8.0,
+      "class": "reached"
+     },
+     "threshold-write": {
+      "status": "reached",
+      "obstruction": "",
+      "seconds": 5.3,
+      "class": "reached"
+     }
+    },
+    "reaches": [],
+    "changed": {},
+    "step": false
+   },
+   {
+    "kind": "range",
+    "what": "range of Delta below: [-215, -15]",
+    "judged": {
+     "symmetric-write": {
+      "status": "obstructed",
+      "obstruction": "no write point along the control",
+      "seconds": 0.7,
+      "class": "no write point"
+     },
+     "threshold-write": {
+      "status": "obstructed",
+      "obstruction": "a single stable state: there is no second state to switch to",
+      "seconds": 15.8,
+      "class": "single stable state"
+     }
+    },
+    "reaches": [],
+    "changed": {},
+    "step": false
+   },
+   {
+    "kind": "remove",
+    "what": "remove '-(0.5*Gam + K)*u' from du/dt",
+    "judged": {
+     "symmetric-write": {
+      "status": "obstructed",
+      "obstruction": "the drift vanishes along the critical direction: the write point is a line of states and no state is chosen",
+      "seconds": 16.8,
+      "class": "unclassified"
+     },
+     "threshold-write": {
+      "status": "obstructed",
+      "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+      "seconds": 27.5,
+      "class": "no settled state"
+     }
+    },
+    "reaches": [],
+    "changed": {},
+    "step": false
+   },
+   {
+    "kind": "remove",
+    "what": "remove '-(0.5*Gam + K)*v' from dv/dt",
+    "judged": {
+     "symmetric-write": {
+      "status": "reached after unfolding",
+      "obstruction": "",
+      "seconds": 7.5,
+      "class": "reached"
+     },
+     "threshold-write": {
+      "status": "reached",
+      "obstruction": "",
+      "seconds": 6.0,
+      "class": "reached"
+     }
+    },
+    "reaches": [],
+    "changed": {},
+    "step": false
+   },
+   {
+    "kind": "remove",
+    "what": "remove '+ (Delta + V*0.5*(1 + w))*u' from dv/dt",
+    "judged": {
+     "symmetric-write": {
+      "status": "obstructed",
+      "obstruction": "no write point along the control",
+      "seconds": 2.5,
+      "class": "no write point"
+     },
+     "threshold-write": {
+      "status": "obstructed",
+      "obstruction": "a single stable state: there is no second state to switch to",
+      "seconds": 2.7,
+      "class": "single stable state"
+     }
+    },
+    "reaches": [],
+    "changed": {},
+    "step": false
+   },
+   {
+    "kind": "remove",
+    "what": "remove '- 2*Om*w' from dv/dt",
+    "judged": {
+     "symmetric-write": {
+      "status": "obstructed",
+      "obstruction": "no write point along the control",
+      "seconds": 2.5,
+      "class": "no write point"
+     },
+     "threshold-write": {
+      "status": "obstructed",
+      "obstruction": "a single stable state: there is no second state to switch to",
+      "seconds": 4.2,
+      "class": "single stable state"
+     }
+    },
+    "reaches": [],
+    "changed": {},
+    "step": false
+   },
+   {
+    "kind": "remove",
+    "what": "remove '-Gam*(w + 1)' from dw/dt",
+    "judged": {
+     "symmetric-write": {
+      "status": "obstructed",
+      "obstruction": "no write point along the control",
+      "seconds": 0.9,
+      "class": "no write point"
+     },
+     "threshold-write": {
+      "status": "obstructed",
+      "obstruction": "a single stable state: there is no second state to switch to",
+      "seconds": 18.1,
+      "class": "single stable state"
+     }
+    },
+    "reaches": [],
+    "changed": {},
+    "step": false
+   },
+   {
     "kind": "remove",
     "what": "remove '+ 2*Om*v' from dw/dt",
     "judged": {
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 2.2,
+      "seconds": 2.4,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 2.3,
+      "seconds": 5.3,
       "class": "single stable state"
      }
     },

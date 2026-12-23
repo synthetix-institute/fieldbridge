@@ -5,11 +5,11 @@
   "source": "Goto, Sci. Rep. 6, 21686 (2016); frustrated Ising triangle",
   "kind": "authored quantum carrier (mean field + vacuum noise of the loss channel, truncated Wigner)"
  },
- "implementation_sha256": "00d68f6dff22a268cabe8185136bb790581c97d7193c6d4b12d052061e111e6d",
+ "implementation_sha256": "ec13c4ab2dde04beb0ef3da75dbaad318b217bd8f0e67c751f95df4ddf83dc13",
  "versions": {
   "python": "3.11.3",
-  "numpy": "1.26.0",
-  "scipy": "1.14.1"
+  "numpy": "1.26.4",
+  "scipy": "1.15.2"
  },
  "derivations": {
   "symmetric-write": {
@@ -38,11 +38,11 @@
   }
  },
  "seconds": {
-  "symmetric-write": 24.8,
-  "threshold-write": 84.7,
-  "phase-locking": 72.1,
-  "completion": 10026.4,
-  "changes": 299.8
+  "symmetric-write": 57.8,
+  "threshold-write": 70.4,
+  "phase-locking": 20.1,
+  "completion": 2941.2,
+  "changes": 1861.4
  },
  "completion": {
   "write_points": [
@@ -191,7 +191,7 @@
        "written_amplitude_at_map": 0.48261493565021385,
        "mean_critical": [
         557.4647851494125,
-        2.4260372952858714e-13
+        2.4258961747807886e-13
        ],
        "cov_critical": [
         [
@@ -328,7 +328,7 @@
        "spread_at_map": 71.53078681425495,
        "written_amplitude_at_map": 0.48261493565021385,
        "mean_critical": [
-        6.447160454134123e-13,
+        6.447214131607238e-13,
         557.4647851494142
        ],
        "cov_critical": [
@@ -467,7 +467,7 @@
        "written_amplitude_at_map": 0.48261493565021385,
        "mean_critical": [
         -557.4647851494125,
-        -2.598974742208123e-13
+        -2.5991158627132065e-13
        ],
        "cov_critical": [
         [
@@ -604,7 +604,7 @@
        "spread_at_map": 71.53078681425495,
        "written_amplitude_at_map": 0.48261493565021385,
        "mean_critical": [
-        -7.045523704957113e-13,
+        -7.045470027483998e-13,
         -557.4647851494142
        ],
        "cov_critical": [
@@ -743,7 +743,7 @@
        "written_amplitude_at_map": 0.48261493565021385,
        "mean_critical": [
         1114.929570298825,
-        5.275116115800776e-13
+        5.274974995295693e-13
        ],
        "cov_critical": [
         [
@@ -880,7 +880,7 @@
        "spread_at_map": 81.74236764424323,
        "written_amplitude_at_map": 0.48261493565021385,
        "mean_critical": [
-        1.276717689222368e-12,
+        1.2767230569696794e-12,
         1114.9295702988284
        ],
        "cov_critical": [
@@ -1019,7 +1019,7 @@
        "written_amplitude_at_map": 0.48261493565021385,
        "mean_critical": [
         -1114.929570298825,
-        -4.774907959187213e-13
+        -4.775049079692297e-13
        ],
        "cov_critical": [
         [
@@ -1156,7 +1156,7 @@
        "spread_at_map": 81.74236764424323,
        "written_amplitude_at_map": 0.48261493565021385,
        "mean_critical": [
-        -1.421819142595879e-12,
+        -1.4218137748485677e-12,
         -1114.9295702988284
        ],
        "cov_critical": [
@@ -1295,7 +1295,7 @@
        "written_amplitude_at_map": 0.48261493565021385,
        "mean_critical": [
         2229.85914059765,
-        1.0973273756830586e-12
+        1.0973132636325502e-12
        ],
        "cov_critical": [
         [
@@ -1432,7 +1432,7 @@
        "spread_at_map": 102.1655293042198,
        "written_amplitude_at_map": 0.48261493565021385,
        "mean_critical": [
-        2.5407209768402796e-12,
+        2.540726344587591e-12,
         2229.8591405976567
        ],
        "cov_critical": [
@@ -1571,7 +1571,7 @@
        "written_amplitude_at_map": 0.48261493565021385,
        "mean_critical": [
         -2229.85914059765,
-        -9.126774393145395e-13
+        -9.126915513650478e-13
        ],
        "cov_critical": [
         [
@@ -1708,7 +1708,7 @@
        "spread_at_map": 102.1655293042198,
        "written_amplitude_at_map": 0.48261493565021385,
        "mean_critical": [
-        -2.8563526867962147e-12,
+        -2.8563473190489033e-12,
         -2229.8591405976567
        ],
        "cov_critical": [
@@ -2184,11 +2184,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.07773457093577282,
+       "spread_at_map": 0.0777345709358104,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        0.6658888186210593,
-        2.1078133425646207e-05
+        0.6658888186219969,
+        2.107813324575134e-05
        ],
        "cov_critical": [
         [
@@ -2253,11 +2253,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.07773485391575054,
+       "spread_at_map": 0.07773485391577202,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        0.4708625111085166,
-        0.47085621825715085
+        0.4708625111094543,
+        0.47085621825697094
        ],
        "cov_critical": [
         [
@@ -2322,11 +2322,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.07773431843694685,
+       "spread_at_map": 0.07773431843693965,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        2.7370996206205582e-05,
-        0.6658825257757883
+        2.737099714386499e-05,
+        0.6658825257756085
        ],
        "cov_critical": [
         [
@@ -2391,11 +2391,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.07773328720933033,
+       "spread_at_map": 0.07773328720929865,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -0.47080776228254206,
-        0.47085623476350225
+        -0.47080776228160437,
+        0.47085623476332233
        ],
        "cov_critical": [
         [
@@ -2460,11 +2460,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.07773237337600972,
+       "spread_at_map": 0.07773237337597212,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -0.6658340532938165,
-        2.1101473344469432e-05
+        -0.6658340532928789,
+        2.1101473164574565e-05
        ],
        "cov_critical": [
         [
@@ -2529,11 +2529,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.07773210321305482,
+       "spread_at_map": 0.07773210321303334,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -0.4708077457799031,
-        -0.4708140386540918
+        -0.4708077457789654,
+        -0.47081403865427174
        ],
        "cov_critical": [
         [
@@ -2598,11 +2598,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.07773262591361056,
+       "spread_at_map": 0.07773262591361778,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        2.7394336122433894e-05,
-        -0.6658403461713616
+        2.7394337060093302e-05,
+        -0.6658403461715414
        ],
        "cov_critical": [
         [
@@ -2667,11 +2667,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.07773364432419766,
+       "spread_at_map": 0.07773364432422936,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        0.4708625276135013,
-        -0.4708140551553625
+        0.470862527614439,
+        -0.4708140551555424
        ],
        "cov_critical": [
         [
@@ -2736,11 +2736,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.08993221449670669,
+       "spread_at_map": 0.08993221449674428,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        1.331750254578648,
-        2.1066464709419886e-05
+        1.3317502545795856,
+        2.106646452952502e-05
        ],
        "cov_critical": [
         [
@@ -2805,11 +2805,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.08993250392726825,
+       "spread_at_map": 0.08993250392728974,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        0.9416976395535627,
-        0.9416913467121598
+        0.9416976395545003,
+        0.94169134671198
        ],
        "cov_critical": [
         [
@@ -2874,11 +2874,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.08993196198706731,
+       "spread_at_map": 0.0899319619870601,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        2.7359328941778282e-05,
-        1.3317439617494349
+        2.735932987943769e-05,
+        1.3317439617492548
        ],
        "cov_critical": [
         [
@@ -2943,11 +2943,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.08993092430885594,
+       "spread_at_map": 0.08993092430882427,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -0.9416429072285547,
-        0.9416913797248626
+        -0.9416429072276171,
+        0.9416913797246828
        ],
        "cov_critical": [
         [
@@ -3012,11 +3012,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.0899300169369341,
+       "spread_at_map": 0.0899300169368965,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -1.3316954892511037,
-        2.111314454706634e-05
+        -1.331695489250166,
+        2.1113144367171473e-05
        ],
        "cov_critical": [
         [
@@ -3081,11 +3081,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.08992975322456652,
+       "spread_at_map": 0.08992975322454502,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -0.9416428742232767,
-        -0.9416491671103255
+        -0.9416428742223392,
+        -0.9416491671105054
        ],
        "cov_critical": [
         [
@@ -3150,11 +3150,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.08993026946372323,
+       "spread_at_map": 0.08993026946373045,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        2.74060087742349e-05,
-        -1.331701782144865
+        2.740600971189431e-05,
+        -1.331701782145045
        ],
        "cov_critical": [
         [
@@ -3219,11 +3219,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.08993128142372708,
+       "spread_at_map": 0.08993128142375877,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        0.941697672563532,
-        -0.9416492001128669
+        0.9416976725644696,
+        -0.9416492001130468
        ],
        "cov_critical": [
         [
@@ -3288,11 +3288,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.11432750164058822,
+       "spread_at_map": 0.11432750164062581,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        2.663473126493825,
-        2.1043127276967247e-05
+        2.663473126494763,
+        2.104312709707238e-05
        ],
        "cov_critical": [
         [
@@ -3357,11 +3357,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.11432780395128367,
+       "spread_at_map": 0.11432780395130515,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        1.8833678964436547,
-        1.8833616036221779
+        1.8833678964445923,
+        1.8833616036219978
        ],
        "cov_critical": [
         [
@@ -3426,11 +3426,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.11432724912442097,
+       "spread_at_map": 0.11432724912441375,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        2.733599441292368e-05,
-        2.6634668336967278
+        2.7335995350583088e-05,
+        2.663466833696548
        ],
        "cov_critical": [
         [
@@ -3495,11 +3495,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.1143261985660631,
+       "spread_at_map": 0.1143261985660314,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -1.88331319712058,
-        1.8833616696475834
+        -1.8833131971196424,
+        1.8833616696474034
        ],
        "cov_critical": [
         [
@@ -3564,11 +3564,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.1143253040808036,
+       "spread_at_map": 0.11432530408076601,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -2.6634183611656783,
-        2.1136486952260147e-05
+        -2.6634183611647404,
+        2.113648677236528e-05
        ],
        "cov_critical": [
         [
@@ -3633,11 +3633,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.1143250532485703,
+       "spread_at_map": 0.1143250532485488,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -1.8833131311100242,
-        -1.8833194240227928
+        -1.8833131311090865,
+        -1.883319424022973
        ],
        "cov_critical": [
         [
@@ -3702,11 +3702,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.11432555660107038,
+       "spread_at_map": 0.1143255566010776,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        2.7429354077836916e-05,
-        -2.663424654091872
+        2.7429355015496324e-05,
+        -2.6634246540920516
        ],
        "cov_critical": [
         [
@@ -3771,11 +3771,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.11432655568093886,
+       "spread_at_map": 0.11432655568097054,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        1.8833679624635933,
-        -1.8833194900278756
+        1.883367962464531,
+        -1.8833194900280557
        ],
        "cov_critical": [
         [
@@ -4181,11 +4181,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.07773237337601967,
+       "spread_at_map": 0.0777323733759736,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        0.665834053294068,
-        -2.1101474124311114e-05
+        0.6658340532929197,
+        -2.110147350010579e-05
        ],
        "cov_critical": [
         [
@@ -4250,11 +4250,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.07773210321303964,
+       "spread_at_map": 0.07773210321302479,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        0.47080774578015494,
-        0.47081403865331006
+        0.4708077457790067,
+        0.4708140386539343
        ],
        "cov_critical": [
         [
@@ -4319,11 +4319,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.077732625913579,
+       "spread_at_map": 0.07773262591360407,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -2.739433586913076e-05,
-        0.6658403461705799
+        -2.739433701738577e-05,
+        0.665840346171204
        ],
        "cov_critical": [
         [
@@ -4388,11 +4388,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.07773364432416809,
+       "spread_at_map": 0.07773364432421838,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -0.4708625276132473,
-        0.47081405515458047
+        -0.47086252761439557,
+        0.4708140551552047
        ],
        "cov_critical": [
         [
@@ -4457,11 +4457,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.07773457093576241,
+       "spread_at_map": 0.07773457093580848,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -0.6658888186208041,
-        -2.1078134205802518e-05
+        -0.6658888186219524,
+        -2.1078133581597193e-05
        ],
        "cov_critical": [
         [
@@ -4526,11 +4526,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.07773485391576526,
+       "spread_at_map": 0.07773485391578011,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -0.47086251110826177,
-        -0.4708562182579291
+        -0.47086251110941,
+        -0.4708562182573049
        ],
        "cov_critical": [
         [
@@ -4595,11 +4595,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.07773431843697796,
+       "spread_at_map": 0.0777343184369529,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -2.7370995953502775e-05,
-        -0.6658825257765667
+        -2.7370997101757783e-05,
+        -0.6658825257759425
        ],
        "cov_critical": [
         [
@@ -4664,11 +4664,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.07773328720935946,
+       "spread_at_map": 0.07773328720930917,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        0.4708077622827941,
-        -0.4708562347642816
+        0.47080776228164584,
+        -0.4708562347636574
        ],
        "cov_critical": [
         [
@@ -4733,11 +4733,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.08993001693694401,
+       "spread_at_map": 0.08993001693689795,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        1.3316954892513533,
-        -2.111314532648146e-05
+        1.331695489250205,
+        -2.1113144702276135e-05
        ],
        "cov_critical": [
         [
@@ -4802,11 +4802,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.0899297532245513,
+       "spread_at_map": 0.08992975322453645,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        0.9416428742235273,
-        0.9416491671095423
+        0.941642874222379,
+        0.9416491671101664
        ],
        "cov_critical": [
         [
@@ -4871,11 +4871,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.08993026946369166,
+       "spread_at_map": 0.08993026946371672,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -2.7406008520817476e-05,
-        1.3317017821440817
+        -2.7406009669072483e-05,
+        1.3317017821447061
        ],
        "cov_critical": [
         [
@@ -4940,11 +4940,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.08993128142369747,
+       "spread_at_map": 0.08993128142374776,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -0.9416976725632772,
-        0.9416492001120831
+        -0.9416976725644255,
+        0.9416492001127073
        ],
        "cov_critical": [
         [
@@ -5009,11 +5009,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.08993221449669625,
+       "spread_at_map": 0.08993221449674231,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -1.3317502545783908,
-        -2.1066465489464267e-05
+        -1.331750254579539,
+        -2.1066464865258942e-05
        ],
        "cov_critical": [
         [
@@ -5078,11 +5078,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.08993250392728291,
+       "spread_at_map": 0.08993250392729776,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -0.9416976395533061,
-        -0.9416913467129361
+        -0.9416976395544544,
+        -0.9416913467123119
        ],
        "cov_critical": [
         [
@@ -5147,11 +5147,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.08993196198709838,
+       "spread_at_map": 0.08993196198707332,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -2.7359328689561503e-05,
-        -1.3317439617502114
+        -2.735932983781651e-05,
+        -1.331743961749587
        ],
        "cov_critical": [
         [
@@ -5216,11 +5216,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.08993092430888505,
+       "spread_at_map": 0.08993092430883476,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        0.9416429072288056,
-        -0.9416913797256411
+        0.9416429072276573,
+        -0.9416913797250169
        ],
        "cov_critical": [
         [
@@ -5285,11 +5285,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.11432530408081346,
+       "spread_at_map": 0.11432530408076738,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        2.6634183611659243,
-        -2.113648773082215e-05
+        2.663418361164776,
+        -2.1136487106616824e-05
        ],
        "cov_critical": [
         [
@@ -5354,11 +5354,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.11432505324855499,
+       "spread_at_map": 0.11432505324854014,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        1.883313131110272,
-        1.8833194240220066
+        1.8833131311091238,
+        1.883319424022631
        ],
        "cov_critical": [
         [
@@ -5423,11 +5423,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.11432555660103874,
+       "spread_at_map": 0.1143255566010638,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -2.7429353824190905e-05,
-        2.6634246540910858
+        -2.7429354972445912e-05,
+        2.66342465409171
        ],
        "cov_critical": [
         [
@@ -5492,11 +5492,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.11432655568090919,
+       "spread_at_map": 0.11432655568095947,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -1.883367962463337,
-        1.8833194900270882
+        -1.8833679624644852,
+        1.8833194900277126
        ],
        "cov_critical": [
         [
@@ -5561,11 +5561,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.1143275016405777,
+       "spread_at_map": 0.11432750164062377,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -2.663473126493564,
-        -2.1043128056787764e-05
+        -2.6634731264947122,
+        -2.104312743258244e-05
        ],
        "cov_critical": [
         [
@@ -5630,11 +5630,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.11432780395129824,
+       "spread_at_map": 0.11432780395131309,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -1.8833678964433949,
-        -1.8833616036229501
+        -1.883367896444543,
+        -1.8833616036223257
        ],
        "cov_critical": [
         [
@@ -5699,11 +5699,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.11432724912445197,
+       "spread_at_map": 0.1143272491244269,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        -2.733599416167896e-05,
-        -2.6634668336975005
+        -2.7335995309933967e-05,
+        -2.663466833696876
        ],
        "cov_critical": [
         [
@@ -5768,11 +5768,11 @@
        "linear_size_before_crossing": false,
        "lag_at_crossing": 0.00023235339833398171,
        "rate_at_crossing": 0.012762299405430886,
-       "spread_at_map": 0.11432619856609215,
+       "spread_at_map": 0.11432619856604186,
        "written_amplitude_at_map": 1.1407258959043876,
        "mean_critical": [
-        1.8833131971208286,
-        -1.8833616696483602
+        1.8833131971196804,
+        -1.8833616696477358
        ],
        "cov_critical": [
         [
@@ -6045,13 +6045,13 @@
    "symmetric-write": {
     "status": "obstructed",
     "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-    "seconds": 3.2,
+    "seconds": 26.2,
     "class": "several critical directions"
    },
    "threshold-write": {
     "status": "reached by a write field",
     "obstruction": "",
-    "seconds": 9.9,
+    "seconds": 32.6,
     "class": "reached"
    }
   },
@@ -6063,13 +6063,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 2.1,
+      "seconds": 104.2,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 9.0,
+      "seconds": 118.2,
       "class": "reached"
      }
     },
@@ -6089,13 +6089,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 1.4,
+      "seconds": 15.9,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 8.5,
+      "seconds": 18.7,
       "class": "reached"
      }
     },
@@ -6115,13 +6115,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 1.4,
+      "seconds": 38.4,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 8.7,
+      "seconds": 42.6,
       "class": "reached"
      }
     },
@@ -6141,13 +6141,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-      "seconds": 2.0,
+      "seconds": 39.6,
       "class": "several critical directions"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 9.3,
+      "seconds": 42.5,
       "class": "reached"
      }
     },
@@ -6162,13 +6162,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "degenerate critical mode: 4 directions become critical together at the write point; the critical eigenspace is 4-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-      "seconds": 1.8,
+      "seconds": 77.7,
       "class": "several critical directions"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 5.2,
+      "seconds": 79.5,
       "class": "reached"
      }
     },
@@ -6183,13 +6183,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.5,
+      "seconds": 82.8,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 3.6,
+      "seconds": 84.8,
       "class": "reached"
      }
     },
@@ -6209,13 +6209,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-      "seconds": 0.6,
+      "seconds": 65.0,
       "class": "several critical directions"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 3.6,
+      "seconds": 68.0,
       "class": "reached"
      }
     },
@@ -6230,13 +6230,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 6.8,
+      "seconds": 45.5,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 6.0,
+      "seconds": 44.9,
       "class": "reached"
      }
     },
@@ -6253,13 +6253,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 5.1,
+      "seconds": 26.7,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 4.9,
+      "seconds": 26.5,
       "class": "reached"
      }
     },
@@ -6276,13 +6276,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 6.2,
+      "seconds": 47.2,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 5.8,
+      "seconds": 46.5,
       "class": "reached"
      }
     },
@@ -6299,13 +6299,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 5.3,
+      "seconds": 27.6,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 4.7,
+      "seconds": 27.3,
       "class": "reached"
      }
     },
@@ -6322,13 +6322,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 6.0,
+      "seconds": 38.0,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 5.8,
+      "seconds": 37.7,
       "class": "reached"
      }
     },
@@ -6345,13 +6345,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 5.2,
+      "seconds": 27.5,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 5.0,
+      "seconds": 26.9,
       "class": "reached"
      }
     },
@@ -6368,13 +6368,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 5.7,
+      "seconds": 43.8,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 5.7,
+      "seconds": 43.5,
       "class": "reached"
      }
     },
@@ -6391,13 +6391,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "vanishing cubic term: the quadratic and cubic terms of the reduced drift vanish at the write point and the leading term is -6.25 s^5, so the canonical form is not the pitchfork and the swept-write tes",
-      "seconds": 4.4,
+      "seconds": 26.1,
       "class": "vanishing cubic"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 11.0,
+      "seconds": 32.3,
       "class": "reached"
      }
     },
@@ -6417,13 +6417,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 6.1,
+      "seconds": 49.7,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 6.0,
+      "seconds": 49.1,
       "class": "reached"
      }
     },
@@ -6440,13 +6440,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "vanishing cubic term: the quadratic and cubic terms of the reduced drift vanish at the write point and the leading term is -6.25 s^5, so the canonical form is not the pitchfork and the swept-write tes",
-      "seconds": 4.6,
+      "seconds": 25.1,
       "class": "vanishing cubic"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 12.5,
+      "seconds": 31.6,
       "class": "reached"
      }
     },
@@ -6466,13 +6466,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 6.6,
+      "seconds": 40.2,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 7.5,
+      "seconds": 40.0,
       "class": "reached"
      }
     },
@@ -6489,13 +6489,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "vanishing cubic term: the quadratic and cubic terms of the reduced drift vanish at the write point and the leading term is -6.25 s^5, so the canonical form is not the pitchfork and the swept-write tes",
-      "seconds": 5.2,
+      "seconds": 26.2,
       "class": "vanishing cubic"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 13.8,
+      "seconds": 32.0,
       "class": "reached"
      }
     },

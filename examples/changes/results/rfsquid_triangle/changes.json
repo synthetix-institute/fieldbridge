@@ -1,12 +1,12 @@
 {
   "command": "changes",
-  "implementation_sha256": "b8bbc45034c0274ae910490fe05a9cc168d97f52692cdd8520b7d7e27fd8b4d5",
+  "implementation_sha256": "ec13c4ab2dde04beb0ef3da75dbaad318b217bd8f0e67c751f95df4ddf83dc13",
   "versions": {
-    "python": "3.9.13",
-    "numpy": "1.24.4",
-    "scipy": "1.13.1",
+    "python": "3.11.3",
+    "numpy": "1.26.4",
+    "scipy": "1.15.2",
     "sympy": "1.14.0",
-    "matplotlib": "3.9.4"
+    "matplotlib": "3.10.0"
   },
   "novelty_established": false,
   "source_alignment_verified": false,
@@ -24,7 +24,7 @@
     "kind": "classical image of census entry 3: rf-SQUID flux qubit with compound (CJJ) or compound-compound (CCJJ) Josephson junction: quantum-annealer qubit"
   },
   "settings": {
-    "budget": 60,
+    "budget": 300,
     "pairs": true,
     "first": 8,
     "kinds": [
@@ -32,20 +32,22 @@
       "control",
       "range"
     ],
-    "only": null
+    "only": null,
+    "donor": null,
+    "isolated": true
   },
   "name": "three rf-SQUID annealer qubits on an antiferromagnetic triangle",
   "base": {
     "symmetric-write": {
       "status": "obstructed",
       "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-      "seconds": 0.9,
+      "seconds": 8.5,
       "class": "several critical directions"
     },
     "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 2.7,
+      "seconds": 12.6,
       "class": "reached"
     }
   },
@@ -57,13 +59,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.4,
+          "seconds": 10.0,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.2,
+          "seconds": 12.8,
           "class": "reached"
         }
       },
@@ -82,14 +84,14 @@
       "judged": {
         "symmetric-write": {
           "status": "obstructed",
-          "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-          "seconds": 17.6,
-          "class": "distant branch"
+          "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the fold reaches the bound gam >= 0 at gam = 0, eps = -0.4622 before its quadratic coefficient vanishes: a c",
+          "seconds": 66.4,
+          "class": "one-sided write"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 12.5,
+          "seconds": 23.1,
           "class": "reached"
         }
       },
@@ -97,7 +99,7 @@
       "changed": {
         "symmetric-write": [
           "several critical directions",
-          "distant branch"
+          "one-sided write"
         ]
       },
       "step": true
@@ -108,25 +110,20 @@
       "judged": {
         "symmetric-write": {
           "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.4,
-          "class": "no write point"
+          "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
+          "seconds": 15.2,
+          "class": "several critical directions"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.3,
+          "seconds": 14.7,
           "class": "reached"
         }
       },
       "reaches": [],
-      "changed": {
-        "symmetric-write": [
-          "several critical directions",
-          "no write point"
-        ]
-      },
-      "step": true
+      "changed": {},
+      "step": false
     },
     {
       "kind": "range",
@@ -135,13 +132,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-          "seconds": 0.5,
+          "seconds": 6.5,
           "class": "several critical directions"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.3,
+          "seconds": 7.7,
           "class": "reached"
         }
       },
@@ -156,13 +153,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.3,
+          "seconds": 7.6,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.2,
+          "seconds": 9.2,
           "class": "reached"
         }
       },
@@ -182,13 +179,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.5,
+          "seconds": 0.6,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.4,
+          "seconds": 2.9,
           "class": "reached"
         }
       },
@@ -208,14 +205,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-          "seconds": 0.9,
+          "seconds": 19.6,
           "class": "several critical directions"
         },
         "threshold-write": {
           "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 4.5,
-          "class": "oscillation"
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 29.2,
+          "class": "no settled state"
         }
       },
       "reaches": [],
@@ -227,25 +224,22 @@
       "what": "remove '- (th1 - eps)' from dv1/dt",
       "judged": {
         "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 11.7,
+          "class": "reached"
         },
         "threshold-write": {
-          "status": "reached by a write field",
+          "status": "reached",
           "obstruction": "",
-          "seconds": 2.0,
+          "seconds": 9.2,
           "class": "reached"
         }
       },
-      "reaches": [],
-      "changed": {
-        "symmetric-write": [
-          "several critical directions",
-          "no write point"
-        ]
-      },
+      "reaches": [
+        "symmetric-write"
+      ],
+      "changed": {},
       "step": true
     },
     {
@@ -255,13 +249,13 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.4,
+          "seconds": 4.3,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.8,
+          "seconds": 6.1,
           "class": "reached"
         }
       },
@@ -278,13 +272,13 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.4,
+          "seconds": 9.1,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 3.2,
+          "seconds": 9.1,
           "class": "reached"
         }
       },
@@ -301,14 +295,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-          "seconds": 0.9,
+          "seconds": 13.4,
           "class": "several critical directions"
         },
         "threshold-write": {
           "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 4.5,
-          "class": "oscillation"
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 25.4,
+          "class": "no settled state"
         }
       },
       "reaches": [],
@@ -320,25 +314,22 @@
       "what": "remove '- (th2 - eps)' from dv2/dt",
       "judged": {
         "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 11.4,
+          "class": "reached"
         },
         "threshold-write": {
-          "status": "reached by a write field",
+          "status": "reached",
           "obstruction": "",
-          "seconds": 2.1,
+          "seconds": 10.5,
           "class": "reached"
         }
       },
-      "reaches": [],
-      "changed": {
-        "symmetric-write": [
-          "several critical directions",
-          "no write point"
-        ]
-      },
+      "reaches": [
+        "symmetric-write"
+      ],
+      "changed": {},
       "step": true
     },
     {
@@ -348,13 +339,13 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.1,
+          "seconds": 4.4,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.6,
+          "seconds": 5.1,
           "class": "reached"
         }
       },
@@ -371,13 +362,13 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.2,
+          "seconds": 8.7,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.9,
+          "seconds": 9.9,
           "class": "reached"
         }
       },
@@ -394,14 +385,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-          "seconds": 0.9,
+          "seconds": 15.7,
           "class": "several critical directions"
         },
         "threshold-write": {
           "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 4.5,
-          "class": "oscillation"
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 24.8,
+          "class": "no settled state"
         }
       },
       "reaches": [],
@@ -413,25 +404,22 @@
       "what": "remove '- (th3 - eps)' from dv3/dt",
       "judged": {
         "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 10.0,
+          "class": "reached"
         },
         "threshold-write": {
-          "status": "reached by a write field",
+          "status": "reached",
           "obstruction": "",
-          "seconds": 2.2,
+          "seconds": 11.2,
           "class": "reached"
         }
       },
-      "reaches": [],
-      "changed": {
-        "symmetric-write": [
-          "several critical directions",
-          "no write point"
-        ]
-      },
+      "reaches": [
+        "symmetric-write"
+      ],
+      "changed": {},
       "step": true
     },
     {
@@ -441,13 +429,13 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.4,
+          "seconds": 5.1,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.7,
+          "seconds": 6.2,
           "class": "reached"
         }
       },
@@ -464,13 +452,13 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.2,
+          "seconds": 12.1,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 3.0,
+          "seconds": 13.8,
           "class": "reached"
         }
       },
@@ -482,7 +470,7 @@
     }
   ],
   "rejected": [],
-  "steps": 14,
+  "steps": 13,
   "pairs": [
     {
       "first": [
@@ -497,13 +485,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-          "seconds": 0.8,
+          "seconds": 7.4,
           "class": "several critical directions"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.6,
+          "seconds": 10.8,
           "class": "reached"
         }
       },
@@ -522,14 +510,14 @@
       "judged": {
         "symmetric-write": {
           "status": "obstructed",
-          "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-          "seconds": 17.7,
-          "class": "distant branch"
+          "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the fold reaches the bound gam >= 0 at gam = 0, eps = -0.4622 before its quadratic coefficient vanishes: a c",
+          "seconds": 47.4,
+          "class": "one-sided write"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 12.6,
+          "seconds": 15.9,
           "class": "reached"
         }
       },
@@ -548,14 +536,14 @@
       "judged": {
         "symmetric-write": {
           "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.4,
-          "class": "no write point"
+          "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
+          "seconds": 10.6,
+          "class": "several critical directions"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.3,
+          "seconds": 12.7,
           "class": "reached"
         }
       },
@@ -575,13 +563,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.4,
+          "seconds": 17.8,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.2,
+          "seconds": 17.1,
           "class": "reached"
         }
       },
@@ -601,14 +589,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.4,
+          "seconds": 38.0,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 4.0,
-          "class": "oscillation"
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 52.4,
+          "class": "no settled state"
         }
       },
       "closes": true,
@@ -627,13 +615,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.4,
+          "seconds": 6.3,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 1.8,
+          "seconds": 7.4,
           "class": "reached"
         }
       },
@@ -653,13 +641,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.4,
+          "seconds": 6.1,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 1.9,
+          "seconds": 11.2,
           "class": "reached"
         }
       },
@@ -679,14 +667,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.4,
+          "seconds": 20.1,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 4.0,
-          "class": "oscillation"
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 22.2,
+          "class": "no settled state"
         }
       },
       "closes": true,
@@ -705,13 +693,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.7,
+          "seconds": 5.5,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.0,
+          "seconds": 4.9,
           "class": "reached"
         }
       },
@@ -731,13 +719,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.4,
+          "seconds": 7.1,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.0,
+          "seconds": 8.2,
           "class": "reached"
         }
       },
@@ -757,14 +745,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.4,
+          "seconds": 17.5,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 4.0,
-          "class": "oscillation"
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 23.1,
+          "class": "no settled state"
         }
       },
       "closes": true,
@@ -783,13 +771,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.4,
+          "seconds": 5.6,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 1.8,
+          "seconds": 7.7,
           "class": "reached"
         }
       },
@@ -809,13 +797,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.4,
+          "seconds": 7.4,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.2,
+          "seconds": 6.4,
           "class": "reached"
         }
       },
@@ -835,13 +823,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-          "seconds": 0.8,
+          "seconds": 6.5,
           "class": "several critical directions"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.6,
+          "seconds": 6.8,
           "class": "reached"
         }
       },
@@ -861,320 +849,8 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.4,
+          "seconds": 6.2,
           "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.2,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = eps over [-1, 1]"
-      ],
-      "second": [
-        "control",
-        "control = J over [0.0125, 0.2]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.4,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.3,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = eps over [-1, 1]"
-      ],
-      "second": [
-        "remove",
-        "remove '-gam*v1' from dv1/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 25.5,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 29.1,
-          "class": "oscillation"
-        }
-      },
-      "closes": true,
-      "why": "a combination of known outcomes"
-    },
-    {
-      "first": [
-        "control",
-        "control = eps over [-1, 1]"
-      ],
-      "second": [
-        "remove",
-        "remove '- (th1 - eps)' from dv1/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-          "seconds": 9.7,
-          "class": "distant branch"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 11.5,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = eps over [-1, 1]"
-      ],
-      "second": [
-        "remove",
-        "remove '+ beta*sin(th1)' from dv1/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep",
-          "seconds": 15.7,
-          "class": "one-sided write"
-        },
-        "threshold-write": {
-          "status": "reached",
-          "obstruction": "",
-          "seconds": 8.6,
-          "class": "reached"
-        }
-      },
-      "closes": false,
-      "why": "a reason for stopping that no single change produces (symmetric-write: one-sided write)"
-    },
-    {
-      "first": [
-        "control",
-        "control = eps over [-1, 1]"
-      ],
-      "second": [
-        "remove",
-        "remove '- J*(th2 + th3)' from dv1/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "reached after unfolding",
-          "obstruction": "",
-          "seconds": 11.4,
-          "class": "reached"
-        },
-        "threshold-write": {
-          "status": "reached",
-          "obstruction": "",
-          "seconds": 9.9,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = eps over [-1, 1]"
-      ],
-      "second": [
-        "remove",
-        "remove '-gam*v2' from dv2/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 25.7,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 29.4,
-          "class": "oscillation"
-        }
-      },
-      "closes": true,
-      "why": "a combination of known outcomes"
-    },
-    {
-      "first": [
-        "control",
-        "control = eps over [-1, 1]"
-      ],
-      "second": [
-        "remove",
-        "remove '- (th2 - eps)' from dv2/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-          "seconds": 9.6,
-          "class": "distant branch"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 11.3,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = eps over [-1, 1]"
-      ],
-      "second": [
-        "remove",
-        "remove '+ beta*sin(th2)' from dv2/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "reached after unfolding",
-          "obstruction": "",
-          "seconds": 9.4,
-          "class": "reached"
-        },
-        "threshold-write": {
-          "status": "reached",
-          "obstruction": "",
-          "seconds": 8.0,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = eps over [-1, 1]"
-      ],
-      "second": [
-        "remove",
-        "remove '- J*(th1 + th3)' from dv2/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "reached after unfolding",
-          "obstruction": "",
-          "seconds": 11.4,
-          "class": "reached"
-        },
-        "threshold-write": {
-          "status": "reached",
-          "obstruction": "",
-          "seconds": 9.9,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = eps over [-1, 1]"
-      ],
-      "second": [
-        "remove",
-        "remove '-gam*v3' from dv3/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 23.9,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 29.6,
-          "class": "oscillation"
-        }
-      },
-      "closes": true,
-      "why": "a combination of known outcomes"
-    },
-    {
-      "first": [
-        "control",
-        "control = eps over [-1, 1]"
-      ],
-      "second": [
-        "remove",
-        "remove '- (th3 - eps)' from dv3/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-          "seconds": 9.8,
-          "class": "distant branch"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 9.9,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = eps over [-1, 1]"
-      ],
-      "second": [
-        "remove",
-        "remove '+ beta*sin(th3)' from dv3/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-          "seconds": 6.0,
-          "class": "distant branch"
         },
         "threshold-write": {
           "status": "reached by a write field",
@@ -1192,6 +868,318 @@
         "control = eps over [-1, 1]"
       ],
       "second": [
+        "control",
+        "control = J over [0.0125, 0.2]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
+          "seconds": 6.6,
+          "class": "several critical directions"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 8.3,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "control",
+        "control = eps over [-1, 1]"
+      ],
+      "second": [
+        "remove",
+        "remove '-gam*v1' from dv1/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 20.8,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 19.7,
+          "class": "no settled state"
+        }
+      },
+      "closes": true,
+      "why": "a combination of known outcomes"
+    },
+    {
+      "first": [
+        "control",
+        "control = eps over [-1, 1]"
+      ],
+      "second": [
+        "remove",
+        "remove '- (th1 - eps)' from dv1/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 13.0,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 9.7,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "control",
+        "control = eps over [-1, 1]"
+      ],
+      "second": [
+        "remove",
+        "remove '+ beta*sin(th1)' from dv1/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 7.5,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 9.6,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "control",
+        "control = eps over [-1, 1]"
+      ],
+      "second": [
+        "remove",
+        "remove '- J*(th2 + th3)' from dv1/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 11.2,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 9.8,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "control",
+        "control = eps over [-1, 1]"
+      ],
+      "second": [
+        "remove",
+        "remove '-gam*v2' from dv2/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 15.8,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 24.8,
+          "class": "no settled state"
+        }
+      },
+      "closes": true,
+      "why": "a combination of known outcomes"
+    },
+    {
+      "first": [
+        "control",
+        "control = eps over [-1, 1]"
+      ],
+      "second": [
+        "remove",
+        "remove '- (th2 - eps)' from dv2/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 10.4,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 9.5,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "control",
+        "control = eps over [-1, 1]"
+      ],
+      "second": [
+        "remove",
+        "remove '+ beta*sin(th2)' from dv2/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 6.9,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 6.2,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "control",
+        "control = eps over [-1, 1]"
+      ],
+      "second": [
+        "remove",
+        "remove '- J*(th1 + th3)' from dv2/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 11.0,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 9.5,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "control",
+        "control = eps over [-1, 1]"
+      ],
+      "second": [
+        "remove",
+        "remove '-gam*v3' from dv3/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 14.7,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 24.0,
+          "class": "no settled state"
+        }
+      },
+      "closes": true,
+      "why": "a combination of known outcomes"
+    },
+    {
+      "first": [
+        "control",
+        "control = eps over [-1, 1]"
+      ],
+      "second": [
+        "remove",
+        "remove '- (th3 - eps)' from dv3/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 10.4,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 10.9,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "control",
+        "control = eps over [-1, 1]"
+      ],
+      "second": [
+        "remove",
+        "remove '+ beta*sin(th3)' from dv3/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 7.6,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 7.2,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "control",
+        "control = eps over [-1, 1]"
+      ],
+      "second": [
         "remove",
         "remove '- J*(th1 + th2)' from dv3/dt"
       ],
@@ -1199,351 +1187,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 9.2,
+          "seconds": 11.1,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 7.9,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = J over [0.0125, 0.2]"
-      ],
-      "second": [
-        "control",
-        "control = beta over [0.375, 6]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-          "seconds": 0.6,
-          "class": "several critical directions"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.1,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = J over [0.0125, 0.2]"
-      ],
-      "second": [
-        "control",
-        "control = gam over [0.125, 2]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 1.8,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = J over [0.0125, 0.2]"
-      ],
-      "second": [
-        "control",
-        "control = eps over [-1, 1]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-          "seconds": 14.6,
-          "class": "distant branch"
-        },
-        "threshold-write": {
-          "status": "reached",
-          "obstruction": "",
-          "seconds": 12.4,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = J over [0.0125, 0.2]"
-      ],
-      "second": [
-        "remove",
-        "remove '-gam*v1' from dv1/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.4,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 4.1,
-          "class": "oscillation"
-        }
-      },
-      "closes": true,
-      "why": "a combination of known outcomes"
-    },
-    {
-      "first": [
-        "control",
-        "control = J over [0.0125, 0.2]"
-      ],
-      "second": [
-        "remove",
-        "remove '+ beta*sin(th1)' from dv1/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.6,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.0,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = J over [0.0125, 0.2]"
-      ],
-      "second": [
-        "remove",
-        "remove '- J*(th2 + th3)' from dv1/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.6,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.2,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = J over [0.0125, 0.2]"
-      ],
-      "second": [
-        "remove",
-        "remove '-gam*v2' from dv2/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.4,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 4.1,
-          "class": "oscillation"
-        }
-      },
-      "closes": true,
-      "why": "a combination of known outcomes"
-    },
-    {
-      "first": [
-        "control",
-        "control = J over [0.0125, 0.2]"
-      ],
-      "second": [
-        "remove",
-        "remove '+ beta*sin(th2)' from dv2/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.9,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.3,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = J over [0.0125, 0.2]"
-      ],
-      "second": [
-        "remove",
-        "remove '- J*(th1 + th3)' from dv2/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.7,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.3,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = J over [0.0125, 0.2]"
-      ],
-      "second": [
-        "remove",
-        "remove '-gam*v3' from dv3/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.4,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 4.1,
-          "class": "oscillation"
-        }
-      },
-      "closes": true,
-      "why": "a combination of known outcomes"
-    },
-    {
-      "first": [
-        "control",
-        "control = J over [0.0125, 0.2]"
-      ],
-      "second": [
-        "remove",
-        "remove '- (th3 - eps)' from dv3/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.4,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.2,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = J over [0.0125, 0.2]"
-      ],
-      "second": [
-        "remove",
-        "remove '+ beta*sin(th3)' from dv3/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.7,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.1,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = J over [0.0125, 0.2]"
-      ],
-      "second": [
-        "remove",
-        "remove '- J*(th1 + th2)' from dv3/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.5,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.4,
+          "seconds": 9.4,
           "class": "reached"
         }
       },
@@ -1563,13 +1213,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.4,
+          "seconds": 4.7,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.2,
+          "seconds": 5.8,
           "class": "reached"
         }
       },
@@ -1588,1137 +1238,1137 @@
       "judged": {
         "symmetric-write": {
           "status": "obstructed",
-          "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-          "seconds": 17.3,
-          "class": "distant branch"
-        },
-        "threshold-write": {
-          "status": "reached",
-          "obstruction": "",
-          "seconds": 12.0,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta above: [2.5, 22.5]"
-      ],
-      "second": [
-        "control",
-        "control = J over [0.0125, 0.2]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.4,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.0,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta above: [2.5, 22.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '-gam*v1' from dv1/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 3.9,
-          "class": "oscillation"
-        }
-      },
-      "closes": true,
-      "why": "a combination of known outcomes"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta above: [2.5, 22.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '- (th1 - eps)' from dv1/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 1.8,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta above: [2.5, 22.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '+ beta*sin(th1)' from dv1/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 1.6,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta above: [2.5, 22.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '- J*(th2 + th3)' from dv1/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.0,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta above: [2.5, 22.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '-gam*v2' from dv2/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 3.4,
-          "class": "oscillation"
-        }
-      },
-      "closes": true,
-      "why": "a combination of known outcomes"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta above: [2.5, 22.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '- (th2 - eps)' from dv2/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 1.8,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta above: [2.5, 22.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '+ beta*sin(th2)' from dv2/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 1.5,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta above: [2.5, 22.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '- J*(th1 + th3)' from dv2/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 1.7,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta above: [2.5, 22.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '-gam*v3' from dv3/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 3.3,
-          "class": "oscillation"
-        }
-      },
-      "closes": true,
-      "why": "a combination of known outcomes"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta above: [2.5, 22.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '- (th3 - eps)' from dv3/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 1.8,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta above: [2.5, 22.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '+ beta*sin(th3)' from dv3/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 1.4,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta above: [2.5, 22.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '- J*(th1 + th2)' from dv3/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.1,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta below: [-19.5, 0.5]"
-      ],
-      "second": [
-        "control",
-        "control = gam over [0.125, 2]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.4,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.2,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta below: [-19.5, 0.5]"
-      ],
-      "second": [
-        "control",
-        "control = eps over [-1, 1]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-          "seconds": 18.0,
-          "class": "distant branch"
-        },
-        "threshold-write": {
-          "status": "reached",
-          "obstruction": "",
-          "seconds": 12.7,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta below: [-19.5, 0.5]"
-      ],
-      "second": [
-        "control",
-        "control = J over [0.0125, 0.2]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.4,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.3,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta below: [-19.5, 0.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '-gam*v1' from dv1/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.5,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 4.2,
-          "class": "oscillation"
-        }
-      },
-      "closes": true,
-      "why": "a combination of known outcomes"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta below: [-19.5, 0.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '- (th1 - eps)' from dv1/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-          "seconds": 0.8,
-          "class": "distant branch"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.4,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta below: [-19.5, 0.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '+ beta*sin(th1)' from dv1/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.5,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 1.9,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta below: [-19.5, 0.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '- J*(th2 + th3)' from dv1/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.5,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.1,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta below: [-19.5, 0.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '-gam*v2' from dv2/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.5,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 4.2,
-          "class": "oscillation"
-        }
-      },
-      "closes": true,
-      "why": "a combination of known outcomes"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta below: [-19.5, 0.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '- (th2 - eps)' from dv2/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-          "seconds": 0.8,
-          "class": "distant branch"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.5,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta below: [-19.5, 0.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '+ beta*sin(th2)' from dv2/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.5,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 1.9,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta below: [-19.5, 0.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '- J*(th1 + th3)' from dv2/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.5,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.2,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta below: [-19.5, 0.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '-gam*v3' from dv3/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.5,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 4.2,
-          "class": "oscillation"
-        }
-      },
-      "closes": true,
-      "why": "a combination of known outcomes"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta below: [-19.5, 0.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '- (th3 - eps)' from dv3/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-          "seconds": 0.8,
-          "class": "distant branch"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.5,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta below: [-19.5, 0.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '+ beta*sin(th3)' from dv3/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.5,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 1.9,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of beta below: [-19.5, 0.5]"
-      ],
-      "second": [
-        "remove",
-        "remove '- J*(th1 + th2)' from dv3/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.5,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.4,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "remove",
-        "remove '- (th1 - eps)' from dv1/dt"
-      ],
-      "second": [
-        "control",
-        "control = eps over [-1, 1]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-          "seconds": 9.6,
-          "class": "distant branch"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 11.3,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "remove",
-        "remove '- (th1 - eps)' from dv1/dt"
-      ],
-      "second": [
-        "range",
-        "range of beta wider: [-19.5, 22.5]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-          "seconds": 0.7,
-          "class": "distant branch"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.4,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "remove",
-        "remove '- (th1 - eps)' from dv1/dt"
-      ],
-      "second": [
-        "range",
-        "range of beta above: [2.5, 22.5]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.0,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "remove",
-        "remove '- (th1 - eps)' from dv1/dt"
-      ],
-      "second": [
-        "range",
-        "range of beta below: [-19.5, 0.5]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
-          "seconds": 0.8,
-          "class": "distant branch"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.5,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "remove",
-        "remove '- (th1 - eps)' from dv1/dt"
-      ],
-      "second": [
-        "remove",
-        "remove '+ beta*sin(th1)' from dv1/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.4,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 3.9,
-          "class": "oscillation"
-        }
-      },
-      "closes": true,
-      "why": "a combination of known outcomes"
-    },
-    {
-      "first": [
-        "remove",
-        "remove '- (th1 - eps)' from dv1/dt"
-      ],
-      "second": [
-        "remove",
-        "remove '- J*(th2 + th3)' from dv1/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 5.5,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "remove",
-        "remove '- (th1 - eps)' from dv1/dt"
-      ],
-      "second": [
-        "remove",
-        "remove '-gam*v2' from dv2/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 3.9,
-          "class": "oscillation"
-        }
-      },
-      "closes": true,
-      "why": "a combination of known outcomes"
-    },
-    {
-      "first": [
-        "remove",
-        "remove '- (th1 - eps)' from dv1/dt"
-      ],
-      "second": [
-        "remove",
-        "remove '+ beta*sin(th2)' from dv2/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.0,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "remove",
-        "remove '- (th1 - eps)' from dv1/dt"
-      ],
-      "second": [
-        "remove",
-        "remove '- J*(th1 + th3)' from dv2/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.0,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "remove",
-        "remove '- (th1 - eps)' from dv1/dt"
-      ],
-      "second": [
-        "remove",
-        "remove '-gam*v3' from dv3/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 3.9,
-          "class": "oscillation"
-        }
-      },
-      "closes": true,
-      "why": "a combination of known outcomes"
-    },
-    {
-      "first": [
-        "remove",
-        "remove '- (th1 - eps)' from dv1/dt"
-      ],
-      "second": [
-        "remove",
-        "remove '- (th3 - eps)' from dv3/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.2,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "remove",
-        "remove '- (th1 - eps)' from dv1/dt"
-      ],
-      "second": [
-        "remove",
-        "remove '+ beta*sin(th3)' from dv3/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.0,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "remove",
-        "remove '- (th1 - eps)' from dv1/dt"
-      ],
-      "second": [
-        "remove",
-        "remove '- J*(th1 + th2)' from dv3/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.1,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "remove",
-        "remove '+ beta*sin(th1)' from dv1/dt"
-      ],
-      "second": [
-        "control",
-        "control = gam over [0.125, 2]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.4,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 1.8,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "remove",
-        "remove '+ beta*sin(th1)' from dv1/dt"
-      ],
-      "second": [
-        "control",
-        "control = eps over [-1, 1]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep",
-          "seconds": 15.9,
+          "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the fold reaches the bound gam >= 0 at gam = 0, eps = -0.4622 before its quadratic coefficient vanishes: a c",
+          "seconds": 32.0,
           "class": "one-sided write"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 8.6,
+          "seconds": 9.5,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta above: [2.5, 22.5]"
+      ],
+      "second": [
+        "control",
+        "control = J over [0.0125, 0.2]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
+          "seconds": 9.6,
+          "class": "several critical directions"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 7.5,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta above: [2.5, 22.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '-gam*v1' from dv1/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 11.8,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 19.9,
+          "class": "no settled state"
+        }
+      },
+      "closes": true,
+      "why": "a combination of known outcomes"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta above: [2.5, 22.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '- (th1 - eps)' from dv1/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 4.7,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 5.7,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta above: [2.5, 22.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '+ beta*sin(th1)' from dv1/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 5.5,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 4.9,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta above: [2.5, 22.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '- J*(th2 + th3)' from dv1/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 5.0,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 6.0,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta above: [2.5, 22.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '-gam*v2' from dv2/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 11.9,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 18.1,
+          "class": "no settled state"
+        }
+      },
+      "closes": true,
+      "why": "a combination of known outcomes"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta above: [2.5, 22.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '- (th2 - eps)' from dv2/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 4.7,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 5.8,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta above: [2.5, 22.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '+ beta*sin(th2)' from dv2/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 6.3,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 4.7,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta above: [2.5, 22.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '- J*(th1 + th3)' from dv2/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 7.3,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 7.0,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta above: [2.5, 22.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '-gam*v3' from dv3/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 17.2,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 17.7,
+          "class": "no settled state"
+        }
+      },
+      "closes": true,
+      "why": "a combination of known outcomes"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta above: [2.5, 22.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '- (th3 - eps)' from dv3/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 7.2,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 5.9,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta above: [2.5, 22.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '+ beta*sin(th3)' from dv3/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 4.0,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 6.2,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta above: [2.5, 22.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '- J*(th1 + th2)' from dv3/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 5.2,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 6.2,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta below: [-19.5, 0.5]"
+      ],
+      "second": [
+        "control",
+        "control = gam over [0.125, 2]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 4.7,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 5.9,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta below: [-19.5, 0.5]"
+      ],
+      "second": [
+        "control",
+        "control = eps over [-1, 1]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the fold reaches the bound gam >= 0 at gam = 0, eps = -0.4622 before its quadratic coefficient vanishes: a c",
+          "seconds": 32.4,
+          "class": "one-sided write"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 9.7,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta below: [-19.5, 0.5]"
+      ],
+      "second": [
+        "control",
+        "control = J over [0.0125, 0.2]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
+          "seconds": 6.4,
+          "class": "several critical directions"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 7.5,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta below: [-19.5, 0.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '-gam*v1' from dv1/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 0.4,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 5.9,
+          "class": "no settled state"
+        }
+      },
+      "closes": true,
+      "why": "a combination of known outcomes"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta below: [-19.5, 0.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '- (th1 - eps)' from dv1/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
+          "seconds": 11.1,
+          "class": "distant branch"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 1.5,
           "class": "reached"
         }
       },
       "closes": false,
-      "why": "a reason for stopping that no single change produces (symmetric-write: one-sided write)"
+      "why": "a reason for stopping that no single change produces (symmetric-write: distant branch)"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta below: [-19.5, 0.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '+ beta*sin(th1)' from dv1/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 0.4,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 1.2,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta below: [-19.5, 0.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '- J*(th2 + th3)' from dv1/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 0.4,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 1.3,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta below: [-19.5, 0.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '-gam*v2' from dv2/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 0.5,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 9.6,
+          "class": "no settled state"
+        }
+      },
+      "closes": true,
+      "why": "a combination of known outcomes"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta below: [-19.5, 0.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '- (th2 - eps)' from dv2/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
+          "seconds": 7.0,
+          "class": "distant branch"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 1.0,
+          "class": "reached"
+        }
+      },
+      "closes": false,
+      "why": "a reason for stopping that no single change produces (symmetric-write: distant branch)"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta below: [-19.5, 0.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '+ beta*sin(th2)' from dv2/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 0.4,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 1.9,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta below: [-19.5, 0.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '- J*(th1 + th3)' from dv2/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 0.4,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 1.4,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta below: [-19.5, 0.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '-gam*v3' from dv3/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 0.4,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 9.5,
+          "class": "no settled state"
+        }
+      },
+      "closes": true,
+      "why": "a combination of known outcomes"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta below: [-19.5, 0.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '- (th3 - eps)' from dv3/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
+          "seconds": 4.7,
+          "class": "distant branch"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 1.0,
+          "class": "reached"
+        }
+      },
+      "closes": false,
+      "why": "a reason for stopping that no single change produces (symmetric-write: distant branch)"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta below: [-19.5, 0.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '+ beta*sin(th3)' from dv3/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 0.6,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 2.0,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of beta below: [-19.5, 0.5]"
+      ],
+      "second": [
+        "remove",
+        "remove '- J*(th1 + th2)' from dv3/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 0.6,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 2.5,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th1 - eps)' from dv1/dt"
+      ],
+      "second": [
+        "control",
+        "control = eps over [-1, 1]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 12.3,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 16.0,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th1 - eps)' from dv1/dt"
+      ],
+      "second": [
+        "range",
+        "range of beta wider: [-19.5, 22.5]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 20.0,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 9.4,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th1 - eps)' from dv1/dt"
+      ],
+      "second": [
+        "range",
+        "range of beta above: [2.5, 22.5]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 7.2,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 6.5,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th1 - eps)' from dv1/dt"
+      ],
+      "second": [
+        "range",
+        "range of beta below: [-19.5, 0.5]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
+          "seconds": 12.4,
+          "class": "distant branch"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 1.7,
+          "class": "reached"
+        }
+      },
+      "closes": false,
+      "why": "a reason for stopping that no single change produces (symmetric-write: distant branch)"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th1 - eps)' from dv1/dt"
+      ],
+      "second": [
+        "remove",
+        "remove '+ beta*sin(th1)' from dv1/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 20.8,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 75.7,
+          "class": "no settled state"
+        }
+      },
+      "closes": true,
+      "why": "a combination of known outcomes"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th1 - eps)' from dv1/dt"
+      ],
+      "second": [
+        "remove",
+        "remove '- J*(th2 + th3)' from dv1/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 7.1,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 6.2,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th1 - eps)' from dv1/dt"
+      ],
+      "second": [
+        "remove",
+        "remove '-gam*v2' from dv2/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 18.5,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 23.5,
+          "class": "no settled state"
+        }
+      },
+      "closes": true,
+      "why": "a combination of known outcomes"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th1 - eps)' from dv1/dt"
+      ],
+      "second": [
+        "remove",
+        "remove '+ beta*sin(th2)' from dv2/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 4.5,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 3.7,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th1 - eps)' from dv1/dt"
+      ],
+      "second": [
+        "remove",
+        "remove '- J*(th1 + th3)' from dv2/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 6.7,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 6.1,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th1 - eps)' from dv1/dt"
+      ],
+      "second": [
+        "remove",
+        "remove '-gam*v3' from dv3/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 15.0,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 22.2,
+          "class": "no settled state"
+        }
+      },
+      "closes": true,
+      "why": "a combination of known outcomes"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th1 - eps)' from dv1/dt"
+      ],
+      "second": [
+        "remove",
+        "remove '- (th3 - eps)' from dv3/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 5.6,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 5.2,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th1 - eps)' from dv1/dt"
+      ],
+      "second": [
+        "remove",
+        "remove '+ beta*sin(th3)' from dv3/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 4.2,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 3.6,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th1 - eps)' from dv1/dt"
+      ],
+      "second": [
+        "remove",
+        "remove '- J*(th1 + th2)' from dv3/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 6.8,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 6.3,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '+ beta*sin(th1)' from dv1/dt"
+      ],
+      "second": [
+        "control",
+        "control = gam over [0.125, 2]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 3.6,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 4.4,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '+ beta*sin(th1)' from dv1/dt"
+      ],
+      "second": [
+        "control",
+        "control = eps over [-1, 1]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 7.2,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 6.5,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
     },
     {
       "first": [
@@ -2733,13 +2383,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.5,
+          "seconds": 3.5,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 1.9,
+          "seconds": 4.3,
           "class": "reached"
         }
       },
@@ -2759,13 +2409,13 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 0.7,
+          "seconds": 3.3,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.1,
+          "seconds": 3.8,
           "class": "reached"
         }
       },
@@ -2785,13 +2435,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.3,
+          "seconds": 4.1,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 1.7,
+          "seconds": 4.8,
           "class": "reached"
         }
       },
@@ -2811,13 +2461,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.5,
+          "seconds": 0.4,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 1.9,
+          "seconds": 1.2,
           "class": "reached"
         }
       },
@@ -2837,14 +2487,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "degenerate critical mode: 3 directions become critical together at the write point; the critical eigenspace is 3-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-          "seconds": 1.1,
+          "seconds": 29.4,
           "class": "several critical directions"
         },
         "threshold-write": {
           "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 4.6,
-          "class": "oscillation"
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 39.7,
+          "class": "no settled state"
         }
       },
       "closes": true,
@@ -2863,14 +2513,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.4,
+          "seconds": 11.1,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 3.9,
-          "class": "oscillation"
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 67.0,
+          "class": "no settled state"
         }
       },
       "closes": true,
@@ -2889,13 +2539,13 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.4,
+          "seconds": 3.6,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.7,
+          "seconds": 6.0,
           "class": "reached"
         }
       },
@@ -2915,14 +2565,14 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 2.1,
+          "seconds": 14.5,
           "class": "reached"
         },
         "threshold-write": {
           "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 5.6,
-          "class": "oscillation"
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 18.3,
+          "class": "no settled state"
         }
       },
       "closes": true,
@@ -2939,15 +2589,15 @@
       ],
       "judged": {
         "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 5.4,
+          "class": "reached"
         },
         "threshold-write": {
-          "status": "reached by a write field",
+          "status": "reached",
           "obstruction": "",
-          "seconds": 2.1,
+          "seconds": 6.1,
           "class": "reached"
         }
       },
@@ -2967,13 +2617,13 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.1,
+          "seconds": 2.6,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.6,
+          "seconds": 3.0,
           "class": "reached"
         }
       },
@@ -2993,13 +2643,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 3.4,
+          "seconds": 5.0,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 2.4,
+          "seconds": 4.1,
           "class": "reached"
         }
       },
@@ -3019,14 +2669,14 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 2.1,
+          "seconds": 10.4,
           "class": "reached"
         },
         "threshold-write": {
           "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 5.6,
-          "class": "oscillation"
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 15.8,
+          "class": "no settled state"
         }
       },
       "closes": true,
@@ -3043,15 +2693,15 @@
       ],
       "judged": {
         "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 4.4,
+          "class": "reached"
         },
         "threshold-write": {
-          "status": "reached by a write field",
+          "status": "reached",
           "obstruction": "",
-          "seconds": 2.1,
+          "seconds": 3.6,
           "class": "reached"
         }
       },
@@ -3071,13 +2721,13 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.1,
+          "seconds": 2.3,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.8,
+          "seconds": 3.1,
           "class": "reached"
         }
       },
@@ -3097,13 +2747,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 3.4,
+          "seconds": 4.9,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 2.4,
+          "seconds": 4.1,
           "class": "reached"
         }
       },
@@ -3123,13 +2773,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.4,
+          "seconds": 5.6,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.0,
+          "seconds": 6.5,
           "class": "reached"
         }
       },
@@ -3149,13 +2799,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 11.4,
+          "seconds": 10.7,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 10.0,
+          "seconds": 9.3,
           "class": "reached"
         }
       },
@@ -3174,19 +2824,19 @@
       "judged": {
         "symmetric-write": {
           "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.6,
-          "class": "no write point"
+          "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
+          "seconds": 8.0,
+          "class": "distant branch"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.2,
+          "seconds": 8.7,
           "class": "reached"
         }
       },
-      "closes": true,
-      "why": "equals a known outcome"
+      "closes": false,
+      "why": "a reason for stopping that no single change produces (symmetric-write: distant branch)"
     },
     {
       "first": [
@@ -3201,13 +2851,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-          "seconds": 0.5,
+          "seconds": 4.7,
           "class": "several critical directions"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.1,
+          "seconds": 5.7,
           "class": "reached"
         }
       },
@@ -3227,13 +2877,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.3,
+          "seconds": 4.9,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.0,
+          "seconds": 5.8,
           "class": "reached"
         }
       },
@@ -3253,13 +2903,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.5,
+          "seconds": 0.3,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.2,
+          "seconds": 1.3,
           "class": "reached"
         }
       },
@@ -3277,20 +2927,20 @@
       ],
       "judged": {
         "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "a complex pair crosses: the state oscillates (Hopf), a phase memory rather than a write",
-          "seconds": 1.1,
-          "class": "oscillation"
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 9.9,
+          "class": "reached"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 4.7,
+          "seconds": 11.3,
           "class": "oscillation"
         }
       },
       "closes": false,
-      "why": "a reason for stopping that no single change produces (symmetric-write: oscillation)"
+      "why": "a reason for stopping that no single change produces (threshold-write: oscillation)"
     },
     {
       "first": [
@@ -3303,15 +2953,15 @@
       ],
       "judged": {
         "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 7.0,
+          "class": "reached"
         },
         "threshold-write": {
-          "status": "reached by a write field",
+          "status": "reached",
           "obstruction": "",
-          "seconds": 5.5,
+          "seconds": 6.1,
           "class": "reached"
         }
       },
@@ -3331,13 +2981,13 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.4,
+          "seconds": 2.8,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.7,
+          "seconds": 3.4,
           "class": "reached"
         }
       },
@@ -3357,14 +3007,14 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.5,
+          "seconds": 14.7,
           "class": "reached"
         },
         "threshold-write": {
           "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 5.1,
-          "class": "oscillation"
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 21.7,
+          "class": "no settled state"
         }
       },
       "closes": true,
@@ -3381,15 +3031,15 @@
       ],
       "judged": {
         "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 6.0,
+          "class": "reached"
         },
         "threshold-write": {
-          "status": "reached by a write field",
+          "status": "reached",
           "obstruction": "",
-          "seconds": 1.9,
+          "seconds": 5.7,
           "class": "reached"
         }
       },
@@ -3407,15 +3057,15 @@
       ],
       "judged": {
         "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-          "seconds": 4.0,
-          "class": "several critical directions"
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 4.8,
+          "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.5,
+          "seconds": 3.9,
           "class": "reached"
         }
       },
@@ -3433,15 +3083,15 @@
       ],
       "judged": {
         "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "degenerate critical mode: 3 directions become critical together at the write point; the critical eigenspace is 3-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-          "seconds": 0.7,
-          "class": "several critical directions"
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 5.7,
+          "class": "reached"
         },
         "threshold-write": {
-          "status": "reached by a write field",
+          "status": "reached",
           "obstruction": "",
-          "seconds": 2.3,
+          "seconds": 4.9,
           "class": "reached"
         }
       },
@@ -3461,14 +3111,14 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.5,
+          "seconds": 13.4,
           "class": "reached"
         },
         "threshold-write": {
           "status": "obstructed",
-          "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-          "seconds": 5.1,
-          "class": "oscillation"
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 21.5,
+          "class": "no settled state"
         }
       },
       "closes": true,
@@ -3485,15 +3135,15 @@
       ],
       "judged": {
         "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.3,
-          "class": "no write point"
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 6.1,
+          "class": "reached"
         },
         "threshold-write": {
-          "status": "reached by a write field",
+          "status": "reached",
           "obstruction": "",
-          "seconds": 2.1,
+          "seconds": 5.6,
           "class": "reached"
         }
       },
@@ -3513,13 +3163,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 2.6,
+          "seconds": 4.6,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.5,
+          "seconds": 3.9,
           "class": "reached"
         }
       },
@@ -3537,15 +3187,327 @@
       ],
       "judged": {
         "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 6.3,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 5.6,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th2 - eps)' from dv2/dt"
+      ],
+      "second": [
+        "control",
+        "control = eps over [-1, 1]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 9.9,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 9.1,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th2 - eps)' from dv2/dt"
+      ],
+      "second": [
+        "range",
+        "range of beta wider: [-19.5, 22.5]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 9.8,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 5.3,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th2 - eps)' from dv2/dt"
+      ],
+      "second": [
+        "range",
+        "range of beta above: [2.5, 22.5]"
+      ],
+      "judged": {
+        "symmetric-write": {
           "status": "obstructed",
-          "obstruction": "degenerate critical mode: 3 directions become critical together at the write point; the critical eigenspace is 3-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-          "seconds": 0.8,
-          "class": "several critical directions"
+          "obstruction": "no write point along the control",
+          "seconds": 4.6,
+          "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.3,
+          "seconds": 5.5,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th2 - eps)' from dv2/dt"
+      ],
+      "second": [
+        "range",
+        "range of beta below: [-19.5, 0.5]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "positive cubic term: the write is symmetric but jumps to a distant branch (subcritical)",
+          "seconds": 6.0,
+          "class": "distant branch"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 0.9,
+          "class": "reached"
+        }
+      },
+      "closes": false,
+      "why": "a reason for stopping that no single change produces (symmetric-write: distant branch)"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th2 - eps)' from dv2/dt"
+      ],
+      "second": [
+        "remove",
+        "remove '-gam*v1' from dv1/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 23.8,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 31.5,
+          "class": "no settled state"
+        }
+      },
+      "closes": true,
+      "why": "a combination of known outcomes"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th2 - eps)' from dv2/dt"
+      ],
+      "second": [
+        "remove",
+        "remove '+ beta*sin(th1)' from dv1/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 4.3,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 3.4,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th2 - eps)' from dv2/dt"
+      ],
+      "second": [
+        "remove",
+        "remove '- J*(th2 + th3)' from dv1/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 5.9,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 5.6,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th2 - eps)' from dv2/dt"
+      ],
+      "second": [
+        "remove",
+        "remove '+ beta*sin(th2)' from dv2/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 11.0,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 73.3,
+          "class": "no settled state"
+        }
+      },
+      "closes": true,
+      "why": "a combination of known outcomes"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th2 - eps)' from dv2/dt"
+      ],
+      "second": [
+        "remove",
+        "remove '- J*(th1 + th3)' from dv2/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 6.7,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 5.9,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th2 - eps)' from dv2/dt"
+      ],
+      "second": [
+        "remove",
+        "remove '-gam*v3' from dv3/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 15.5,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 22.8,
+          "class": "no settled state"
+        }
+      },
+      "closes": true,
+      "why": "a combination of known outcomes"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th2 - eps)' from dv2/dt"
+      ],
+      "second": [
+        "remove",
+        "remove '+ beta*sin(th3)' from dv3/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 4.0,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 3.4,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (th2 - eps)' from dv2/dt"
+      ],
+      "second": [
+        "remove",
+        "remove '- J*(th1 + th2)' from dv3/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 6.1,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 6.0,
           "class": "reached"
         }
       },
@@ -3553,5 +3515,5 @@
       "why": "equals a known outcome"
     }
   ],
-  "open": 3
+  "open": 7
 }

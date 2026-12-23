@@ -5,11 +5,11 @@
   "source": "Lee & Sadeghpour, PRL 111, 234101 (2013); Walter, Nunnenkamp & Bruder, PRL 112, 094102 (2014)",
   "kind": "authored quantum carrier (mean field + vacuum noise of the loss channel, truncated Wigner)"
  },
- "implementation_sha256": "00d68f6dff22a268cabe8185136bb790581c97d7193c6d4b12d052061e111e6d",
+ "implementation_sha256": "ec13c4ab2dde04beb0ef3da75dbaad318b217bd8f0e67c751f95df4ddf83dc13",
  "versions": {
   "python": "3.11.3",
-  "numpy": "1.26.0",
-  "scipy": "1.14.1"
+  "numpy": "1.26.4",
+  "scipy": "1.15.2"
  },
  "derivations": {
   "symmetric-write": {
@@ -42,11 +42,11 @@
   }
  },
  "seconds": {
-  "symmetric-write": 11.2,
-  "threshold-write": 29.1,
-  "phase-locking": 156.4,
-  "completion": 1.9,
-  "changes": 278.9
+  "symmetric-write": 1.3,
+  "threshold-write": 6.3,
+  "phase-locking": 33.5,
+  "completion": 0.8,
+  "changes": 162.2
  },
  "completion": {
   "write_points": []
@@ -57,13 +57,13 @@
    "symmetric-write": {
     "status": "obstructed",
     "obstruction": "no write point along the control",
-    "seconds": 1.3,
+    "seconds": 0.7,
     "class": "no write point"
    },
    "threshold-write": {
     "status": "obstructed",
     "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-    "seconds": 18.3,
+    "seconds": 3.6,
     "class": "oscillation"
    }
   },
@@ -75,13 +75,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.8,
+      "seconds": 0.6,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 7.9,
+      "seconds": 4.0,
       "class": "oscillation"
      }
     },
@@ -96,13 +96,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 2.2,
+      "seconds": 1.0,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 10.9,
+      "seconds": 5.4,
       "class": "oscillation"
      }
     },
@@ -117,13 +117,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.3,
+      "seconds": 0.5,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 8.4,
+      "seconds": 4.6,
       "class": "oscillation"
      }
     },
@@ -138,13 +138,13 @@
      "symmetric-write": {
       "status": "reached after unfolding",
       "obstruction": "",
-      "seconds": 14.4,
+      "seconds": 8.5,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 11.9,
+      "seconds": 6.9,
       "class": "reached"
      }
     },
@@ -162,13 +162,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 11.2,
+      "seconds": 5.6,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 20.8,
+      "seconds": 8.0,
       "class": "oscillation"
      }
     },
@@ -183,13 +183,13 @@
      "symmetric-write": {
       "status": "reached after unfolding",
       "obstruction": "",
-      "seconds": 10.0,
+      "seconds": 6.5,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 8.4,
+      "seconds": 7.0,
       "class": "reached"
      }
     },
@@ -207,13 +207,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 1.6,
+      "seconds": 3.9,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 2.3,
+      "seconds": 4.4,
       "class": "reached"
      }
     },
@@ -229,21 +229,26 @@
     "judged": {
      "symmetric-write": {
       "status": "obstructed",
-      "obstruction": "no write point along the control",
-      "seconds": 0.4,
-      "class": "no write point"
+      "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the fold reaches the bound F >= 0 at g2 = 0.2, F = 1.265e-06 before its quadratic coefficient vanishes: a cu",
+      "seconds": 17.8,
+      "class": "one-sided write"
      },
      "threshold-write": {
-      "status": "reached by a write field",
+      "status": "reached",
       "obstruction": "",
-      "seconds": 5.1,
+      "seconds": 5.7,
       "class": "reached"
      }
     },
     "reaches": [
      "threshold-write"
     ],
-    "changed": {},
+    "changed": {
+     "symmetric-write": [
+      "no write point",
+      "one-sided write"
+     ]
+    },
     "step": true
    },
    {
@@ -253,13 +258,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 2.4,
+      "seconds": 4.4,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 2.4,
+      "seconds": 6.0,
       "class": "reached"
      }
     },
@@ -275,22 +280,24 @@
     "judged": {
      "symmetric-write": {
       "status": "obstructed",
-      "obstruction": "no write point along the control",
-      "seconds": 0.7,
-      "class": "no write point"
+      "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the cusp Delta = 8.204e-12, F = -8.043e-12 lies beyond the bound F >= 0; the cusp g1 = -2.548e-07, F = -7.84",
+      "seconds": 16.5,
+      "class": "one-sided write"
      },
      "threshold-write": {
-      "status": "obstructed",
-      "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 2.6,
-      "class": "single stable state"
+      "status": "reached",
+      "obstruction": "",
+      "seconds": 4.5,
+      "class": "reached"
      }
     },
-    "reaches": [],
+    "reaches": [
+     "threshold-write"
+    ],
     "changed": {
-     "threshold-write": [
-      "oscillation",
-      "single stable state"
+     "symmetric-write": [
+      "no write point",
+      "one-sided write"
      ]
     },
     "step": true
@@ -308,7 +315,7 @@
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 4.4,
+      "seconds": 4.7,
       "class": "oscillation"
      }
     },

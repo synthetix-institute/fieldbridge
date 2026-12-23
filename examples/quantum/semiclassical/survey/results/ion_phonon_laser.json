@@ -5,11 +5,11 @@
   "source": "Knuenz, S., 'A trapped-ion phonon laser and the detection of ultra-weak forces', PhD thesis, LMU Munich (2010) (full text); Knuenz, S., Herrmann, M., Batteiger, V., Saathoff, G., Haensch, T. W., Vahala, K., Udem, T., 'Injection locking of a trapped-ion phonon laser', Phys. Rev. Lett. 105, 013004 (2010) (abstract only); Vahala, K., Herrmann, M., Knuenz, S., Batteiger, V., Saathoff, G., Haensch, T. W., Udem, T., 'A phonon laser', Nat. Phys. (2009), DOI 10.1038/nphys1367 (not read; MPQ press release read)",
   "kind": "classical image of census entry 46: Trapped-ion phonon laser and its injection locking"
  },
- "implementation_sha256": "00d68f6dff22a268cabe8185136bb790581c97d7193c6d4b12d052061e111e6d",
+ "implementation_sha256": "ec13c4ab2dde04beb0ef3da75dbaad318b217bd8f0e67c751f95df4ddf83dc13",
  "versions": {
   "python": "3.11.3",
-  "numpy": "1.26.0",
-  "scipy": "1.14.1"
+  "numpy": "1.26.4",
+  "scipy": "1.15.2"
  },
  "derivations": {
   "symmetric-write": {
@@ -39,31 +39,31 @@
     ],
     "replicates": 8,
     "signature": [
-     0.4077119815,
-     -0.002093697156,
-     0.4087096694,
-     -0.01052661154,
-     0.466959762,
-     0.008309859444,
-     -0.01177114928,
-     -4.051471621e-05,
-     -0.01464376762,
-     -6.846935171e-05,
-     0.03941448047,
-     -0.0004376551018,
-     -0.4312542801,
-     0.002012667723,
-     -0.4379972046,
-     0.01038967284,
-     -0.388130801,
-     -0.009185169648,
-     0.02058804563,
-     0.01188675698,
-     0.02058801466,
-     0.01188681061,
-     0.02058849627,
-     0.01188597643,
-     0.002499999971
+     0.4077125784,
+     -0.002093700102,
+     0.4087102719,
+     -0.01052662644,
+     0.4669603704,
+     0.008309871858,
+     -0.01177114927,
+     -4.051471509e-05,
+     -0.01464376759,
+     -6.846934858e-05,
+     0.03941448045,
+     -0.0004376551059,
+     -0.431254877,
+     0.002012670672,
+     -0.4379978071,
+     0.01038968775,
+     -0.3881314095,
+     -0.00918518207,
+     0.0205880456,
+     0.01188675695,
+     0.02058801463,
+     0.01188681059,
+     0.02058849624,
+     0.0118859764,
+     0.00249999996
     ]
    }
   },
@@ -74,8 +74,8 @@
    "class": "C R(fold) K L",
    "word": "CRKL",
    "law_constant": {
-    "constant": 1.0187940583373163,
-    "stderr": 5.12071009999282e-05,
+    "constant": 1.0187940630587227,
+    "stderr": 5.1207831124999714e-05,
     "expected": 1.018792971647471
    }
   },
@@ -93,11 +93,11 @@
   }
  },
  "seconds": {
-  "symmetric-write": 74.2,
-  "threshold-write": 7.8,
-  "phase-locking": 91.2,
-  "completion": 584.3,
-  "changes": 585.3
+  "symmetric-write": 17.0,
+  "threshold-write": 7.3,
+  "phase-locking": 32.1,
+  "completion": 197.3,
+  "changes": 182.7
  },
  "completion": {
   "write_points": [
@@ -120,50 +120,50 @@
       "second": "Delta",
       "success": true,
       "cusp": {
-       "F": 1.721325931793725,
-       "Delta": 0.5773502692549121
+       "F": 1.7213259316286873,
+       "Delta": 0.5773502691811049
       },
       "direction": {
-       "F": -0.9128709291227376,
-       "Delta": -0.4082482905813445
+       "F": -0.9128709290777569,
+       "Delta": -0.40824829068192403
       },
       "kind_along_sweep": "supercritical pitchfork: symmetric write; a small bias chooses the state",
       "asymmetry_at_fold": 0.987265917038241,
-      "asymmetry_along_sweep": 1.5873235679133856e-08,
+      "asymmetry_along_sweep": 2.1206711275283924e-08,
       "law": {
        "status": "derived",
        "law_kind": "linear stage and outcome map",
        "critical_dimension": 1,
        "dynamical_critical_dimension": 1,
-       "second_rate": 0.6666666657606513,
+       "second_rate": 0.6666666649834951,
        "rate": 0.02,
        "sweep_end": 29.46278254943948,
-       "noise": 0.002499999971443395,
+       "noise": 0.0024999999599985057,
        "start_of_sweep": "the unwritten branch followed back from the write point",
        "noise_rule": "Gamma = 0.05",
-       "noise_along_critical": 0.009999999907784902,
-       "bias_floor": 0.028246850327871335,
+       "noise_along_critical": 0.009999999876800131,
+       "bias_floor": 0.02824685028411023,
        "stable_states": [
         [
-         -2.6347585236480735,
-         0.9801966503988678
+         -2.6347587890875745,
+         0.9801963784125994
         ],
         [
-         -1.8039222721424828,
-         1.468529366723731
+         -1.8039219588104578,
+         1.4685294478041824
         ]
        ],
        "stable_critical_coordinates": [
         [
-         0.6215955981698056
+         0.6215961436242521
         ],
         [
-         -0.35506983555480537
+         -0.3550699969562778
         ]
        ],
        "map_regime": "saturated at the mapping time",
-       "lag_at_crossing": 0.03692224374494257,
-       "rate_at_crossing": 0.019758356314429626,
+       "lag_at_crossing": 0.03692230282247655,
+       "rate_at_crossing": 0.019758399956092826,
        "rows": [
         {
          "bias_floors": 0.5,
@@ -183,18 +183,18 @@
          "t_cross": 28.284271247461902,
          "t_map": 29.464999999998422,
          "linear_stage_ended_by": "end of the sweep",
-         "growth": 0.013551988031895156,
+         "growth": 0.013552006805058504,
          "linear_size_before_crossing": true,
-         "lag_at_crossing": 0.03692224374494257,
-         "rate_at_crossing": 0.019758356314429626,
-         "spread_at_map": 1.75112730707708,
-         "written_amplitude_at_map": 0.45424191565147554,
+         "lag_at_crossing": 0.03692230282247655,
+         "rate_at_crossing": 0.019758399956092826,
+         "spread_at_map": 1.751127086713546,
+         "written_amplitude_at_map": 0.4542422179864257,
          "mean_critical": [
-          0.4684956046179934
+          0.46849568374491446
          ],
          "cov_critical": [
           [
-           0.18279378712812175
+           0.18279370176458676
           ]
          ],
          "law": [
@@ -229,18 +229,18 @@
          "t_cross": 28.284271247461902,
          "t_map": 29.464999999998422,
          "linear_stage_ended_by": "end of the sweep",
-         "growth": 0.013551988031895156,
+         "growth": 0.013552006805058504,
          "linear_size_before_crossing": true,
-         "lag_at_crossing": 0.03692224374494257,
-         "rate_at_crossing": 0.019758356314429626,
-         "spread_at_map": 1.5376772997309016,
-         "written_amplitude_at_map": 0.45424191565147554,
+         "lag_at_crossing": 0.03692230282247655,
+         "rate_at_crossing": 0.019758399956092826,
+         "spread_at_map": 1.5376772366405635,
+         "written_amplitude_at_map": 0.4542422179864257,
          "mean_critical": [
-          0.25504559727181486
+          0.2550458336719318
          ],
          "cov_critical": [
           [
-           0.18279378712812175
+           0.18279370176458676
           ]
          ],
          "law": [
@@ -275,18 +275,18 @@
          "t_cross": 28.284271247461902,
          "t_map": 29.464999999998422,
          "linear_stage_ended_by": "end of the sweep",
-         "growth": 0.013551988031895156,
+         "growth": 0.013552006805058504,
          "linear_size_before_crossing": true,
-         "lag_at_crossing": 0.03692224374494257,
-         "rate_at_crossing": 0.019758356314429626,
-         "spread_at_map": 1.8597804928506028,
-         "written_amplitude_at_map": 0.45424191565147554,
+         "lag_at_crossing": 0.03692230282247655,
+         "rate_at_crossing": 0.019758399956092826,
+         "spread_at_map": 1.8597801857559877,
+         "written_amplitude_at_map": 0.4542422179864257,
          "mean_critical": [
-          0.577148790391516
+          0.577148782787356
          ],
          "cov_critical": [
           [
-           0.18279378712812175
+           0.18279370176458676
           ]
          ],
          "law": [
@@ -321,18 +321,18 @@
          "t_cross": 28.284271247461902,
          "t_map": 29.464999999998422,
          "linear_stage_ended_by": "end of the sweep",
-         "growth": 0.013551988031895156,
+         "growth": 0.013552006805058504,
          "linear_size_before_crossing": true,
-         "lag_at_crossing": 0.03692224374494257,
-         "rate_at_crossing": 0.019758356314429626,
-         "spread_at_map": 1.4353877437831435,
-         "written_amplitude_at_map": 0.45424191565147554,
+         "lag_at_crossing": 0.03692230282247655,
+         "rate_at_crossing": 0.019758399956092826,
+         "spread_at_map": 1.4353877487171867,
+         "written_amplitude_at_map": 0.4542422179864257,
          "mean_critical": [
-          0.15275604132405673
+          0.152756345748555
          ],
          "cov_critical": [
           [
-           0.18279378712812175
+           0.18279370176458676
           ]
          ],
          "law": [
@@ -367,18 +367,18 @@
          "t_cross": 28.284271247461902,
          "t_map": 29.464999999998422,
          "linear_stage_ended_by": "end of the sweep",
-         "growth": 0.013551988031895156,
+         "growth": 0.013552006805058504,
          "linear_size_before_crossing": true,
-         "lag_at_crossing": 0.03692224374494257,
-         "rate_at_crossing": 0.019758356314429626,
-         "spread_at_map": 2.0746025502213725,
-         "written_amplitude_at_map": 0.45424191565147554,
+         "lag_at_crossing": 0.03692230282247655,
+         "rate_at_crossing": 0.019758399956092826,
+         "spread_at_map": 2.0746020597488686,
+         "written_amplitude_at_map": 0.4542422179864257,
          "mean_critical": [
-          0.7919708477622858
+          0.7919706567802371
          ],
          "cov_critical": [
           [
-           0.18279378712812175
+           0.18279370176458676
           ]
          ],
          "law": [
@@ -413,18 +413,18 @@
          "t_cross": 28.284271247461902,
          "t_map": 29.464999999998422,
          "linear_stage_ended_by": "end of the sweep",
-         "growth": 0.013551988031895156,
+         "growth": 0.013552006805058504,
          "linear_size_before_crossing": true,
-         "lag_at_crossing": 0.03692224374494257,
-         "rate_at_crossing": 0.019758356314429626,
-         "spread_at_map": 1.3193760628740878,
-         "written_amplitude_at_map": 0.45424191565147554,
+         "lag_at_crossing": 0.03692230282247655,
+         "rate_at_crossing": 0.019758399956092826,
+         "spread_at_map": 1.3193753504572836,
+         "written_amplitude_at_map": 0.4542422179864257,
          "mean_critical": [
-          -0.03674436041500123
+          -0.03674394748865195
          ],
          "cov_critical": [
           [
-           0.18279378712812175
+           0.18279370176458676
           ]
          ],
          "law": [
@@ -443,151 +443,151 @@
         }
        ],
        "second_order": {
-        "sigma": 0.4275439008196956,
+        "sigma": 0.4275438009895439,
         "mu": [
-         0.409174506179951,
-         0.17552667980870104,
-         0.5260310716485259,
-         0.058735418906025905,
-         0.7597442025856758,
-         -0.1748471028993243
+         0.40917459856989097,
+         0.17552697599107484,
+         0.5260310621511057,
+         0.05873581699347347,
+         0.7597439893135353,
+         -0.17484650100172924
         ],
         "d_end": 0.0,
-        "Delta_cov": 0.2328055195301671,
+        "Delta_cov": 0.23280553460307274,
         "Delta_mean": [
-         0.07670168691059236,
-         0.01603096712157018,
-         0.1273199824958873,
-         0.005964359159136075,
-         0.26911300287527923,
-         0.026345021166952236
+         0.07670189850002794,
+         0.01603105102380391,
+         0.12732025473837205,
+         0.005964376010208236,
+         0.2691133899982277,
+         0.026344897439033958
         ],
-        "Delta_unconditioned": 0.26462850901653906,
+        "Delta_unconditioned": 0.26462851876796645,
         "Delta": [
-         0.13874855500057598,
-         0.1859900639692406,
-         0.11956133310517619,
-         0.21990869765133508,
-         0.07537622479194395,
-         0.3230141798761478
+         0.13874855637650627,
+         0.1859899675701336,
+         0.11956136545060206,
+         0.2199085299271616,
+         0.07537629452728312,
+         0.32301381330624124
         ],
         "z_linear": [
-         0.9570350679672276,
-         0.41054656486077296,
-         1.230355691286927,
-         0.13737868507401743,
-         1.7769969379263255,
-         -0.4089570744994935
+         0.957035507526626,
+         0.4105473534754105,
+         1.230355956357254,
+         0.13737964825482274,
+         1.7769968540185095,
+         -0.4089557621863527
         ],
         "z": [
-         1.266542274407987,
-         0.6593830515125102,
-         1.5904811933129812,
-         0.3761485637633206,
-         2.278915460331772,
-         -0.14980653380237413
+         1.2665429406297268,
+         0.6593839391022871,
+         1.5904817456986988,
+         0.37614955886810375,
+         2.27891577861981,
+         -0.14980533014424602
         ],
-        "eta": 0.0943451412405652,
+        "eta": 0.09434531944664448,
         "selection": "expansion to the next order",
         "next_order": {
-         "sigma": 0.4276023475635585,
-         "unconditioned_spread": 0.026323986357102508,
+         "sigma": 0.4276022477468251,
+         "unconditioned_spread": 0.02632400246791476,
          "rows": [
           {
            "bias": 0,
-           "z0": 0.9569042558147592,
-           "Delta": 0.3099069626468517,
-           "eta": 0.04256822388790065,
-           "g_slope": 0.009113520174440377,
-           "v_slope_over_2sigma": 0.005793468359828399,
-           "third_order": -0.14177398242366965,
-           "slope_of_push": -0.002824343356281623,
-           "slope_of_spread": -0.005793468359828399,
-           "sharpness": -0.020366857300403815,
-           "delta2": -0.17075865144018348
+           "z0": 0.9569046952535086,
+           "Delta": 0.3099071893139852,
+           "eta": 0.04256831811930193,
+           "g_slope": 0.009113508827657539,
+           "v_slope_over_2sigma": 0.005793472868440137,
+           "third_order": -0.14177415021388423,
+           "slope_of_push": -0.0028243419055675404,
+           "slope_of_spread": -0.005793472868440137,
+           "sharpness": -0.02036691173870251,
+           "delta2": -0.17075887672659443
           },
           {
            "bias": 1,
-           "z0": 0.41049044938325757,
-           "Delta": 0.24916339205517932,
-           "eta": 0.025582337648741703,
-           "g_slope": 0.005742355842557753,
-           "v_slope_over_2sigma": 0.0026351450677813146,
-           "third_order": -0.053529840115742695,
-           "slope_of_push": -0.001430784860119567,
-           "slope_of_spread": -0.0026351450677813146,
-           "sharpness": -0.005250652638853106,
-           "delta2": -0.06284642268249668
+           "z0": 0.4104912378641211,
+           "Delta": 0.24916349096339285,
+           "eta": 0.025582385317768297,
+           "g_slope": 0.005742363054096612,
+           "v_slope_over_2sigma": 0.0026351519518074775,
+           "third_order": -0.05353000637169383,
+           "slope_of_push": -0.0014307872249379222,
+           "slope_of_spread": -0.0026351519518074775,
+           "sharpness": -0.005250672508303813,
+           "delta2": -0.06284661805674305
           },
           {
            "bias": 2,
-           "z0": 1.230187520358122,
-           "Delta": 0.3605832316216121,
-           "eta": 0.05632119313147386,
-           "g_slope": 0.010797286354213865,
-           "v_slope_over_2sigma": 0.0073729128867513595,
-           "third_order": -0.19465512116677114,
-           "slope_of_push": -0.0038933204063463698,
-           "slope_of_spread": -0.0073729128867513595,
-           "sharpness": -0.034642814461009364,
-           "delta2": -0.24056416892087823
+           "z0": 1.2301877853143524,
+           "Delta": 0.36058351896389385,
+           "eta": 0.05632131347267237,
+           "g_slope": 0.010797265725671445,
+           "v_slope_over_2sigma": 0.007372916207906602,
+           "third_order": -0.19465529566891415,
+           "slope_of_push": -0.0038933160705508507,
+           "slope_of_spread": -0.007372916207906602,
+           "sharpness": -0.03464289594347111,
+           "delta2": -0.24056442389084273
           },
           {
            "bias": 3,
-           "z0": 0.13735990749511848,
-           "Delta": 0.23908188864528934,
-           "eta": 0.02234657033355818,
-           "g_slope": 0.004054957690448578,
-           "v_slope_over_2sigma": 0.0010562663026572128,
-           "third_order": -0.015300686375376318,
-           "slope_of_push": -0.0009694669430091866,
-           "slope_of_spread": -0.0010562663026572128,
-           "sharpness": -0.0015347614169253553,
-           "delta2": -0.01886118103796807
+           "z0": 0.13736087053557725,
+           "Delta": 0.2390819204527127,
+           "eta": 0.02234659754384561,
+           "g_slope": 0.0040549741785497065,
+           "v_slope_over_2sigma": 0.0010562743746412857,
+           "third_order": -0.01530086125141887,
+           "slope_of_push": -0.0009694710139938249,
+           "slope_of_spread": -0.0010562743746412857,
+           "sharpness": -0.0015347740460654126,
+           "delta2": -0.018861380686119394
           },
           {
            "bias": 4,
-           "z0": 1.7767540494448475,
-           "Delta": 0.5025352810257023,
-           "eta": 0.0943451412405652,
-           "g_slope": 0.014164818713760673,
-           "v_slope_over_2sigma": 0.01053180194059731,
-           "third_order": -0.325078118647597,
-           "slope_of_push": -0.007118321152997847,
-           "slope_of_spread": -0.01053180194059731,
-           "sharpness": -0.08381405587231015,
-           "delta2": -0.4265422976135024
+           "z0": 1.7767539654360396,
+           "Delta": 0.5025356832650806,
+           "eta": 0.09434531944664448,
+           "g_slope": 0.014164779521699419,
+           "v_slope_over_2sigma": 0.010531802886839558,
+           "third_order": -0.32507830980836366,
+           "slope_of_push": -0.007118307155236438,
+           "slope_of_spread": -0.010531802886839558,
+           "sharpness": -0.08381421022357774,
+           "delta2": -0.4265426300740174
           },
           {
            "bias": 5,
-           "z0": -0.4089011762811596,
-           "Delta": 0.2594757879011466,
-           "eta": 0.026384494366341556,
-           "g_slope": 0.0006801613862302167,
-           "v_slope_over_2sigma": -0.0021014912275909977,
-           "third_order": 0.05654430797203909,
-           "slope_of_push": -0.00017648541159202158,
-           "slope_of_spread": 0.0021014912275909977,
-           "sharpness": 0.005394325390990345,
-           "delta2": 0.06386363917902842
+           "z0": -0.40889986412151047,
+           "Delta": 0.2594756790027304,
+           "eta": 0.026384486285952663,
+           "g_slope": 0.0006801964274558694,
+           "v_slope_over_2sigma": -0.0021014807796911014,
+           "third_order": 0.05654408848569186,
+           "slope_of_push": -0.00017649442986934316,
+           "slope_of_spread": 0.0021014807796911014,
+           "sharpness": 0.00539430642862095,
+           "delta2": 0.06386338126413457
           }
          ],
          "push_kept_whole": {
           "probability": [
-           0.8641612801506411,
-           0.7243286374771114,
-           0.9127557297717193,
-           0.6388757880343316,
-           0.9698723074545319,
-           0.46397306158681395
+           0.8641613775671109,
+           0.7243288688387277,
+           0.9127557788825884,
+           0.6388760861249023,
+           0.9698723086967709,
+           0.4639734391608907
           ],
           "z": [
-           1.0992077944569014,
-           0.5957492897186704,
-           1.3579216699425456,
-           0.3554554371390073,
-           1.8789202375015048,
-           -0.0904292381641963
+           1.0992082412354063,
+           0.5957499822678638,
+           1.3579219794538921,
+           0.355456233068279,
+           1.87892025569428,
+           -0.090428287848736
           ],
           "weight_wrong_sign": [
            0.0,
@@ -598,32 +598,32 @@
            0.0
           ],
           "q_slope": [
-           0.009113520174440412,
-           0.0057423558425577425,
-           0.010797286354213835,
-           0.004054957690448592,
-           0.01416481871376072,
-           0.0006801613862302152
+           0.009113508827657523,
+           0.005742363054096598,
+           0.010797265725671528,
+           0.004054974178549698,
+           0.014164779521699415,
+           0.0006801964274558607
           ],
-          "spread_of_slope": 0.05217192290478572,
+          "spread_of_slope": 0.05217190040421783,
           "W_mean_over_sigma": [
-           0.07679068307392567,
-           0.016047112482253365,
-           0.1274669520486854,
-           0.005965609072363372,
-           0.2694190014527761,
-           0.026359508328220677
+           0.07679089481531778,
+           0.01604719646472536,
+           0.12746722446522635,
+           0.005965625954045286,
+           0.26941938876641325,
+           0.02635938450406286
           ],
-          "size_expanded": 0.17460321377671675,
+          "size_expanded": 0.17460331235130164,
           "in_regime": false
          },
          "Delta_second_order": [
-          0.30950720644075946,
-          0.24883648665173727,
-          0.3601255020260544,
-          0.23876987868930316,
-          0.5019185224054463,
-          0.25915054069711935
+          0.3095074331031007,
+          0.24883658562687666,
+          0.3601257893414448,
+          0.23876991061328098,
+          0.5019189246013005,
+          0.2591504320421067
          ],
          "applied": true
         }
@@ -632,27 +632,27 @@
         "corrections": [
          {
           "bias_floors": 0.5,
-          "R_f": -0.11680253706134008,
-          "R_b": -0.1079122287576868
+          "R_f": -0.11680274739166874,
+          "R_b": -0.10791225866985138
          },
          {
           "bias_floors": 1.0,
-          "R_f": -0.12971267497942315,
-          "R_b": -0.11085149394145508
+          "R_f": -0.12971290228848106,
+          "R_b": -0.11085152160236167
          },
          {
           "bias_floors": 2.0,
-          "R_f": -0.18133932921723697,
-          "R_b": -0.1226014841981327
+          "R_f": -0.1813396244049414,
+          "R_b": -0.122601502834538
          }
         ],
-        "size": 0.18133932921723697,
+        "size": 0.1813396244049414,
         "limit": 0.1
        },
        "selection": "expansion to the next order",
        "push_kept_whole": {
         "in_regime": false,
-        "size_expanded": 0.17460321377671675,
+        "size_expanded": 0.17460331235130164,
         "weight_wrong_sign": [
          0.0,
          0.0,
@@ -665,13 +665,13 @@
        "next_order_not_small": "the terms of the next order change the statistic of the write by 0.181 per noise floor (at or above 0.1): the expansion in the deviation from the path of the sweep does not hold at this write point, where the terms overshoot on the case held out, and the law is not claimed",
        "reduction_validity": {
         "slow": false,
-        "ratio": 3.4909496511479174,
+        "ratio": 3.4910385569632085,
         "limit": 1.0,
         "where": {
          "t": 29.46278254943948,
-         "s": 0.5366754748006557,
-         "drift_rate": 0.050121844254322645,
-         "eliminated_relaxation": 0.014357653149721379,
+         "s": 0.5366759337459288,
+         "drift_rate": 0.05012191224895552,
+         "eliminated_relaxation": 0.014357306982182308,
          "kind": "rate ratio"
         }
        },
@@ -778,7 +778,7 @@
    "symmetric-write": {
     "status": "reached after unfolding",
     "obstruction": "",
-    "seconds": 11.7,
+    "seconds": 4.2,
     "class": "reached"
    },
    "threshold-write": {
@@ -796,13 +796,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.4,
+      "seconds": 0.6,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 11.5,
+      "seconds": 2.2,
       "class": "oscillation"
      }
     },
@@ -817,13 +817,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 2.3,
+      "seconds": 0.7,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 3.8,
+      "seconds": 3.2,
       "class": "oscillation"
      }
     },
@@ -838,13 +838,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 1.5,
+      "seconds": 0.5,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 11.6,
+      "seconds": 2.8,
       "class": "oscillation"
      }
     },
@@ -859,13 +859,13 @@
      "symmetric-write": {
       "status": "reached after unfolding",
       "obstruction": "",
-      "seconds": 27.0,
+      "seconds": 7.8,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 24.4,
+      "seconds": 7.8,
       "class": "reached"
      }
     },
@@ -880,13 +880,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 28.2,
+      "seconds": 6.8,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 34.3,
+      "seconds": 7.8,
       "class": "oscillation"
      }
     },
@@ -901,13 +901,13 @@
      "symmetric-write": {
       "status": "reached after unfolding",
       "obstruction": "",
-      "seconds": 31.0,
+      "seconds": 7.2,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 29.6,
+      "seconds": 6.4,
       "class": "reached"
      }
     },
@@ -921,14 +921,14 @@
     "judged": {
      "symmetric-write": {
       "status": "obstructed",
-      "obstruction": "no write point along the control",
-      "seconds": 24.1,
-      "class": "no write point"
+      "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the cusp Delta = 0.7459, F = -0.7466 lies beyond the bound F >= 0; the cusp g1 = 0.8044, F = -0.1905 lies be",
+      "seconds": 10.9,
+      "class": "one-sided write"
      },
      "threshold-write": {
-      "status": "reached by a write field",
+      "status": "reached",
       "obstruction": "",
-      "seconds": 29.6,
+      "seconds": 9.2,
       "class": "reached"
      }
     },
@@ -942,14 +942,14 @@
     "judged": {
      "symmetric-write": {
       "status": "obstructed",
-      "obstruction": "no write point along the control",
-      "seconds": 15.3,
-      "class": "no write point"
+      "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the fold reaches the bound F >= 0 at g2 = 0.1, F = 6.325e-07 before its quadratic coefficient vanishes: a cu",
+      "seconds": 18.2,
+      "class": "one-sided write"
      },
      "threshold-write": {
-      "status": "reached by a write field",
+      "status": "reached",
       "obstruction": "",
-      "seconds": 18.0,
+      "seconds": 8.3,
       "class": "reached"
      }
     },
@@ -963,14 +963,14 @@
     "judged": {
      "symmetric-write": {
       "status": "obstructed",
-      "obstruction": "no write point along the control",
-      "seconds": 25.4,
-      "class": "no write point"
+      "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the cusp g1 = 0.9843, F = -0.1041 lies beyond the bound F >= 0",
+      "seconds": 14.7,
+      "class": "one-sided write"
      },
      "threshold-write": {
-      "status": "reached by a write field",
+      "status": "reached",
       "obstruction": "",
-      "seconds": 21.0,
+      "seconds": 8.9,
       "class": "reached"
      }
     },
@@ -984,15 +984,15 @@
     "judged": {
      "symmetric-write": {
       "status": "obstructed",
-      "obstruction": "no write point along the control",
-      "seconds": 13.1,
-      "class": "no write point"
+      "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the cusp Delta = -8.564e-12, F = 4.07e-13 lies beyond the bound Delta >= 0; the cusp g1 = -7.651e-09, F = -3",
+      "seconds": 10.0,
+      "class": "one-sided write"
      },
      "threshold-write": {
-      "status": "obstructed",
-      "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 16.3,
-      "class": "single stable state"
+      "status": "reached",
+      "obstruction": "",
+      "seconds": 5.2,
+      "class": "reached"
      }
     },
     "reaches": [],
@@ -1006,13 +1006,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 1.4,
+      "seconds": 0.6,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 9.0,
+      "seconds": 2.3,
       "class": "oscillation"
      }
     },

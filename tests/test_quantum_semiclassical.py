@@ -169,6 +169,41 @@ def test_module_15_states_the_counts_of_the_survey():
     assert f"In {changed} of the 31 models a single change" in text
 
 
+def _module_15():
+    return " ".join((ROOT / "docs" / "tutorial" / "35_memory_quantum_hardware.md").read_text(encoding="utf-8").split())
+
+
+def _laws_at_one_floor(name):
+    """(response, offset) of the law and of the full dynamics, as REPORT.md lists them, one pair per write point."""
+    rows = list(_survey_script("report").law_rows(_survey_results()[name]["completion"]))
+    return [x["law"] for x in rows if "law" in x], [x["certificate"] for x in rows if "certificate" in x]
+
+
+@pytest.mark.parametrize("element, name", [("Kerr resonator of a bifurcation amplifier", "jba_resonator"),
+                                           ("strongly driven transmon", "transmon_driven"),
+                                           ("driven trapped ion", "ion_duffing")])
+def test_the_table_of_offsets_in_module_15_is_that_of_the_survey(element, name):
+    law, full = _laws_at_one_floor(name)
+    cells = [", ".join(f"{abs(offset):.2f}" for _, offset in side) for side in (full, law)]
+    assert f"| {element} | {cells[0]} | {cells[1]} |" in _module_15()
+
+
+def test_module_15_quotes_the_laws_of_the_survey():
+    text = _module_15()
+    kerr = [r for name in ("jba_resonator", "transmon_driven", "ion_duffing") for r, _ in _laws_at_one_floor(name)[1]]
+    assert f"the constant of the pitchfork, {min(kerr):.2f} to {max(kerr):.2f} in the full dynamics" in text
+    law, full = _laws_at_one_floor("magnon_kerr")
+    assert (f"a response of {law[0][0]:.2f} and {law[1][0]:.2f} at the two write points of the survey" in text
+            and f"the full dynamics give {full[0][0]:.2f} and {full[1][0]:.2f} and" in text)
+    law, _ = _laws_at_one_floor("phase_qubit_rfsquid")
+    assert f"It gives {law[0][0]:.2f}, {law[1][0]:.2f} and {law[2][0]:.2f} at the three equivalent cusps" in text
+    cat, pair = _laws_at_one_floor("kerr_cat_kpo")[1][0][0], _laws_at_one_floor("kpo_pair")[1][0][0]
+    assert f"a response of only {cat:.2f} and {pair:.2f}, against 1.33" in text
+    bistable = _survey_results()["optomech_bistable"]["completion"]["write_points"][0]["unfoldings"][0]["law"]
+    assert f"by up to {max(r['deviation'] for r in bistable['rows']):.2f}: three directions relax slowly" in text
+    assert f"and {100 * bistable['unsettled_at_end']:.0f} % of the final states" in text
+
+
 @pytest.mark.parametrize("name", ["phase_qubit_rfsquid", "magnon_kerr"])
 def test_the_write_points_counted_once_at_a_fold_are_folds_in_the_records_and_the_survey(name):
     """At a fold the growth along the branch diverges; it once took every eigenvalue of these two elements into the

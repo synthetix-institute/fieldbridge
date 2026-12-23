@@ -1,12 +1,12 @@
 {
   "command": "changes",
-  "implementation_sha256": "b8bbc45034c0274ae910490fe05a9cc168d97f52692cdd8520b7d7e27fd8b4d5",
+  "implementation_sha256": "ec13c4ab2dde04beb0ef3da75dbaad318b217bd8f0e67c751f95df4ddf83dc13",
   "versions": {
-    "python": "3.9.13",
-    "numpy": "1.24.4",
-    "scipy": "1.13.1",
+    "python": "3.11.3",
+    "numpy": "1.26.4",
+    "scipy": "1.15.2",
     "sympy": "1.14.0",
-    "matplotlib": "3.9.4"
+    "matplotlib": "3.10.0"
   },
   "novelty_established": false,
   "source_alignment_verified": false,
@@ -23,7 +23,7 @@
     "kind": "equations of the source paper, as extracted from its LaTeX"
   },
   "settings": {
-    "budget": 60,
+    "budget": 300,
     "pairs": true,
     "first": 8,
     "kinds": [
@@ -31,21 +31,23 @@
       "control",
       "range"
     ],
-    "only": null
+    "only": null,
+    "donor": null,
+    "isolated": true
   },
   "name": "modified Bullard disk dynamo",
   "base": {
     "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 2.7,
+      "seconds": 3.6,
       "class": "no write point"
     },
     "threshold-write": {
-      "status": "reached by a write field",
-      "obstruction": "",
-      "seconds": 5.3,
-      "class": "reached"
+      "status": "obstructed",
+      "obstruction": "a single stable state: there is no second state to switch to",
+      "seconds": 6.0,
+      "class": "single stable state"
     }
   },
   "singles": [
@@ -56,14 +58,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.7,
+          "seconds": 4.4,
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 5.7,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 6.5,
+          "class": "single stable state"
         }
       },
       "reaches": [],
@@ -77,14 +79,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.7,
+          "seconds": 4.2,
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 6.0,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 6.8,
+          "class": "single stable state"
         }
       },
       "reaches": [],
@@ -98,14 +100,14 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.6,
+          "seconds": 3.3,
           "class": "reached"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 4.4,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 8.4,
+          "class": "single stable state"
         }
       },
       "reaches": [
@@ -121,14 +123,14 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.5,
+          "seconds": 6.3,
           "class": "reached"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 4.5,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 9.0,
+          "class": "single stable state"
         }
       },
       "reaches": [
@@ -144,14 +146,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.6,
+          "seconds": 3.6,
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 5.5,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 6.2,
+          "class": "single stable state"
         }
       },
       "reaches": [],
@@ -165,14 +167,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.6,
+          "seconds": 3.7,
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 5.8,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 6.5,
+          "class": "single stable state"
         }
       },
       "reaches": [],
@@ -186,14 +188,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.8,
+          "seconds": 2.6,
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 5.7,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 6.0,
+          "class": "single stable state"
         }
       },
       "reaches": [],
@@ -207,28 +209,7 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.6,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 0.8,
-          "class": "single stable state"
-        }
-      },
-      "reaches": [],
-      "changed": {},
-      "step": false
-    },
-    {
-      "kind": "remove",
-      "what": "remove '+ m * x' from dy/dt",
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.8,
+          "seconds": 1.3,
           "class": "no write point"
         },
         "threshold-write": {
@@ -244,19 +225,19 @@
     },
     {
       "kind": "remove",
-      "what": "remove '- (m + 1) * y' from dy/dt",
+      "what": "remove '+ m * x' from dy/dt",
       "judged": {
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.8,
+          "seconds": 1.3,
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 1.9,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 1.4,
+          "class": "single stable state"
         }
       },
       "reaches": [],
@@ -265,18 +246,41 @@
     },
     {
       "kind": "remove",
+      "what": "remove '- (m + 1) * y' from dy/dt",
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 2.7,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 4.8,
+          "class": "reached"
+        }
+      },
+      "reaches": [
+        "threshold-write"
+      ],
+      "changed": {},
+      "step": true
+    },
+    {
+      "kind": "remove",
       "what": "remove 'g * (1 - (m + 1) * x * y + m * x ** 2)' from dZ/dt",
       "judged": {
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.4,
+          "seconds": 1.4,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 0.7,
+          "seconds": 1.5,
           "class": "single stable state"
         }
       },
@@ -291,23 +295,28 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 3.6,
+          "seconds": 6.3,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
-          "seconds": 4.6,
+          "seconds": 8.4,
           "class": "one-sided write"
         }
       },
       "reaches": [],
-      "changed": {},
-      "step": false
+      "changed": {
+        "threshold-write": [
+          "single stable state",
+          "one-sided write"
+        ]
+      },
+      "step": true
     }
   ],
   "rejected": [],
-  "steps": 2,
+  "steps": 4,
   "pairs": [
     {
       "first": [
@@ -322,14 +331,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.8,
+          "seconds": 4.1,
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 5.9,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 5.7,
+          "class": "single stable state"
         }
       },
       "closes": true,
@@ -348,14 +357,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.8,
+          "seconds": 4.0,
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 6.0,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 6.8,
+          "class": "single stable state"
         }
       },
       "closes": true,
@@ -374,14 +383,14 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.4,
+          "seconds": 4.5,
           "class": "reached"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 4.5,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 5.5,
+          "class": "single stable state"
         }
       },
       "closes": true,
@@ -400,14 +409,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.7,
+          "seconds": 3.7,
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 5.9,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 5.2,
+          "class": "single stable state"
         }
       },
       "closes": true,
@@ -430,10 +439,10 @@
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 5.2,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 5.0,
+          "class": "single stable state"
         }
       },
       "closes": true,
@@ -452,13 +461,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.9,
+          "seconds": 1.1,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 1.1,
+          "seconds": 1.4,
           "class": "single stable state"
         }
       },
@@ -478,18 +487,18 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.9,
+          "seconds": 3.9,
           "class": "reached"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 2.1,
+          "seconds": 4.3,
           "class": "single stable state"
         }
       },
       "closes": true,
-      "why": "a combination of known outcomes"
+      "why": "equals a known outcome"
     },
     {
       "first": [
@@ -504,13 +513,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 1.3,
+          "seconds": 4.0,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.3,
+          "seconds": 4.8,
           "class": "reached"
         }
       },
@@ -530,7 +539,7 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.5,
+          "seconds": 0.6,
           "class": "no write point"
         },
         "threshold-write": {
@@ -556,13 +565,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 3.6,
+          "seconds": 4.5,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
-          "seconds": 4.7,
+          "seconds": 5.8,
           "class": "one-sided write"
         }
       },
@@ -582,14 +591,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.8,
+          "seconds": 3.2,
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 5.9,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 5.5,
+          "class": "single stable state"
         }
       },
       "closes": true,
@@ -608,14 +617,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.8,
+          "seconds": 3.2,
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 6.0,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 6.2,
+          "class": "single stable state"
         }
       },
       "closes": true,
@@ -634,14 +643,14 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.6,
+          "seconds": 3.3,
           "class": "reached"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 4.7,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 6.0,
+          "class": "single stable state"
         }
       },
       "closes": true,
@@ -660,14 +669,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.7,
+          "seconds": 3.6,
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 5.9,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 6.1,
+          "class": "single stable state"
         }
       },
       "closes": true,
@@ -686,14 +695,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.8,
+          "seconds": 1.0,
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 4.8,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 3.9,
+          "class": "single stable state"
         }
       },
       "closes": true,
@@ -712,7 +721,7 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.8,
+          "seconds": 1.3,
           "class": "no write point"
         },
         "threshold-write": {
@@ -738,18 +747,18 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.1,
+          "seconds": 2.0,
           "class": "reached"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 1.4,
+          "seconds": 2.0,
           "class": "single stable state"
         }
       },
       "closes": true,
-      "why": "a combination of known outcomes"
+      "why": "equals a known outcome"
     },
     {
       "first": [
@@ -764,13 +773,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 1.0,
+          "seconds": 3.0,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.0,
+          "seconds": 4.2,
           "class": "reached"
         }
       },
@@ -790,13 +799,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.5,
+          "seconds": 0.8,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 0.7,
+          "seconds": 1.0,
           "class": "single stable state"
         }
       },
@@ -816,7 +825,267 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
+          "seconds": 3.9,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
+          "seconds": 5.0,
+          "class": "one-sided write"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (m + 1) * y' from dy/dt"
+      ],
+      "second": [
+        "control",
+        "control = q over [0.25, 4]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 2.4,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 3.5,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (m + 1) * y' from dy/dt"
+      ],
+      "second": [
+        "control",
+        "control = m over [0.25, 4]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 3.3,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 4.5,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (m + 1) * y' from dy/dt"
+      ],
+      "second": [
+        "control",
+        "control = g over [0.25, 4]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 3.2,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 4.4,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (m + 1) * y' from dy/dt"
+      ],
+      "second": [
+        "control",
+        "control = f over [0.25, 4]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 2.7,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 4.6,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (m + 1) * y' from dy/dt"
+      ],
+      "second": [
+        "range",
+        "range of Z0 wider: [-19, 23]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 2.4,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
           "seconds": 3.6,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (m + 1) * y' from dy/dt"
+      ],
+      "second": [
+        "range",
+        "range of Z0 above: [3, 23]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 2.2,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 3.5,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (m + 1) * y' from dy/dt"
+      ],
+      "second": [
+        "range",
+        "range of Z0 below: [-19, 1]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 2.5,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 3.7,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (m + 1) * y' from dy/dt"
+      ],
+      "second": [
+        "remove",
+        "remove '+ m * x' from dy/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 2.2,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 4.1,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- (m + 1) * y' from dy/dt"
+      ],
+      "second": [
+        "remove",
+        "remove '- f * Z' from dZ/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 4.1,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 22.6,
+          "class": "no settled state"
+        }
+      },
+      "closes": false,
+      "why": "a reason for stopping that no single change produces (threshold-write: no settled state)"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- f * Z' from dZ/dt"
+      ],
+      "second": [
+        "control",
+        "control = q over [0.25, 4]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 4.3,
           "class": "no write point"
         },
         "threshold-write": {
@@ -831,6 +1100,214 @@
     },
     {
       "first": [
+        "remove",
+        "remove '- f * Z' from dZ/dt"
+      ],
+      "second": [
+        "control",
+        "control = m over [0.25, 4]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 3.7,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
+          "seconds": 5.9,
+          "class": "one-sided write"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- f * Z' from dZ/dt"
+      ],
+      "second": [
+        "control",
+        "control = g over [0.25, 4]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 4.5,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
+          "seconds": 5.8,
+          "class": "one-sided write"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- f * Z' from dZ/dt"
+      ],
+      "second": [
+        "control",
+        "control = f over [0.25, 4]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 4.8,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
+          "seconds": 5.7,
+          "class": "one-sided write"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- f * Z' from dZ/dt"
+      ],
+      "second": [
+        "range",
+        "range of Z0 wider: [-19, 23]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 4.1,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
+          "seconds": 4.7,
+          "class": "one-sided write"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- f * Z' from dZ/dt"
+      ],
+      "second": [
+        "range",
+        "range of Z0 above: [3, 23]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 3.4,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
+          "seconds": 4.6,
+          "class": "one-sided write"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- f * Z' from dZ/dt"
+      ],
+      "second": [
+        "range",
+        "range of Z0 below: [-19, 1]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 3.7,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
+          "seconds": 4.7,
+          "class": "one-sided write"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- f * Z' from dZ/dt"
+      ],
+      "second": [
+        "remove",
+        "remove '+ m * x' from dy/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 5.3,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
+          "seconds": 5.6,
+          "class": "one-sided write"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "remove",
+        "remove '- f * Z' from dZ/dt"
+      ],
+      "second": [
+        "remove",
+        "remove '- (m + 1) * y' from dy/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 4.0,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
+          "seconds": 22.9,
+          "class": "no settled state"
+        }
+      },
+      "closes": false,
+      "why": "a reason for stopping that no single change produces (threshold-write: no settled state)"
+    },
+    {
+      "first": [
         "control",
         "control = q over [0.25, 4]"
       ],
@@ -842,14 +1319,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.8,
+          "seconds": 3.7,
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
           "seconds": 6.0,
-          "class": "reached"
+          "class": "single stable state"
         }
       },
       "closes": true,
@@ -868,14 +1345,14 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.6,
+          "seconds": 3.6,
           "class": "reached"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 4.5,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 5.2,
+          "class": "single stable state"
         }
       },
       "closes": true,
@@ -894,14 +1371,14 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.3,
+          "seconds": 3.7,
           "class": "reached"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 4.2,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 6.1,
+          "class": "single stable state"
         }
       },
       "closes": true,
@@ -920,14 +1397,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.6,
+          "seconds": 3.0,
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 5.9,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 5.6,
+          "class": "single stable state"
         }
       },
       "closes": true,
@@ -946,14 +1423,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.7,
+          "seconds": 2.1,
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 7.1,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 6.3,
+          "class": "single stable state"
         }
       },
       "closes": true,
@@ -972,13 +1449,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.6,
+          "seconds": 0.9,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 0.9,
+          "seconds": 1.2,
           "class": "single stable state"
         }
       },
@@ -998,13 +1475,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.9,
+          "seconds": 1.3,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 1.1,
+          "seconds": 1.7,
           "class": "single stable state"
         }
       },
@@ -1024,13 +1501,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.8,
+          "seconds": 2.6,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 1.9,
+          "seconds": 3.6,
           "class": "reached"
         }
       },
@@ -1050,13 +1527,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.5,
+          "seconds": 0.7,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 0.7,
+          "seconds": 0.8,
           "class": "single stable state"
         }
       },
@@ -1076,13 +1553,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 3.6,
+          "seconds": 4.0,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
-          "seconds": 4.7,
+          "seconds": 4.9,
           "class": "one-sided write"
         }
       },
@@ -1102,14 +1579,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.7,
+          "seconds": 3.6,
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 5.9,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 3.9,
+          "class": "single stable state"
         }
       },
       "closes": true,
@@ -1128,14 +1605,14 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.6,
+          "seconds": 3.6,
           "class": "reached"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 4.7,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 6.0,
+          "class": "single stable state"
         }
       },
       "closes": true,
@@ -1154,14 +1631,14 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 1.4,
+          "seconds": 4.1,
           "class": "reached"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 4.3,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 5.2,
+          "class": "single stable state"
         }
       },
       "closes": true,
@@ -1180,14 +1657,14 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.6,
+          "seconds": 2.2,
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 5.8,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 4.9,
+          "class": "single stable state"
         }
       },
       "closes": true,
@@ -1210,10 +1687,10 @@
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 7.3,
-          "class": "reached"
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 6.0,
+          "class": "single stable state"
         }
       },
       "closes": true,
@@ -1232,13 +1709,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.7,
+          "seconds": 1.0,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 0.9,
+          "seconds": 0.8,
           "class": "single stable state"
         }
       },
@@ -1253,32 +1730,6 @@
       "second": [
         "remove",
         "remove '+ m * x' from dy/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 1.1,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 1.3,
-          "class": "single stable state"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = m over [0.25, 4]"
-      ],
-      "second": [
-        "remove",
-        "remove '- (m + 1) * y' from dy/dt"
       ],
       "judged": {
         "symmetric-write": {
@@ -1288,35 +1739,9 @@
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 2.2,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = m over [0.25, 4]"
-      ],
-      "second": [
-        "remove",
-        "remove 'g * (1 - (m + 1) * x * y + m * x ** 2)' from dZ/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.5,
-          "class": "no write point"
-        },
-        "threshold-write": {
           "status": "obstructed",
           "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 0.7,
+          "seconds": 1.7,
           "class": "single stable state"
         }
       },
@@ -1327,188 +1752,6 @@
       "first": [
         "control",
         "control = m over [0.25, 4]"
-      ],
-      "second": [
-        "remove",
-        "remove '- f * Z' from dZ/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 3.6,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
-          "seconds": 4.6,
-          "class": "one-sided write"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 wider: [-19, 23]"
-      ],
-      "second": [
-        "control",
-        "control = q over [0.25, 4]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 2.6,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 5.6,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 wider: [-19, 23]"
-      ],
-      "second": [
-        "control",
-        "control = m over [0.25, 4]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 2.7,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 5.8,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 wider: [-19, 23]"
-      ],
-      "second": [
-        "control",
-        "control = g over [0.25, 4]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "reached",
-          "obstruction": "",
-          "seconds": 1.6,
-          "class": "reached"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 4.7,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 wider: [-19, 23]"
-      ],
-      "second": [
-        "control",
-        "control = f over [0.25, 4]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "reached",
-          "obstruction": "",
-          "seconds": 1.4,
-          "class": "reached"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 4.6,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 wider: [-19, 23]"
-      ],
-      "second": [
-        "remove",
-        "remove 'x * Z' from dy/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.6,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 0.9,
-          "class": "single stable state"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 wider: [-19, 23]"
-      ],
-      "second": [
-        "remove",
-        "remove '+ m * x' from dy/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.9,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 1.1,
-          "class": "single stable state"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 wider: [-19, 23]"
       ],
       "second": [
         "remove",
@@ -1518,13 +1761,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.9,
+          "seconds": 3.2,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 1.9,
+          "seconds": 4.2,
           "class": "reached"
         }
       },
@@ -1533,8 +1776,8 @@
     },
     {
       "first": [
-        "range",
-        "range of Z0 wider: [-19, 23]"
+        "control",
+        "control = m over [0.25, 4]"
       ],
       "second": [
         "remove",
@@ -1544,189 +1787,7 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.5,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "a single stable state: there is no second state to switch to",
           "seconds": 0.7,
-          "class": "single stable state"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 wider: [-19, 23]"
-      ],
-      "second": [
-        "remove",
-        "remove '- f * Z' from dZ/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 3.7,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
-          "seconds": 4.8,
-          "class": "one-sided write"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 above: [3, 23]"
-      ],
-      "second": [
-        "control",
-        "control = q over [0.25, 4]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 2.6,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 5.1,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 above: [3, 23]"
-      ],
-      "second": [
-        "control",
-        "control = m over [0.25, 4]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 2.5,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 5.2,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 above: [3, 23]"
-      ],
-      "second": [
-        "control",
-        "control = g over [0.25, 4]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "reached",
-          "obstruction": "",
-          "seconds": 1.4,
-          "class": "reached"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 4.0,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 above: [3, 23]"
-      ],
-      "second": [
-        "control",
-        "control = f over [0.25, 4]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "reached",
-          "obstruction": "",
-          "seconds": 1.3,
-          "class": "reached"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 3.9,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 above: [3, 23]"
-      ],
-      "second": [
-        "remove",
-        "remove 'x * Z' from dy/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.5,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 0.8,
-          "class": "single stable state"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 above: [3, 23]"
-      ],
-      "second": [
-        "remove",
-        "remove '+ m * x' from dy/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.8,
           "class": "no write point"
         },
         "threshold-write": {
@@ -1741,60 +1802,8 @@
     },
     {
       "first": [
-        "range",
-        "range of Z0 above: [3, 23]"
-      ],
-      "second": [
-        "remove",
-        "remove '- (m + 1) * y' from dy/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.7,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 1.7,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 above: [3, 23]"
-      ],
-      "second": [
-        "remove",
-        "remove 'g * (1 - (m + 1) * x * y + m * x ** 2)' from dZ/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.4,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 0.6,
-          "class": "single stable state"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 above: [3, 23]"
+        "control",
+        "control = m over [0.25, 4]"
       ],
       "second": [
         "remove",
@@ -1810,7 +1819,7 @@
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
-          "seconds": 4.6,
+          "seconds": 4.0,
           "class": "one-sided write"
         }
       },
@@ -1820,219 +1829,11 @@
     {
       "first": [
         "range",
-        "range of Z0 below: [-19, 1]"
+        "range of Z0 wider: [-19, 23]"
       ],
       "second": [
         "control",
         "control = q over [0.25, 4]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 2.8,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 6.0,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 below: [-19, 1]"
-      ],
-      "second": [
-        "control",
-        "control = m over [0.25, 4]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 2.8,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 6.1,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 below: [-19, 1]"
-      ],
-      "second": [
-        "control",
-        "control = g over [0.25, 4]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "reached",
-          "obstruction": "",
-          "seconds": 1.6,
-          "class": "reached"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 4.8,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 below: [-19, 1]"
-      ],
-      "second": [
-        "control",
-        "control = f over [0.25, 4]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "reached",
-          "obstruction": "",
-          "seconds": 1.5,
-          "class": "reached"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 4.6,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 below: [-19, 1]"
-      ],
-      "second": [
-        "remove",
-        "remove 'x * Z' from dy/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.6,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 0.9,
-          "class": "single stable state"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 below: [-19, 1]"
-      ],
-      "second": [
-        "remove",
-        "remove '+ m * x' from dy/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.9,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 1.1,
-          "class": "single stable state"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 below: [-19, 1]"
-      ],
-      "second": [
-        "remove",
-        "remove '- (m + 1) * y' from dy/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.9,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "reached by a write field",
-          "obstruction": "",
-          "seconds": 1.9,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 below: [-19, 1]"
-      ],
-      "second": [
-        "remove",
-        "remove 'g * (1 - (m + 1) * x * y + m * x ** 2)' from dZ/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.5,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 0.7,
-          "class": "single stable state"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "range",
-        "range of Z0 below: [-19, 1]"
-      ],
-      "second": [
-        "remove",
-        "remove '- f * Z' from dZ/dt"
       ],
       "judged": {
         "symmetric-write": {
@@ -2043,9 +1844,9 @@
         },
         "threshold-write": {
           "status": "obstructed",
-          "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
-          "seconds": 4.8,
-          "class": "one-sided write"
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 6.2,
+          "class": "single stable state"
         }
       },
       "closes": true,
@@ -2053,12 +1854,168 @@
     },
     {
       "first": [
-        "remove",
-        "remove 'x * Z' from dy/dt"
+        "range",
+        "range of Z0 wider: [-19, 23]"
       ],
       "second": [
         "control",
-        "control = q over [0.25, 4]"
+        "control = m over [0.25, 4]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 3.4,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 5.0,
+          "class": "single stable state"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of Z0 wider: [-19, 23]"
+      ],
+      "second": [
+        "control",
+        "control = g over [0.25, 4]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 2.8,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 3.4,
+          "class": "single stable state"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of Z0 wider: [-19, 23]"
+      ],
+      "second": [
+        "control",
+        "control = f over [0.25, 4]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 2.5,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 6.6,
+          "class": "single stable state"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of Z0 wider: [-19, 23]"
+      ],
+      "second": [
+        "remove",
+        "remove 'x * Z' from dy/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 0.9,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 1.2,
+          "class": "single stable state"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of Z0 wider: [-19, 23]"
+      ],
+      "second": [
+        "remove",
+        "remove '+ m * x' from dy/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 1.2,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 1.4,
+          "class": "single stable state"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of Z0 wider: [-19, 23]"
+      ],
+      "second": [
+        "remove",
+        "remove '- (m + 1) * y' from dy/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 1.9,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 3.6,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of Z0 wider: [-19, 23]"
+      ],
+      "second": [
+        "remove",
+        "remove 'g * (1 - (m + 1) * x * y + m * x ** 2)' from dZ/dt"
       ],
       "judged": {
         "symmetric-write": {
@@ -2079,12 +2036,142 @@
     },
     {
       "first": [
+        "range",
+        "range of Z0 wider: [-19, 23]"
+      ],
+      "second": [
         "remove",
-        "remove 'x * Z' from dy/dt"
+        "remove '- f * Z' from dZ/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 4.4,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
+          "seconds": 5.0,
+          "class": "one-sided write"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of Z0 above: [3, 23]"
+      ],
+      "second": [
+        "control",
+        "control = q over [0.25, 4]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 2.5,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 5.1,
+          "class": "single stable state"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of Z0 above: [3, 23]"
       ],
       "second": [
         "control",
         "control = m over [0.25, 4]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 2.3,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 5.7,
+          "class": "single stable state"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of Z0 above: [3, 23]"
+      ],
+      "second": [
+        "control",
+        "control = g over [0.25, 4]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 2.1,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 3.5,
+          "class": "single stable state"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of Z0 above: [3, 23]"
+      ],
+      "second": [
+        "control",
+        "control = f over [0.25, 4]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 2.5,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "a single stable state: there is no second state to switch to",
+          "seconds": 3.7,
+          "class": "single stable state"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of Z0 above: [3, 23]"
+      ],
+      "second": [
+        "remove",
+        "remove 'x * Z' from dy/dt"
       ],
       "judged": {
         "symmetric-write": {
@@ -2096,7 +2183,7 @@
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 0.9,
+          "seconds": 0.6,
           "class": "single stable state"
         }
       },
@@ -2105,12 +2192,12 @@
     },
     {
       "first": [
-        "remove",
-        "remove 'x * Z' from dy/dt"
+        "range",
+        "range of Z0 above: [3, 23]"
       ],
       "second": [
-        "control",
-        "control = g over [0.25, 4]"
+        "remove",
+        "remove '+ m * x' from dy/dt"
       ],
       "judged": {
         "symmetric-write": {
@@ -2122,7 +2209,7 @@
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 1.1,
+          "seconds": 1.2,
           "class": "single stable state"
         }
       },
@@ -2131,77 +2218,25 @@
     },
     {
       "first": [
-        "remove",
-        "remove 'x * Z' from dy/dt"
-      ],
-      "second": [
-        "control",
-        "control = f over [0.25, 4]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.9,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 0.9,
-          "class": "single stable state"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "remove",
-        "remove 'x * Z' from dy/dt"
-      ],
-      "second": [
-        "range",
-        "range of Z0 wider: [-19, 23]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.5,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 0.7,
-          "class": "single stable state"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "remove",
-        "remove 'x * Z' from dy/dt"
-      ],
-      "second": [
         "range",
         "range of Z0 above: [3, 23]"
       ],
+      "second": [
+        "remove",
+        "remove '- (m + 1) * y' from dy/dt"
+      ],
       "judged": {
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.5,
+          "seconds": 1.8,
           "class": "no write point"
         },
         "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 0.7,
-          "class": "single stable state"
+          "status": "reached by a write field",
+          "obstruction": "",
+          "seconds": 2.0,
+          "class": "reached"
         }
       },
       "closes": true,
@@ -2209,60 +2244,8 @@
     },
     {
       "first": [
-        "remove",
-        "remove 'x * Z' from dy/dt"
-      ],
-      "second": [
         "range",
-        "range of Z0 below: [-19, 1]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.5,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 0.7,
-          "class": "single stable state"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "remove",
-        "remove 'x * Z' from dy/dt"
-      ],
-      "second": [
-        "remove",
-        "remove 'm * x' from dy/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "obstructed",
-          "obstruction": "no write point along the control",
-          "seconds": 0.5,
-          "class": "no write point"
-        },
-        "threshold-write": {
-          "status": "obstructed",
-          "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 0.6,
-          "class": "single stable state"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "remove",
-        "remove 'x * Z' from dy/dt"
+        "range of Z0 above: [3, 23]"
       ],
       "second": [
         "remove",
@@ -2284,7 +2267,33 @@
       },
       "closes": true,
       "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "range",
+        "range of Z0 above: [3, 23]"
+      ],
+      "second": [
+        "remove",
+        "remove '- f * Z' from dZ/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "obstructed",
+          "obstruction": "no write point along the control",
+          "seconds": 2.1,
+          "class": "no write point"
+        },
+        "threshold-write": {
+          "status": "obstructed",
+          "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
+          "seconds": 3.2,
+          "class": "one-sided write"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
     }
   ],
-  "open": 0
+  "open": 2
 }

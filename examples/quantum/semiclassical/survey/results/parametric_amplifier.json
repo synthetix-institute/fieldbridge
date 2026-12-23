@@ -5,11 +5,11 @@
   "source": "Castellanos-Beltran et al., Nat. Phys. 4, 929 (2008)",
   "kind": "authored quantum carrier (mean field + vacuum noise of the loss channel, truncated Wigner)"
  },
- "implementation_sha256": "00d68f6dff22a268cabe8185136bb790581c97d7193c6d4b12d052061e111e6d",
+ "implementation_sha256": "ec13c4ab2dde04beb0ef3da75dbaad318b217bd8f0e67c751f95df4ddf83dc13",
  "versions": {
   "python": "3.11.3",
-  "numpy": "1.26.0",
-  "scipy": "1.14.1"
+  "numpy": "1.26.4",
+  "scipy": "1.15.2"
  },
  "derivations": {
   "symmetric-write": {
@@ -38,11 +38,11 @@
   }
  },
  "seconds": {
-  "symmetric-write": 1.0,
+  "symmetric-write": 1.2,
   "threshold-write": 1.6,
-  "phase-locking": 1.3,
-  "completion": 0.4,
-  "changes": 49.1
+  "phase-locking": 1.4,
+  "completion": 0.6,
+  "changes": 208.3
  },
  "completion": {
   "write_points": []
@@ -53,13 +53,13 @@
    "symmetric-write": {
     "status": "obstructed",
     "obstruction": "no write point along the control",
-    "seconds": 0.4,
+    "seconds": 0.6,
     "class": "no write point"
    },
    "threshold-write": {
     "status": "obstructed",
     "obstruction": "a single stable state: there is no second state to switch to",
-    "seconds": 1.1,
+    "seconds": 1.0,
     "class": "single stable state"
    }
   },
@@ -70,22 +70,24 @@
     "judged": {
      "symmetric-write": {
       "status": "obstructed",
-      "obstruction": "vanishing cubic term: the quadratic and cubic terms of the reduced drift vanish at the write point and the leading term is -0.000167 s^5, so the canonical form is not the pitchfork and the swept-write",
-      "seconds": 0.5,
-      "class": "vanishing cubic"
+      "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep",
+      "seconds": 23.2,
+      "class": "one-sided write"
      },
      "threshold-write": {
-      "status": "obstructed",
-      "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 0.7,
-      "class": "single stable state"
+      "status": "reached",
+      "obstruction": "",
+      "seconds": 3.1,
+      "class": "reached"
      }
     },
-    "reaches": [],
+    "reaches": [
+     "threshold-write"
+    ],
     "changed": {
      "symmetric-write": [
       "no write point",
-      "vanishing cubic"
+      "one-sided write"
      ]
     },
     "step": true
@@ -97,13 +99,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.4,
+      "seconds": 0.6,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 0.9,
+      "seconds": 1.1,
       "class": "single stable state"
      }
     },
@@ -117,22 +119,24 @@
     "judged": {
      "symmetric-write": {
       "status": "obstructed",
-      "obstruction": "vanishing cubic term: the quadratic and cubic terms of the reduced drift vanish at the write point and the leading term is -0.0001 s^5, so the canonical form is not the pitchfork and the swept-write t",
-      "seconds": 0.4,
-      "class": "vanishing cubic"
+      "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep",
+      "seconds": 43.2,
+      "class": "one-sided write"
      },
      "threshold-write": {
-      "status": "obstructed",
-      "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 1.1,
-      "class": "single stable state"
+      "status": "reached",
+      "obstruction": "",
+      "seconds": 8.7,
+      "class": "reached"
      }
     },
-    "reaches": [],
+    "reaches": [
+     "threshold-write"
+    ],
     "changed": {
      "symmetric-write": [
       "no write point",
-      "vanishing cubic"
+      "one-sided write"
      ]
     },
     "step": true
@@ -144,17 +148,19 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "vanishing cubic term: the quadratic and cubic terms of the reduced drift vanish at the write point and the leading term is -0.0001 s^5, so the canonical form is not the pitchfork and the swept-write t",
-      "seconds": 0.3,
+      "seconds": 23.4,
       "class": "vanishing cubic"
      },
      "threshold-write": {
-      "status": "obstructed",
-      "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 1.0,
-      "class": "single stable state"
+      "status": "reached",
+      "obstruction": "",
+      "seconds": 7.2,
+      "class": "reached"
      }
     },
-    "reaches": [],
+    "reaches": [
+     "threshold-write"
+    ],
     "changed": {
      "symmetric-write": [
       "no write point",
@@ -169,22 +175,24 @@
     "judged": {
      "symmetric-write": {
       "status": "obstructed",
-      "obstruction": "vanishing cubic term: the quadratic and cubic terms of the reduced drift vanish at the write point and the leading term is -0.0001 s^5, so the canonical form is not the pitchfork and the swept-write t",
-      "seconds": 0.4,
-      "class": "vanishing cubic"
+      "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep",
+      "seconds": 20.0,
+      "class": "one-sided write"
      },
      "threshold-write": {
-      "status": "obstructed",
-      "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 1.0,
-      "class": "single stable state"
+      "status": "reached",
+      "obstruction": "",
+      "seconds": 5.9,
+      "class": "reached"
      }
     },
-    "reaches": [],
+    "reaches": [
+     "threshold-write"
+    ],
     "changed": {
      "symmetric-write": [
       "no write point",
-      "vanishing cubic"
+      "one-sided write"
      ]
     },
     "step": true
@@ -196,13 +204,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.3,
+      "seconds": 0.4,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 0.6,
+      "seconds": 0.7,
       "class": "single stable state"
      }
     },
@@ -217,13 +225,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.9,
+      "seconds": 9.4,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 2.4,
+      "seconds": 10.8,
       "class": "reached"
      }
     },
@@ -240,7 +248,7 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.3,
+      "seconds": 0.5,
       "class": "no write point"
      },
      "threshold-write": {
@@ -261,13 +269,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "vanishing cubic term: the quadratic and cubic terms of the reduced drift vanish at the write point and the leading term is -0.0002 s^5, so the canonical form is not the pitchfork and the swept-write t",
-      "seconds": 1.0,
+      "seconds": 7.6,
       "class": "vanishing cubic"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 3.0,
+      "seconds": 13.3,
       "class": "reached"
      }
     },
