@@ -28,10 +28,9 @@ The supplied model: symmetric-write several critical directions; threshold-write
 
 ## Pairs of changes
 
-143 pairs; 7 open.
+143 pairs; 6 open.
 
-- control = K over [1.25, 20], then range of K above: [20, 207.5]: a reason for stopping that no single change produces (threshold-write: no settled state).
-- control = K over [1.25, 20], then range of K below: [-186.2, 1.25]: a reason for stopping that no single change produces (symmetric-write: oscillation; threshold-write: no settled state).
+- control = K over [1.25, 20], then range of K below: [-186.2, 1.25]: a reason for stopping that no single change produces (symmetric-write: oscillation).
 - control = Delta over [0.125, 2], then range of Delta below: [-18.62, 0.125]: a reason for stopping that no single change produces (symmetric-write: distant branch).
 - remove '- 0.5*kappa*x1' from dx1/dt, then control = J over [-2, -0.125]: a reason for stopping that no single change produces (symmetric-write: distant branch).
 - remove '- J*(y2 + y3)' from dx1/dt, then control = J over [-2, -0.125]: a reason for stopping that no single change produces (symmetric-write: one-sided write).

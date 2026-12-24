@@ -5,7 +5,7 @@
   "source": "Frattini, N. E., Vool, U., Shankar, S., Narla, A., Sliwa, K. M., Devoret, M. H., '3-wave mixing Josephson dipole element', Appl. Phys. Lett. 110, 222603 (2017), arXiv:1702.00869 (full text); Frattini, N. E., Sivak, V. V., Lingenfelter, A., Shankar, S., Devoret, M. H., 'Optimizing the nonlinearity and dissipation of a SNAIL parametric amplifier for dynamic range', Phys. Rev. Applied 10, 054020 (2018), arXiv:1806.06093 (partial full text); Sivak, V. V., Frattini, N. E., Joshi, V. R., Lingenfelter, A., Shankar, S., Devoret, M. H., 'Kerr-free three-wave mixing in superconducting quantum circuits', Phys. Rev. Applied 11, 054060 (2019), arXiv:1902.10575 (full text); Esposito, M., Ranadive, A., Planat, L., Roch, N., 'Perspective on traveling wave microwave parametric amplifiers', Appl. Phys. Lett. 119, 120501 (2021), arXiv:2107.13033 (full text)",
   "kind": "classical image of census entry 20: SNAIL three-wave-mixing element and SNAIL parametric amplifier (SPA)"
  },
- "implementation_sha256": "ec13c4ab2dde04beb0ef3da75dbaad318b217bd8f0e67c751f95df4ddf83dc13",
+ "implementation_sha256": "dd596bcbfd1ef4d62b7bec6641b48a2ff4e5ddb5f6a0c5b904427fb8d6f209d0",
  "versions": {
   "python": "3.11.3",
   "numpy": "1.26.4",
@@ -74,11 +74,11 @@
   }
  },
  "seconds": {
-  "symmetric-write": 16.0,
-  "threshold-write": 15.6,
-  "phase-locking": 3.7,
-  "completion": 120.1,
-  "changes": 155.9
+  "symmetric-write": 13.8,
+  "threshold-write": 10.7,
+  "phase-locking": 2.6,
+  "completion": 78.1,
+  "changes": 144.5
  },
  "completion": {
   "write_points": [
@@ -711,7 +711,8 @@
         0.01825,
         0.98175
        ]
-      ]
+      ],
+      "diverged": 0.0
      },
      "write_class": "linear-stage write"
     }
@@ -724,13 +725,13 @@
    "symmetric-write": {
     "status": "reached",
     "obstruction": "",
-    "seconds": 8.3,
+    "seconds": 5.5,
     "class": "reached"
    },
    "threshold-write": {
     "status": "reached by a write field",
     "obstruction": "",
-    "seconds": 12.1,
+    "seconds": 9.7,
     "class": "reached"
    }
   },
@@ -742,13 +743,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 5.0,
+      "seconds": 4.2,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 6.9,
+      "seconds": 8.2,
       "class": "reached"
      }
     },
@@ -763,13 +764,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 5.8,
+      "seconds": 5.9,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 8.4,
+      "seconds": 8.5,
       "class": "reached"
      }
     },
@@ -784,13 +785,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 16.3,
+      "seconds": 17.4,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 18.1,
+      "seconds": 18.7,
       "class": "reached"
      }
     },
@@ -805,13 +806,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 7.9,
+      "seconds": 7.0,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 8.4,
+      "seconds": 7.5,
       "class": "reached"
      }
     },
@@ -826,7 +827,7 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.5,
+      "seconds": 0.6,
       "class": "no write point"
      },
      "threshold-write": {
@@ -847,13 +848,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 7.5,
+      "seconds": 4.1,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 7.7,
+      "seconds": 7.2,
       "class": "reached"
      }
     },
@@ -868,13 +869,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.8,
+      "seconds": 0.5,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 1.2,
+      "seconds": 0.6,
       "class": "single stable state"
      }
     },
@@ -889,13 +890,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 5.3,
+      "seconds": 5.8,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 7.5,
+      "seconds": 6.6,
       "class": "reached"
      }
     },

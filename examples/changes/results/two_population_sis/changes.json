@@ -1,6 +1,6 @@
 {
   "command": "changes",
-  "implementation_sha256": "ec13c4ab2dde04beb0ef3da75dbaad318b217bd8f0e67c751f95df4ddf83dc13",
+  "implementation_sha256": "dd596bcbfd1ef4d62b7bec6641b48a2ff4e5ddb5f6a0c5b904427fb8d6f209d0",
   "versions": {
     "python": "3.11.3",
     "numpy": "1.26.4",
@@ -43,13 +43,13 @@
     "symmetric-write": {
       "status": "reached after unfolding",
       "obstruction": "",
-      "seconds": 21.3,
+      "seconds": 19.5,
       "class": "reached"
     },
     "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 11.2,
+      "seconds": 9.6,
       "class": "reached"
     }
   },
@@ -61,13 +61,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the cusp gamma = 0.7408, beta = 2.553 joins unstable states: another direction grows there at the rate 0.107",
-          "seconds": 69.6,
+          "seconds": 75.6,
           "class": "one-sided write"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 6.9,
+          "seconds": 4.6,
           "class": "reached"
         }
       },
@@ -82,70 +82,7 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 17.4,
-          "class": "reached"
-        },
-        "threshold-write": {
-          "status": "reached",
-          "obstruction": "",
-          "seconds": 6.5,
-          "class": "reached"
-        }
-      },
-      "reaches": [],
-      "changed": {},
-      "step": false
-    },
-    {
-      "kind": "control",
-      "what": "control = d_1 over [1, 16]",
-      "judged": {
-        "symmetric-write": {
-          "status": "reached after unfolding",
-          "obstruction": "",
-          "seconds": 42.1,
-          "class": "reached"
-        },
-        "threshold-write": {
-          "status": "reached",
-          "obstruction": "",
-          "seconds": 8.1,
-          "class": "reached"
-        }
-      },
-      "reaches": [],
-      "changed": {},
-      "step": false
-    },
-    {
-      "kind": "control",
-      "what": "control = d_2 over [0.75, 12]",
-      "judged": {
-        "symmetric-write": {
-          "status": "reached after unfolding",
-          "obstruction": "",
-          "seconds": 19.2,
-          "class": "reached"
-        },
-        "threshold-write": {
-          "status": "reached",
-          "obstruction": "",
-          "seconds": 7.0,
-          "class": "reached"
-        }
-      },
-      "reaches": [],
-      "changed": {},
-      "step": false
-    },
-    {
-      "kind": "control",
-      "what": "control = d_3 over [0.75, 12]",
-      "judged": {
-        "symmetric-write": {
-          "status": "reached after unfolding",
-          "obstruction": "",
-          "seconds": 21.2,
+          "seconds": 14.2,
           "class": "reached"
         },
         "threshold-write": {
@@ -161,18 +98,81 @@
     },
     {
       "kind": "control",
-      "what": "control = d_4 over [1, 16]",
+      "what": "control = d_1 over [1, 16]",
       "judged": {
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 38.3,
+          "seconds": 37.2,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 8.2,
+          "seconds": 7.5,
+          "class": "reached"
+        }
+      },
+      "reaches": [],
+      "changed": {},
+      "step": false
+    },
+    {
+      "kind": "control",
+      "what": "control = d_2 over [0.75, 12]",
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 18.3,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 6.4,
+          "class": "reached"
+        }
+      },
+      "reaches": [],
+      "changed": {},
+      "step": false
+    },
+    {
+      "kind": "control",
+      "what": "control = d_3 over [0.75, 12]",
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 18.5,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 7.4,
+          "class": "reached"
+        }
+      },
+      "reaches": [],
+      "changed": {},
+      "step": false
+    },
+    {
+      "kind": "control",
+      "what": "control = d_4 over [1, 16]",
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 35.5,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 6.1,
           "class": "reached"
         }
       },
@@ -187,13 +187,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 12.1,
+          "seconds": 8.1,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 8.8,
+          "seconds": 8.3,
           "class": "reached"
         }
       },
@@ -208,13 +208,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 11.6,
+          "seconds": 10.2,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 9.9,
+          "seconds": 8.5,
           "class": "reached"
         }
       },
@@ -229,13 +229,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 15.9,
+          "seconds": 13.6,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 5.6,
+          "seconds": 4.5,
           "class": "reached"
         }
       },
@@ -256,7 +256,7 @@
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.2,
+          "seconds": 1.9,
           "class": "reached"
         }
       },
@@ -271,13 +271,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 6.8,
+          "seconds": 5.9,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 8.3,
+          "seconds": 6.7,
           "class": "reached"
         }
       },
@@ -292,13 +292,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 5.5,
+          "seconds": 4.8,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 4.6,
+          "seconds": 4.7,
           "class": "reached"
         }
       },
@@ -313,13 +313,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 9.1,
+          "seconds": 9.0,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 8.0,
+          "seconds": 8.8,
           "class": "reached"
         }
       },
@@ -334,13 +334,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 6.0,
+          "seconds": 5.8,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 6.6,
+          "seconds": 5.5,
           "class": "reached"
         }
       },
@@ -355,13 +355,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 5.0,
+          "seconds": 4.9,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 4.4,
+          "seconds": 3.0,
           "class": "reached"
         }
       },
@@ -376,13 +376,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 9.1,
+          "seconds": 5.1,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 8.5,
+          "seconds": 6.4,
           "class": "reached"
         }
       },
@@ -407,13 +407,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 41.7,
+          "seconds": 30.7,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 7.9,
+          "seconds": 5.1,
           "class": "reached"
         }
       },
@@ -433,13 +433,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 14.8,
+          "seconds": 10.6,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 6.2,
+          "seconds": 3.6,
           "class": "reached"
         }
       },
@@ -485,13 +485,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 20.4,
+          "seconds": 18.6,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 7.3,
+          "seconds": 6.1,
           "class": "reached"
         }
       },
@@ -511,13 +511,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 21.2,
+          "seconds": 17.9,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 5.7,
+          "seconds": 7.2,
           "class": "reached"
         }
       },
@@ -537,13 +537,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 30.1,
+          "seconds": 37.2,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 4.9,
+          "seconds": 6.4,
           "class": "reached"
         }
       },
@@ -563,13 +563,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 10.2,
+          "seconds": 9.7,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 9.0,
+          "seconds": 7.9,
           "class": "reached"
         }
       },
@@ -589,13 +589,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 10.7,
+          "seconds": 9.8,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 6.6,
+          "seconds": 8.0,
           "class": "reached"
         }
       },
@@ -615,13 +615,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 8.1,
+          "seconds": 8.2,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 3.7,
+          "seconds": 4.7,
           "class": "reached"
         }
       },
@@ -641,13 +641,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.0,
+          "seconds": 1.2,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 3.1,
+          "seconds": 3.0,
           "class": "reached"
         }
       },
@@ -673,7 +673,7 @@
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 1.4,
+          "seconds": 0.9,
           "class": "reached"
         }
       },
@@ -693,13 +693,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the fold reaches the bound tau >= 0 at tau = 0, beta = 4 before its quadratic coefficient vanishes: a cusp a",
-          "seconds": 15.2,
+          "seconds": 17.2,
           "class": "one-sided write"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 3.3,
+          "seconds": 3.9,
           "class": "reached"
         }
       },
@@ -719,13 +719,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 3.8,
+          "seconds": 4.5,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 3.4,
+          "seconds": 3.3,
           "class": "reached"
         }
       },
@@ -745,13 +745,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 6.3,
+          "seconds": 8.5,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 8.6,
+          "seconds": 8.2,
           "class": "reached"
         }
       },
@@ -771,13 +771,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the fold reaches the bound tau >= 0 at tau = 0, beta = 4 before its quadratic coefficient vanishes: a cusp a",
-          "seconds": 12.7,
+          "seconds": 12.6,
           "class": "one-sided write"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 3.3,
+          "seconds": 4.1,
           "class": "reached"
         }
       },
@@ -797,13 +797,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 3.8,
+          "seconds": 3.6,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 3.3,
+          "seconds": 3.2,
           "class": "reached"
         }
       },
@@ -823,13 +823,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 7.1,
+          "seconds": 8.1,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 8.0,
+          "seconds": 8.2,
           "class": "reached"
         }
       },
@@ -849,13 +849,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 40.6,
+          "seconds": 33.3,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 7.0,
+          "seconds": 6.7,
           "class": "reached"
         }
       },
@@ -875,13 +875,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the cusp gamma = 0.7408, beta = 2.553 joins unstable states: another direction grows there at the rate 0.107",
-          "seconds": 43.4,
+          "seconds": 69.1,
           "class": "one-sided write"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 5.7,
+          "seconds": 5.3,
           "class": "reached"
         }
       },
@@ -901,13 +901,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 28.0,
+          "seconds": 22.7,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 4.5,
+          "seconds": 7.8,
           "class": "reached"
         }
       },
@@ -927,13 +927,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 12.9,
+          "seconds": 20.1,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 4.4,
+          "seconds": 7.3,
           "class": "reached"
         }
       },
@@ -953,13 +953,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 15.4,
+          "seconds": 21.2,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 4.3,
+          "seconds": 7.5,
           "class": "reached"
         }
       },
@@ -979,13 +979,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 22.2,
+          "seconds": 35.9,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 6.4,
+          "seconds": 8.0,
           "class": "reached"
         }
       },
@@ -1005,13 +1005,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 9.3,
+          "seconds": 7.1,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 6.5,
+          "seconds": 5.8,
           "class": "reached"
         }
       },
@@ -1031,13 +1031,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 9.9,
+          "seconds": 7.3,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 7.2,
+          "seconds": 8.2,
           "class": "reached"
         }
       },
@@ -1057,13 +1057,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 8.2,
+          "seconds": 14.6,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 2.3,
+          "seconds": 3.9,
           "class": "reached"
         }
       },
@@ -1083,13 +1083,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.5,
+          "seconds": 0.4,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 1.5,
+          "seconds": 1.0,
           "class": "reached"
         }
       },
@@ -1109,7 +1109,7 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 4.1,
+          "seconds": 2.3,
           "class": "no write point"
         },
         "threshold-write": {
@@ -1135,7 +1135,7 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 6.7,
+          "seconds": 9.0,
           "class": "reached"
         },
         "threshold-write": {
@@ -1161,13 +1161,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 2.5,
+          "seconds": 2.4,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 2.8,
+          "seconds": 1.9,
           "class": "reached"
         }
       },
@@ -1187,33 +1187,7 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 4.7,
-          "class": "reached"
-        },
-        "threshold-write": {
-          "status": "reached",
-          "obstruction": "",
           "seconds": 3.8,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = gamma over [0.25, 4]"
-      ],
-      "second": [
-        "remove",
-        "remove 'tau*(1-y_2)*(d_3*y_1+d_4*y_2)' from dy_2/dt"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "reached after unfolding",
-          "obstruction": "",
-          "seconds": 5.4,
           "class": "reached"
         },
         "threshold-write": {
@@ -1233,19 +1207,45 @@
       ],
       "second": [
         "remove",
+        "remove 'tau*(1-y_2)*(d_3*y_1+d_4*y_2)' from dy_2/dt"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 6.9,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 2.2,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "control",
+        "control = gamma over [0.25, 4]"
+      ],
+      "second": [
+        "remove",
         "remove '+beta*h_2*(1-y_2)*y_2**2' from dy_2/dt"
       ],
       "judged": {
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 2.4,
+          "seconds": 2.2,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 3.1,
+          "seconds": 1.8,
           "class": "reached"
         }
       },
@@ -1271,7 +1271,7 @@
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 3.6,
+          "seconds": 5.0,
           "class": "reached"
         }
       },
@@ -1291,13 +1291,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 26.9,
+          "seconds": 43.5,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 6.3,
+          "seconds": 5.3,
           "class": "reached"
         }
       },
@@ -1317,13 +1317,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the cusp gamma = 0.7408, beta = 2.553 joins unstable states: another direction grows there at the rate 0.107",
-          "seconds": 39.7,
+          "seconds": 73.3,
           "class": "one-sided write"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 3.9,
+          "seconds": 6.0,
           "class": "reached"
         }
       },
@@ -1343,59 +1343,7 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 8.9,
-          "class": "reached"
-        },
-        "threshold-write": {
-          "status": "reached",
-          "obstruction": "",
-          "seconds": 3.5,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = d_1 over [1, 16]"
-      ],
-      "second": [
-        "control",
-        "control = d_2 over [0.75, 12]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "reached after unfolding",
-          "obstruction": "",
-          "seconds": 11.9,
-          "class": "reached"
-        },
-        "threshold-write": {
-          "status": "reached",
-          "obstruction": "",
-          "seconds": 4.2,
-          "class": "reached"
-        }
-      },
-      "closes": true,
-      "why": "equals a known outcome"
-    },
-    {
-      "first": [
-        "control",
-        "control = d_1 over [1, 16]"
-      ],
-      "second": [
-        "control",
-        "control = d_3 over [0.75, 12]"
-      ],
-      "judged": {
-        "symmetric-write": {
-          "status": "reached after unfolding",
-          "obstruction": "",
-          "seconds": 12.4,
+          "seconds": 15.1,
           "class": "reached"
         },
         "threshold-write": {
@@ -1415,19 +1363,71 @@
       ],
       "second": [
         "control",
+        "control = d_2 over [0.75, 12]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 14.4,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 6.6,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "control",
+        "control = d_1 over [1, 16]"
+      ],
+      "second": [
+        "control",
+        "control = d_3 over [0.75, 12]"
+      ],
+      "judged": {
+        "symmetric-write": {
+          "status": "reached after unfolding",
+          "obstruction": "",
+          "seconds": 18.9,
+          "class": "reached"
+        },
+        "threshold-write": {
+          "status": "reached",
+          "obstruction": "",
+          "seconds": 6.8,
+          "class": "reached"
+        }
+      },
+      "closes": true,
+      "why": "equals a known outcome"
+    },
+    {
+      "first": [
+        "control",
+        "control = d_1 over [1, 16]"
+      ],
+      "second": [
+        "control",
         "control = d_4 over [1, 16]"
       ],
       "judged": {
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 22.0,
+          "seconds": 32.8,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 4.5,
+          "seconds": 7.2,
           "class": "reached"
         }
       },
@@ -1447,13 +1447,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 6.9,
+          "seconds": 10.6,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 5.7,
+          "seconds": 6.3,
           "class": "reached"
         }
       },
@@ -1473,13 +1473,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 7.1,
+          "seconds": 10.8,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 5.7,
+          "seconds": 9.8,
           "class": "reached"
         }
       },
@@ -1499,13 +1499,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 22.8,
+          "seconds": 33.2,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 9.6,
+          "seconds": 6.6,
           "class": "reached"
         }
       },
@@ -1525,13 +1525,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the cusp gamma = 1.067, d_1 = 4 joins unstable states: another direction grows there at the rate 0.1; the fo",
-          "seconds": 20.7,
+          "seconds": 33.3,
           "class": "one-sided write"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 5.8,
+          "seconds": 9.4,
           "class": "reached"
         }
       },
@@ -1551,13 +1551,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 3.4,
+          "seconds": 5.9,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 4.2,
+          "seconds": 5.7,
           "class": "reached"
         }
       },
@@ -1577,13 +1577,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 4.1,
+          "seconds": 4.0,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 4.5,
+          "seconds": 4.7,
           "class": "reached"
         }
       },
@@ -1603,7 +1603,7 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.1,
+          "seconds": 2.2,
           "class": "no write point"
         },
         "threshold-write": {
@@ -1629,7 +1629,7 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 5.6,
+          "seconds": 4.8,
           "class": "no write point"
         },
         "threshold-write": {
@@ -1655,13 +1655,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 4.1,
+          "seconds": 3.9,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 4.3,
+          "seconds": 4.4,
           "class": "reached"
         }
       },
@@ -1681,13 +1681,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the cusp tau = 0.2481, d_1 = -2.614 lies beyond the bound d_1 >= 0; the fold reaches the bound d_1 >= 0 at b",
-          "seconds": 25.5,
+          "seconds": 27.4,
           "class": "one-sided write"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 2.6,
+          "seconds": 3.6,
           "class": "reached"
         }
       },
@@ -1707,13 +1707,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 6.9,
+          "seconds": 8.6,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 5.7,
+          "seconds": 8.4,
           "class": "reached"
         }
       },
@@ -1733,13 +1733,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 28.8,
+          "seconds": 40.0,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 6.9,
+          "seconds": 5.0,
           "class": "reached"
         }
       },
@@ -1759,7 +1759,7 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the cusp gamma = 0.7408, beta = 2.553 joins unstable states: another direction grows there at the rate 0.107",
-          "seconds": 45.1,
+          "seconds": 51.1,
           "class": "one-sided write"
         },
         "threshold-write": {
@@ -1791,7 +1791,7 @@
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 3.6,
+          "seconds": 3.5,
           "class": "reached"
         }
       },
@@ -1811,13 +1811,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 21.4,
+          "seconds": 22.8,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 4.6,
+          "seconds": 4.7,
           "class": "reached"
         }
       },
@@ -1837,13 +1837,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 12.4,
+          "seconds": 13.0,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 4.3,
+          "seconds": 4.4,
           "class": "reached"
         }
       },
@@ -1863,13 +1863,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 21.3,
+          "seconds": 20.9,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 4.5,
+          "seconds": 4.6,
           "class": "reached"
         }
       },
@@ -1895,7 +1895,7 @@
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 5.6,
+          "seconds": 6.3,
           "class": "reached"
         }
       },
@@ -1915,13 +1915,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 9.2,
+          "seconds": 7.0,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 10.0,
+          "seconds": 5.7,
           "class": "reached"
         }
       },
@@ -1941,13 +1941,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 16.7,
+          "seconds": 10.2,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 5.6,
+          "seconds": 3.2,
           "class": "reached"
         }
       },
@@ -1967,13 +1967,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 4.6,
+          "seconds": 2.5,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 5.2,
+          "seconds": 3.1,
           "class": "reached"
         }
       },
@@ -1993,13 +1993,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 3.7,
+          "seconds": 2.5,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 4.9,
+          "seconds": 2.9,
           "class": "reached"
         }
       },
@@ -2019,13 +2019,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 7.1,
+          "seconds": 4.0,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 8.0,
+          "seconds": 4.5,
           "class": "reached"
         }
       },
@@ -2045,13 +2045,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 3.6,
+          "seconds": 2.1,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 3.6,
+          "seconds": 2.5,
           "class": "reached"
         }
       },
@@ -2071,13 +2071,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 7.9,
+          "seconds": 4.7,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 8.6,
+          "seconds": 5.0,
           "class": "single stable state"
         }
       },
@@ -2097,13 +2097,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 7.5,
+          "seconds": 4.1,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 8.2,
+          "seconds": 4.7,
           "class": "reached"
         }
       },
@@ -2123,13 +2123,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.9,
+          "seconds": 2.1,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 3.8,
+          "seconds": 2.5,
           "class": "reached"
         }
       },
@@ -2149,13 +2149,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 8.6,
+          "seconds": 5.8,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 7.3,
+          "seconds": 4.4,
           "class": "reached"
         }
       },
@@ -2175,13 +2175,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 45.4,
+          "seconds": 28.2,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 5.3,
+          "seconds": 4.9,
           "class": "reached"
         }
       },
@@ -2201,13 +2201,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the cusp gamma = 0.7408, beta = 2.553 joins unstable states: another direction grows there at the rate 0.107",
-          "seconds": 46.8,
+          "seconds": 46.6,
           "class": "one-sided write"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 4.9,
+          "seconds": 3.5,
           "class": "reached"
         }
       },
@@ -2227,13 +2227,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 14.5,
+          "seconds": 9.4,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 6.0,
+          "seconds": 3.4,
           "class": "reached"
         }
       },
@@ -2253,13 +2253,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 22.0,
+          "seconds": 22.2,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 4.6,
+          "seconds": 4.4,
           "class": "reached"
         }
       },
@@ -2279,7 +2279,7 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 11.2,
+          "seconds": 11.5,
           "class": "reached"
         },
         "threshold-write": {
@@ -2305,13 +2305,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 21.8,
+          "seconds": 20.9,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 4.5,
+          "seconds": 4.4,
           "class": "reached"
         }
       },
@@ -2331,7 +2331,7 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 6.9,
+          "seconds": 7.0,
           "class": "reached"
         },
         "threshold-write": {
@@ -2363,7 +2363,7 @@
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 5.6,
+          "seconds": 5.7,
           "class": "reached"
         }
       },
@@ -2461,7 +2461,7 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 4.1,
+          "seconds": 4.0,
           "class": "no write point"
         },
         "threshold-write": {
@@ -2513,7 +2513,7 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 5.8,
+          "seconds": 5.9,
           "class": "reached"
         },
         "threshold-write": {
@@ -2539,7 +2539,7 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 4.2,
+          "seconds": 4.3,
           "class": "no write point"
         },
         "threshold-write": {
@@ -2571,7 +2571,7 @@
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 2.5,
+          "seconds": 2.4,
           "class": "reached"
         }
       },
@@ -2591,13 +2591,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 4.6,
+          "seconds": 4.5,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 4.9,
+          "seconds": 4.8,
           "class": "single stable state"
         }
       },
@@ -2617,13 +2617,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 26.5,
+          "seconds": 28.1,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 5.1,
+          "seconds": 5.0,
           "class": "reached"
         }
       },
@@ -2643,13 +2643,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the cusp gamma = 0.7408, beta = 2.553 joins unstable states: another direction grows there at the rate 0.107",
-          "seconds": 35.9,
+          "seconds": 45.7,
           "class": "one-sided write"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 3.5,
+          "seconds": 3.4,
           "class": "reached"
         }
       },
@@ -2669,7 +2669,7 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 8.4,
+          "seconds": 9.5,
           "class": "reached"
         },
         "threshold-write": {
@@ -2695,7 +2695,7 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 21.9,
+          "seconds": 22.4,
           "class": "reached"
         },
         "threshold-write": {
@@ -2721,13 +2721,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 11.5,
+          "seconds": 11.1,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 4.3,
+          "seconds": 4.2,
           "class": "reached"
         }
       },
@@ -2747,13 +2747,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 12.8,
+          "seconds": 12.2,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 4.5,
+          "seconds": 4.2,
           "class": "reached"
         }
       },
@@ -2773,13 +2773,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 7.0,
+          "seconds": 6.9,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 5.7,
+          "seconds": 5.6,
           "class": "reached"
         }
       },
@@ -2799,13 +2799,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 7.0,
+          "seconds": 6.9,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 9.8,
+          "seconds": 5.5,
           "class": "reached"
         }
       },
@@ -2825,13 +2825,13 @@
         "symmetric-write": {
           "status": "reached after unfolding",
           "obstruction": "",
-          "seconds": 26.0,
+          "seconds": 22.2,
           "class": "reached"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 8.1,
+          "seconds": 6.1,
           "class": "reached"
         }
       },
@@ -2851,13 +2851,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the cusp d_3 = 1327, d_4 = -182.5 lies beyond the bound d_4 >= 0",
-          "seconds": 20.2,
+          "seconds": 20.3,
           "class": "one-sided write"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 4.6,
+          "seconds": 4.5,
           "class": "reached"
         }
       },
@@ -2909,7 +2909,7 @@
         "threshold-write": {
           "status": "reached by a write field",
           "obstruction": "",
-          "seconds": 4.2,
+          "seconds": 4.3,
           "class": "reached"
         }
       },
@@ -2929,13 +2929,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the cusp tau = 0.2481, d_4 = -2.614 lies beyond the bound d_4 >= 0; the fold reaches the bound d_4 >= 0 at b",
-          "seconds": 24.5,
+          "seconds": 26.0,
           "class": "one-sided write"
         },
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 2.3,
+          "seconds": 2.2,
           "class": "reached"
         }
       },
@@ -2961,7 +2961,7 @@
         "threshold-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 5.8,
+          "seconds": 5.7,
           "class": "reached"
         }
       },
@@ -3007,7 +3007,7 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 1.9,
+          "seconds": 2.0,
           "class": "no write point"
         },
         "threshold-write": {
@@ -3033,7 +3033,7 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 4.4,
+          "seconds": 4.5,
           "class": "no write point"
         },
         "threshold-write": {

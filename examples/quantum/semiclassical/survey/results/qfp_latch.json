@@ -5,7 +5,7 @@
   "source": "Berkley, A. J., Johnson, M. W., Bunyk, P., Harris, R., Johansson, J., Lanting, T., Ladizinsky, E., Tolkacheva, E., Amin, M. H. S., Rose, G., 'A scalable readout system for a superconducting adiabatic quantum optimization system', Supercond. Sci. Technol. 23, 105014 (2010), arXiv:0905.0891 (full text of the ar5iv rendering, read through a summarising fetch; equations and values as returned); Harris, R. et al., 'Experimental demonstration of a robust and scalable flux qubit', Phys. Rev. B 81, 134510 (2010), arXiv:0909.4321 (full text)",
   "kind": "classical image of census entry 15: Quantum flux parametron (QFP) latch in annealing processors"
  },
- "implementation_sha256": "ec13c4ab2dde04beb0ef3da75dbaad318b217bd8f0e67c751f95df4ddf83dc13",
+ "implementation_sha256": "dd596bcbfd1ef4d62b7bec6641b48a2ff4e5ddb5f6a0c5b904427fb8d6f209d0",
  "versions": {
   "python": "3.11.3",
   "numpy": "1.26.4",
@@ -70,11 +70,11 @@
   }
  },
  "seconds": {
-  "symmetric-write": 7.4,
+  "symmetric-write": 8.1,
   "threshold-write": 2.8,
-  "phase-locking": 1.3,
-  "completion": 98.5,
-  "changes": 92.3
+  "phase-locking": 1.5,
+  "completion": 66.1,
+  "changes": 70.4
  },
  "completion": {
   "write_points": [
@@ -707,7 +707,8 @@
         0.0205,
         0.9795
        ]
-      ]
+      ],
+      "diverged": 0.0
      },
      "write_class": "linear-stage write"
     }
@@ -720,13 +721,13 @@
    "symmetric-write": {
     "status": "reached",
     "obstruction": "",
-    "seconds": 2.2,
+    "seconds": 1.9,
     "class": "reached"
    },
    "threshold-write": {
     "status": "obstructed",
     "obstruction": "a single stable state: there is no second state to switch to",
-    "seconds": 2.4,
+    "seconds": 1.2,
     "class": "single stable state"
    }
   },
@@ -738,7 +739,7 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.6,
+      "seconds": 0.4,
       "class": "no write point"
      },
      "threshold-write": {
@@ -759,13 +760,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.7,
+      "seconds": 0.3,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 0.8,
+      "seconds": 0.4,
       "class": "single stable state"
      }
     },
@@ -786,7 +787,7 @@
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 0.7,
+      "seconds": 0.4,
       "class": "single stable state"
      }
     },
@@ -801,13 +802,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 4.3,
+      "seconds": 2.5,
       "class": "reached"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 3.9,
+      "seconds": 3.1,
       "class": "single stable state"
      }
     },
@@ -822,13 +823,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 4.2,
+      "seconds": 2.6,
       "class": "reached"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 3.2,
+      "seconds": 3.0,
       "class": "single stable state"
      }
     },
@@ -843,7 +844,7 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 1.8,
+      "seconds": 2.0,
       "class": "reached"
      },
      "threshold-write": {
@@ -864,13 +865,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-      "seconds": 12.6,
+      "seconds": 6.4,
       "class": "several critical directions"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 13.7,
+      "seconds": 9.3,
       "class": "oscillation"
      }
     },
@@ -890,13 +891,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "the drift vanishes along the critical direction: the write point is a line of states and no state is chosen",
-      "seconds": 1.6,
+      "seconds": 1.4,
       "class": "unclassified"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
-      "seconds": 5.1,
+      "seconds": 5.2,
       "class": "one-sided write"
      }
     },
@@ -922,7 +923,7 @@
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 0.5,
+      "seconds": 0.4,
       "class": "single stable state"
      }
     },

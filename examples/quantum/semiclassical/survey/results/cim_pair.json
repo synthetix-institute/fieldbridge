@@ -5,7 +5,7 @@
   "source": "Yamamoto, Y., Aihara, K., Leleu, T., Kawarabayashi, K., Kako, S., Fejer, M., Inoue, K., Takesue, H., 'Coherent Ising machines - optical neural networks operating at the quantum limit', npj Quantum Inf. 3, 49 (2017) (full text of the nature.com page through summarising fetches; equation numbers as returned there); Marandi, A., Wang, Z., Takata, K., Byer, R. L., Yamamoto, Y., 'Network of time-multiplexed optical parametric oscillators as a coherent Ising machine', Nat. Photonics 8, 937 (2014), DOI 10.1038/nphoton.2014.249, arXiv:1407.2871 (ar5iv full text through a summarising fetch)",
   "kind": "classical image of census entry 56: Coherent Ising machine with optical (delay-line) coupling"
  },
- "implementation_sha256": "ec13c4ab2dde04beb0ef3da75dbaad318b217bd8f0e67c751f95df4ddf83dc13",
+ "implementation_sha256": "dd596bcbfd1ef4d62b7bec6641b48a2ff4e5ddb5f6a0c5b904427fb8d6f209d0",
  "versions": {
   "python": "3.11.3",
   "numpy": "1.26.4",
@@ -74,11 +74,11 @@
   }
  },
  "seconds": {
-  "symmetric-write": 8.0,
-  "threshold-write": 5.7,
-  "phase-locking": 1.7,
-  "completion": 295.6,
-  "changes": 84.7
+  "symmetric-write": 9.2,
+  "threshold-write": 5.8,
+  "phase-locking": 1.8,
+  "completion": 263.9,
+  "changes": 83.8
  },
  "completion": {
   "write_points": [
@@ -711,7 +711,8 @@
         0.0245,
         0.9755
        ]
-      ]
+      ],
+      "diverged": 0.0
      },
      "write_class": "linear-stage write"
     }
@@ -1347,7 +1348,8 @@
         0.0185,
         0.9815
        ]
-      ]
+      ],
+      "diverged": 0.0
      },
      "write_class": "linear-stage write"
     }
@@ -1983,7 +1985,8 @@
         0.0135,
         0.9865
        ]
-      ]
+      ],
+      "diverged": 0.0
      },
      "write_class": "linear-stage write"
     }
@@ -2002,7 +2005,7 @@
    "threshold-write": {
     "status": "reached by a write field",
     "obstruction": "",
-    "seconds": 3.1,
+    "seconds": 2.9,
     "class": "reached"
    }
   },
@@ -2014,13 +2017,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 3.1,
+      "seconds": 2.4,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 4.0,
+      "seconds": 4.5,
       "class": "reached"
      }
     },
@@ -2035,13 +2038,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 2.2,
+      "seconds": 2.1,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 3.5,
+      "seconds": 3.4,
       "class": "reached"
      }
     },
@@ -2062,7 +2065,7 @@
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 2.8,
+      "seconds": 2.7,
       "class": "reached"
      }
     },
@@ -2077,13 +2080,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.5,
+      "seconds": 0.6,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 1.2,
+      "seconds": 1.4,
       "class": "reached"
      }
     },
@@ -2098,13 +2101,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 3.3,
+      "seconds": 4.1,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 4.0,
+      "seconds": 4.8,
       "class": "reached"
      }
     },
@@ -2125,7 +2128,7 @@
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 3.3,
+      "seconds": 2.8,
       "class": "reached"
      }
     },
@@ -2140,13 +2143,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 4.0,
+      "seconds": 3.3,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 4.8,
+      "seconds": 4.0,
       "class": "reached"
      }
     },
@@ -2161,13 +2164,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "degenerate critical mode: 2 directions become critical together at the write point; the critical eigenspace is 2-dimensional, so the drift reduced to one critical line, a pitchfork of one component, d",
-      "seconds": 6.1,
+      "seconds": 5.4,
       "class": "several critical directions"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 3.1,
+      "seconds": 2.9,
       "class": "reached"
      }
     },

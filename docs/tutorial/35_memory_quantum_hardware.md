@@ -51,14 +51,13 @@ certificate of 4 000 trajectories per bias), and the single changes of Module 14
 three derivations can be stopped after a time limit and is then recorded as not derived. The results of the full survey are
 saved in [examples/quantum/semiclassical/survey/results](../../examples/quantum/semiclassical/survey/results), each with the stamp of the code that
 produced it (they were computed with the default limit of 300 s per change and no limit per derivation,
-`--derive-budget 0`, where the default is 2 hours; about 29 core-hours in all, 12 of them for the bistable
-optomechanical element), and `report.py` collects them into [REPORT.md](../../examples/quantum/semiclassical/survey/REPORT.md), whose table this module reads. The
+`--derive-budget 0`, where the default is 2 hours; about 37 core-hours in all, 13 of them for the bistable
+optomechanical element and 12 for the spin ensemble), and `report.py` collects them into [REPORT.md](../../examples/quantum/semiclassical/survey/REPORT.md), whose table this module reads. The
 [records](../records/quantum_semiclassical.md) of `memory record` measure the same quantities at another seed, and the laws at the obstructions with
-fewer trajectories; this module says so where they are the source. The records date from November 2026, before the
-search for write points was corrected, and five of the 31 records together lack seven write points that the survey now
-has: the two at $a = 0.7$ of the coherent-Ising triangle and the two at $\beta = 1.177$ of the rf-SQUID triangle
-(section 5), and one fold each of fluxonium, the phase qubit and the spin ensemble. Each step is also a command of its
-own:
+fewer trajectories; this module says so where they are the source. The limit of a certificate is four standard errors, so
+with half the trajectories the records accept differences that the survey rejects. The report lists the largest
+difference of each law with its sampling error and its margin to the limit; where the margin is below one error, another
+random seed can change the verdict. Each step is also a command of its own:
 
 ```bash
 python3 -m fieldbridge memory codiscover examples/quantum/semiclassical/jba_resonator.json --target threshold-write --out-dir results/jba
@@ -75,10 +74,11 @@ latch and the SNAIL parametric oscillator. These constants carry standard errors
 trajectories and 8 replicates, so the count cannot see a deviation of a few per cent. The driven trapped ion gives
 $0.90 \pm 0.14$ at the seed of the survey and lies outside the count; ten seeds give a mean of 1.34 with a scatter of 0.20,
 and the seed of the survey gives the lowest of the ten. The threshold write is reached
-in 23 models, and in 20 of them the derivation measures the Airy constant $1.019$. Two of the other three, the
-Kerr-cat qubit and the triangle of Kerr parametric oscillators, carry that constant in the records: the
-derivation starts from a random state, and from some starts the branch of its slowest sweep does not end at the fold.
-In the third, the Jaynes-Cummings resonator at high power, no stable state exists at the start of that sweep.
+in 23 models, and in 20 of them the derivation measures the Airy constant $1.019$. Two of the other three are the
+Kerr-cat qubit and the triangle of Kerr parametric oscillators. Their slowest sweep starts so close to the fold that the
+test of its start demands more accuracy than the search along the branch has, and the outcome then depends on the state
+from which the derivation starts. The triangle has the constant in the records, and the Kerr-cat qubit has it for some
+random seeds. In the third, the Jaynes-Cummings resonator at high power, no stable state exists at the start of that sweep.
 
 Phase locking is reached in the three self-sustained oscillators: the trapped-ion phonon laser, the quantum van der
 Pol oscillator and the optomechanical self-oscillator. The first two have the half-width $1.000$. In the third the
@@ -155,12 +155,11 @@ stationary drift of the fluctuations in place of the second-order shift it gave 
 an offset of 1.03 toward its state of smaller amplitude. The sweep through its cusp moves the unwritten branch by more
 than the distance to the written states, so the sign of a sample is read against the branch; read from the write
 point, both states lie on one side and the law wrote the same state whatever the bias. Its law gives a response of
-1.28 and 1.33 at the two write points of the survey and 1.28 in the record, where the full dynamics give 1.30 and 1.24
-and 1.26. Its offset is 1.04 at both write points of the survey and 1.03 in the record, against 1.04, 1.03 and 1.02 in
-the full dynamics. It is certified in both.
+1.28 and 1.33 at the two write points of the survey, where the full dynamics give 1.30 and 1.24 and the offset is 1.04
+in the law against 1.04 and 1.03. The record gives a response of 1.28 and 1.27 against 1.38 and 1.29, and an offset of
+1.03 and 1.05 against 1.14 and 1.06. The law is certified in both.
 To second order alone its offset was 0.06 to 0.09 beyond the full dynamics; the next order closes most of that at
-this noise, and not at a noise four times weaker or stronger. Both of its write points along the drive are folds and unfold at the same cusp; in the
-record the cusp search from the first of them found no cusp. In the bistable optomechanical element the law departs
+this noise, and not at a noise four times weaker or stronger. Both of its write points along the drive are folds and unfold at the same cusp. In the bistable optomechanical element the law departs
 from the full dynamics by up to 0.31: three directions relax slowly during the passage, and 15 % of the final states
 have not yet left the unwritten branch at the end of the sweep, so the write is not settled there.
 
@@ -168,14 +167,10 @@ The spin ensemble in a microwave cavity is driven on resonance and has two folds
 and $0.345$ in units of the cavity loss. A detuning of the cavity or of the spins unfolds the lower fold, and in both
 cases at the same drive, $\eta = 0.373$: the stationary state depends on the two detunings in the same way when each
 is measured in the relaxation rate of its own amplitude, and the cusp lies at 13.2 of these units, a cavity detuning
-of 6.62 or a spin detuning of 13.2. The two folds approach each other as the detuning grows and merge at this cusp.
-The survey lists it for the lower fold only, and for the cavity detuning at its mirror image, a detuning of −6.62. The
-search then followed a fold only until the second parameter had changed by about four times its starting value, or by
-about four units where that value is zero, as it is here, and from the upper fold it stopped before the cusp. It now
-continues to a hundred of these units where no cusp has been reached, and finds the cusp at the positive detuning from
-both folds. The response to a bias is that of the pitchfork, 1.25 to 1.30 in the full dynamics with
-the cavity detuned and 1.29 to 1.33 with the spins detuned, but the offset is not that of the law: 0.58 to 0.61
-against 0.92 to 0.96, and 0.04 to 0.08 against 0.29 to 0.34. The written states do not retain the choice, since 19 %
+of 6.62 or a spin detuning of 13.2. The two folds approach each other as the detuning grows and merge at this cusp,
+and the search reaches it from both. The response to a bias is that of the pitchfork, 1.25 to 1.33 in the full dynamics
+with the cavity detuned and 1.27 to 1.35 with the spins detuned, but the offset is not that of the law: 0.57 to 0.61
+against 0.93 to 1.00, and 0.01 to 0.09 against 0.30 to 0.33. The written states do not retain the choice, since 19 %
 and 17 % of the trajectories change state during a hold at the end of the sweep, so both are equilibrium writes and
 neither law is certified.
 
@@ -185,8 +180,8 @@ cusp at $\ell = 1$ and a flux of an odd multiple of $\pi$. The reflection of the
 sweep through the cusp a pitchfork, so the offset in the full dynamics stays at 0.04 or less, with a response of 1.30
 to 1.37. The reduced law of one coordinate does not hold here: the two eigenvalues of the phase particle are complex
 for all but the last 2.5 time units before the crossing, no single coordinate describes that motion, and the law is
-the linear stage. It gives 1.30, 1.33 and 1.30 at the three equivalent cusps of the survey and 1.26 and 1.28 at the two
-of the record, certified at all of them; the reduced law gave 0.23 at one cusp of the survey.
+the linear stage. It gives 1.30, 1.33 and 1.30 at the three equivalent cusps of the survey and 1.26, 1.28 and 1.28 in
+the record, certified at all of them; the reduced law gave 0.23 at one cusp of the survey.
 
 **The curvature of the sweep that cancels the offset.** `memory complete --curvature` curves the sweep through the
 cusp, p = cusp + t d + c2 t² n with n normal to the sweep direction d in the plane of the two parameters, reads the
@@ -214,104 +209,77 @@ oscillators or three rf-SQUID annealer qubits on an antiferromagnetic triangle h
 stability together. The law of the plane, the linear-stage write applied in both directions and read as the sector
 in which the state lands, gives the probabilities of the frustrated configurations to within 0.026 of the full
 dynamics on the coherent Ising machine and on the rf-SQUID triangle, whose eight written states include the two
-configurations of equal phases (0.4 % of its trajectories change state during a hold), and to within 0.039 and 0.044 at the two upper write points of the
-parametric-oscillator triangle. Only where the coherent Ising machine leaves the state of zero amplitude does the
-difference stay within the statistical error, and the law is certified there; the record, at another seed, does not
-certify it.
+configurations of equal phases (0.4 % of its trajectories change state during a hold), and to within 0.042 and 0.039 at
+the two upper write points of the parametric-oscillator triangle. The survey certifies the law only where the coherent
+Ising machine leaves the state of zero amplitude, and there by less than one sampling error: the record, at another
+seed, does not certify it. The record certifies the two upper write points of the parametric-oscillator triangle, because
+a difference of 0.04 lies within the wider limit of its 2000 trajectories.
 
 The coherent Ising machine and the rf-SQUID triangle have two more write points of this kind, at $a = 0.7$ and at
 $\beta = 1.177$. The two states of equal phases are stable above them, and as the control falls through them each of
-these states gives way to the frustrated configurations. There the law is not certified. In the survey it differs from
-the full dynamics by 0.035 and 0.032 on the Ising machine, and by 0.26 and 0.23 on the rf-SQUID triangle, where up to
-17 % and 31 % of the samples of the law or of the trajectories have not settled at the end of the sweep. These differences belong to the noise at which
-the survey was run, which is not the intended one at these four write points and at the two upper ones of the
-parametric-oscillator triangle. The noise is meant to give the noise ratio 0.05, and it was set from a cubic
-coefficient that the program read along one direction of the critical plane while it let every other direction relax.
-The second critical direction does not relax at the write point. Where the reduced equation has a quadratic term, as it
-has here, this term couples the two directions, and the number read depended on the direction chosen, although the cubic
-coefficient itself is the same in all of them. The two write points of the rf-SQUID triangle, which are mirror images,
-were therefore computed at noise strengths that differ by a factor of 1.9. Where a triangle leaves the state of zero
-amplitude the quadratic term vanishes by symmetry and does not enter the noise.
+these states gives way to the frustrated configurations. At these four write points, and at the two upper ones of the
+parametric-oscillator triangle, the reduced equation has a quadratic term, which couples the two critical directions.
+Where a triangle leaves the state of zero amplitude this term vanishes by symmetry. The noise of each write point gives
+the noise ratio 0.05, with the quadratic and the cubic term taken on the whole critical plane, as described in Module 13,
+so that mirror-image write points get the same noise.
 
-The program now takes the quadratic and the cubic term on the whole critical plane, as described in Module 13, and
-mirror-image write points get the same noise. The six write points were recomputed with the settings of the survey. The
-survey itself has not been repeated yet, so its results and its report still contain the earlier values.
+| Write points | Cubic coefficient | Noise | $q$ | Largest difference |
+| --- | --- | --- | --- | --- |
+| coherent Ising machine, $a = 0.7$ | 2.5 | $4.0\times10^{-4}$ | 1.13 | 0.16, 0.17 |
+| rf-SQUID triangle, $\beta = 1.177$ | 0.59 | $3.4\times10^{-4}$ | 0.98 | 0.56, 0.56 |
+| parametric oscillators, $p = 2.305$ | −67.5 | $1.5\times10^{-6}$ | 2.30 | 0.042, 0.039 |
 
-| Write points | Cubic coefficient | Noise, survey | Noise, recomputed | $q$ | Largest difference, survey | Largest difference, recomputed |
-| --- | --- | --- | --- | --- | --- | --- |
-| coherent Ising machine, $a = 0.7$ | 2.5 | $3.1\times10^{-5}$ (both) | $4.0\times10^{-4}$ | 1.13 | 0.035, 0.032 | 0.16, 0.17 |
-| rf-SQUID triangle, $\beta = 1.177$ | 0.59 | $1.5\times10^{-4}$, $0.8\times10^{-4}$ | $3.4\times10^{-4}$ | 0.98 | 0.26, 0.23 | 0.56, 0.55 |
-| parametric oscillators, $p = 2.305$ | −67.5 | $1.2\times10^{-6}$ (both) | $1.5\times10^{-6}$ | 2.30 | 0.039, 0.044 | 0.034, 0.038 |
-
-The law is certified at none of the six. The ratio $q$ of Module 13 is about one or larger, so the quadratic term acts
-no later than the cubic one, and it prefers some configurations to others. The state that loses stability has three
+The survey certifies the law at none of the six. The ratio $q$ of Module 13 is about one or larger, so the quadratic term
+acts no later than the cubic one, and it prefers some configurations to others. The state that loses stability has three
 equal phases, and the quadratic term favours the three configurations in which one element is reversed over the three in
 which two are. On the rf-SQUID triangle the full dynamics reach each configuration of the first kind with a probability
-of 0.29 and each of the second kind with 0.04, averaged over the biases, and these numbers are now the same at both
-write points. The law gives the second kind 42 % of the outcomes in all, and the full dynamics 12 %. On the Ising
-machine the shares are 7 % and 0.5 %. The preference is therefore stronger than the law of the linear stage
-contains, and it shows more clearly at the corrected noise, which is larger. On the parametric-oscillator triangle only
+of 0.29 and each of the second kind with 0.04, averaged over the biases, at both write points. The law gives the second
+kind 42 % of the outcomes in all, and the full dynamics 12 %. On the Ising machine the shares are 7 % and 0.5 %. The
+preference is therefore stronger than the law of the linear stage contains. On the parametric-oscillator triangle only
 three of the six configurations occur, in the law as in the full dynamics. The written states of this triangle turn twelve
-times faster than they relax, and the Euler-Maruyama step would remove 18 % of their damping. The program now follows every
-written state along the sweep and integrates by Heun's scheme where this fraction exceeds 10 %. The largest differences
-are then 0.037 and 0.049, which is the same result within the statistical error.
+times faster than they relax, and the Euler-Maruyama step would remove 18 % of their damping. The program follows every
+written state along the sweep and integrates by Heun's scheme where this fraction exceeds 10 %.
 
-At the first of the two write points of the rf-SQUID triangle the survey listed only five of the six frustrated
-configurations, and the 4 % of the trajectories that ended in the sixth were counted in the others. The program looked for
-the stable states by Newton's method from 40 random starts. This method converges to unstable states as readily as to
-stable ones, and each stable state was reached from between 0 and 10 of the 40 starts. The program now also follows
-random starts along the equations without noise, which lead only to stable states, and it goes on until every known
-state has been reached ten times. It finds the six configurations at both write points, and the full dynamics give the
-three configurations of each kind the same probability to within 0.002.
-
-The law at these two points still has the class "not settled at the end of the sweep". This belongs to the law and not to
-the missing state. At a bias of half a noise floor 8 % of the samples of the law are still near the state of zero
-amplitude when the sweep ends. In the full dynamics at most about 4 % of the trajectories are, because the noise keeps
-moving them. The program now reports the two fractions separately.
+On the rf-SQUID triangle the law at these two points has the class "not settled at the end of the sweep". At a bias of
+half a noise floor 8 % of the samples of the law are still near the state of zero amplitude when the sweep ends. In the
+full dynamics 3 % of the trajectories are, because the noise keeps moving them.
 
 At the write point where the parametric-oscillator triangle leaves the state of zero amplitude, at $p = 0.5$, the
 detuning of the critical modes, $\Delta + J$, is zero, and the cubic coefficient vanishes with it: the Kerr term rotates
-the amplitude and does not limit it, and the leading term is of fifth order. The survey did not recognise this. It set
-the noise strength, 2.26, from the small remainder that a fit leaves in place of the cubic coefficient, and it reports
-that the full dynamics end in none of the six configurations. An earlier version of this module attributed that to a
-resonance of the uniform mode. The cause is numerical: at such a noise the Kerr rotation is too fast for the time step,
-and every trajectory of the run diverged. The detuning of the uniform mode, $\Delta - 2J = 1.5$, grows with the
-amplitude, so the Kerr shift moves this mode away from resonance, and the six frustrated configurations are the only
-stable states up to the end of the sweep.
+the amplitude and does not limit it, and the leading term is of fifth order. No noise ratio is then defined, and the
+program uses the noise of the material, the vacuum noise $\kappa/8 = 0.125$. The detuning of the uniform mode,
+$\Delta - 2J = 1.5$, grows with the amplitude, so the Kerr shift moves this mode away from resonance, and the six
+frustrated configurations are the only stable states up to the end of the sweep.
 
-The program now recognises that the cubic term vanishes in every direction and uses the noise of the material, the
-vacuum noise $\kappa/8 = 0.125$. At this noise the Euler-Maruyama scheme cannot follow the trajectories: nearly all of
-them diverge at the declared time step of 0.005, and up to 17 % still did at a quarter of it. The program therefore
-integrates such a write point by Heun's scheme, which is of second order in the rotation, and halves the step until the
-probabilities no longer change. No trajectory diverges. The states are too shallow to retain a choice: 83 % of the
-trajectories change state during a hold, and the full dynamics give each of the six configurations a probability between
-0.14 and 0.20, an equilibrium write. In a separate run at a bias of one noise floor, with 8000 trajectories for each of
-four directions, the probabilities at the steps 0.0025 and 0.00125 differ by at most 0.007, about one standard error. If
-trajectories still diverge after these steps, the program reports that the full dynamics do not test the law. At weaker
-noise the law of the plane holds. At a noise strength of $10^{-4}$
-(option `--noise` of `memory complete`) it agrees with the full dynamics to within 0.025 at a bias of one noise floor and 0.019 at two, fewer than 0.1 % of the
-trajectories change state during the hold, and the law is certified.
+At this noise the Euler-Maruyama scheme cannot follow the trajectories, because the Kerr rotation is too fast for its
+time step: nearly all of them diverge at the declared step of 0.005, and up to 17 % still do at a quarter of it. The
+program therefore integrates such a write point by Heun's scheme, which is of second order in the rotation, and halves the
+step until the probabilities no longer change. No trajectory diverges. The states are too shallow to retain a choice:
+83 % of the trajectories change state during a hold, and the full dynamics give each of the six configurations a
+probability between 0.14 and 0.20, an equilibrium write. In a separate run at a bias of one noise floor, with 8000
+trajectories for each of four directions, the probabilities at the steps 0.0025 and 0.00125 differ by at most 0.007,
+about one standard error. If trajectories still diverge after these steps, the program reports that the full dynamics do
+not test the law. At weaker noise the law of the plane holds. At a noise strength of $10^{-4}$ (option `--noise` of
+`memory complete`) it agrees with the full dynamics to within 0.025 at a bias of one noise floor and 0.019 at two, fewer
+than 0.1 % of the trajectories change state during the hold, and the law is certified.
 
 **A jump to a distant branch keeps the law of the linear stage.** A parametric oscillator that measures a qubit
 through its amplitude loses its state through a subcritical pitchfork and jumps to a distant branch. The choice is
 made while the deviation still grows linearly, before the jump, so the response keeps the constant of the
-pitchfork: 1.35 from the law and 1.32 from the full dynamics, certified. Module 13 explains why a first-order switch obeys the same law.
-On the distant branch the state turns 15 times faster than it relaxes, and the Euler-Maruyama step of the survey made this
-state unstable: the trajectories circled around it at a finite distance, with their choice unchanged. By Heun's scheme,
-which the program now uses here, the full dynamics give 1.33 and the law is certified as before.
+pitchfork: 1.35 from the law and 1.31 from the full dynamics, certified. Module 13 explains why a first-order switch obeys the same law.
+On the distant branch the state turns 15 times faster than it relaxes. The Euler-Maruyama step would make this state
+unstable, and the program integrates the write by Heun's scheme.
 
 **Where the cubic term vanishes, the vacuum decides.** The Kerr-cat qubit at zero detuning, and the in-phase mode of
 two coupled Kerr parametric oscillators, have no cubic term in the reduced equation, and the leading term is of fifth
-order. The full dynamics give a response of only 0.04 and 0.09, against 1.33 for the pitchfork, and about half of the
+order. The full dynamics give a response of only 0.11 and 0.05, against 1.33 for the pitchfork, and about half of the
 trajectories change state during a hold at the end of the sweep (50 % in both): with the noise of the vacuum the
-written states do not retain the choice. In this survey 3.5 to 4.9 % of the trajectories had diverged at these two
-write points, for the numerical reason described above. Recomputed without a divergence, the responses at the same bias of one
-noise floor are 0.11 and 0.05, and the classification is the same. The law keeps the pitchfork's sign rule and
+written states do not retain the choice. The law keeps the pitchfork's sign rule and
 gives 1.35 for the Kerr-cat qubit, so it is not certified and the class is an equilibrium write. For the pair the terms
 of the next order, through the coupling to the other oscillator, change the statistic by 0.47 per noise floor: the law
 gives 1.98, and it says that it is not claimed there. The
-[records](../records/quantum_semiclassical.md), with fewer samples and one bias, read the same (1.30 against 0.05, and
-1.95 against 0.06). Here the classical image is not enough, and the quantum dynamics decide
+[records](../records/quantum_semiclassical.md), with fewer samples and one bias, read the same (1.30 against 0.12, and
+1.95 against 0.07). Here the classical image is not enough, and the quantum dynamics decide
 ([the quantum write](30_quantum_write.md)).
 
 The phase-locked parametric oscillator used to measure qubits has the same form of equations, with a vanishing cubic
@@ -333,10 +301,11 @@ class is an equilibrium write, as for the Kerr-cat qubit at K = 5. Between K ≈
 the response while the law keeps 1.33 to 1.35; what law the response follows there is an open question, which the
 classification as an equilibrium write records and does not answer.
 
-In all, 32 laws at obstructions are certified and 17 are derived but not certified (the distant branch of the rf-SQUID pair, an
-equilibrium write, moves across the threshold of the certificate by 0.002 on one of its six rows); the remaining
-write points have no cusp, a continuous family of written states (the non-degenerate parametric converter) or an
-oscillation.
+In all, 32 laws at obstructions are certified and 19 are derived but not certified. Five of them lie within one sampling
+error of the limit, so that another random seed can change the verdict: the coherent Ising machine at $a = -0.2$ and one
+write point of the magnonic element, which are certified, and the dissipative cat qubit, one distant branch of the
+rf-SQUID pair and the rf-SQUID triangle at $\beta = 0.95$, which are not. The remaining write points have no cusp, a
+continuous family of written states (the non-degenerate parametric converter) or an oscillation.
 
 ## 6. Single changes of the hardware
 

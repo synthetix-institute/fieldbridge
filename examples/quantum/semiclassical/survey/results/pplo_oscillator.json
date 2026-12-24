@@ -5,7 +5,7 @@
   "source": "Lin, Z. R., Inomata, K., Koshino, K., Oliver, W. D., Nakamura, Y., Tsai, J. S., Yamamoto, T., 'Josephson parametric phase-locked oscillator and its application to dispersive readout of superconducting qubits', Nat. Commun. 5, 4480 (2014), arXiv:1407.7195 (full text and supplement); Yamamoto, T., Inomata, K., Watanabe, M., Matsuba, K., Miyazaki, T., Oliver, W. D., Nakamura, Y., Tsai, J. S., 'Flux-driven Josephson parametric amplifier', Appl. Phys. Lett. 93, 042510 (2008), arXiv:0808.1386 (full text)",
   "kind": "classical image of census entry 23: Josephson parametric phase-locked oscillator (PPLO) measurement, phase-encoded"
  },
- "implementation_sha256": "ec13c4ab2dde04beb0ef3da75dbaad318b217bd8f0e67c751f95df4ddf83dc13",
+ "implementation_sha256": "dd596bcbfd1ef4d62b7bec6641b48a2ff4e5ddb5f6a0c5b904427fb8d6f209d0",
  "versions": {
   "python": "3.11.3",
   "numpy": "1.26.4",
@@ -38,11 +38,11 @@
   }
  },
  "seconds": {
-  "symmetric-write": 3.9,
-  "threshold-write": 4.2,
-  "phase-locking": 1.8,
-  "completion": 107.7,
-  "changes": 228.5
+  "symmetric-write": 3.7,
+  "threshold-write": 4.0,
+  "phase-locking": 1.7,
+  "completion": 72.4,
+  "changes": 218.8
  },
  "completion": {
   "write_points": [
@@ -681,7 +681,8 @@
         0.02375,
         0.97625
        ]
-      ]
+      ],
+      "diverged": 0.0
      },
      "write_class": "linear-stage write"
     }
@@ -694,13 +695,13 @@
    "symmetric-write": {
     "status": "obstructed",
     "obstruction": "vanishing cubic term: the quadratic and cubic terms of the reduced drift vanish at the write point and the leading term is -0.000576 s^5, so the canonical form is not the pitchfork and the swept-write",
-    "seconds": 2.9,
+    "seconds": 2.3,
     "class": "vanishing cubic"
    },
    "threshold-write": {
     "status": "obstructed",
     "obstruction": "a single stable state: there is no second state to switch to",
-    "seconds": 3.8,
+    "seconds": 3.2,
     "class": "single stable state"
    }
   },
@@ -712,13 +713,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.9,
+      "seconds": 0.8,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 1.2,
+      "seconds": 0.7,
       "class": "single stable state"
      }
     },
@@ -738,13 +739,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 1.0,
+      "seconds": 0.6,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 1.3,
+      "seconds": 0.6,
       "class": "single stable state"
      }
     },
@@ -764,13 +765,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep",
-      "seconds": 62.9,
+      "seconds": 66.9,
       "class": "one-sided write"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 19.1,
+      "seconds": 11.1,
       "class": "reached"
      }
     },
@@ -792,13 +793,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 13.4,
+      "seconds": 7.2,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 11.3,
+      "seconds": 13.2,
       "class": "single stable state"
      }
     },
@@ -818,13 +819,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep",
-      "seconds": 34.3,
+      "seconds": 39.4,
       "class": "one-sided write"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 10.8,
+      "seconds": 14.2,
       "class": "reached"
      }
     },
@@ -846,13 +847,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "vanishing cubic term: the quadratic and cubic terms of the reduced drift vanish at the write point and the leading term is -0.00115 s^5, so the canonical form is not the pitchfork and the swept-write ",
-      "seconds": 4.1,
+      "seconds": 2.9,
       "class": "vanishing cubic"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 5.3,
+      "seconds": 4.2,
       "class": "reached"
      }
     },
@@ -875,7 +876,7 @@
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 0.7,
+      "seconds": 0.8,
       "class": "single stable state"
      }
     },
@@ -895,13 +896,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 3.8,
+      "seconds": 4.2,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 5.3,
+      "seconds": 4.8,
       "class": "reached"
      }
     },
@@ -929,7 +930,7 @@
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 0.9,
+      "seconds": 0.8,
       "class": "single stable state"
      }
     },
@@ -949,13 +950,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 2.2,
+      "seconds": 2.3,
       "class": "reached"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 2.5,
+      "seconds": 2.4,
       "class": "single stable state"
      }
     },

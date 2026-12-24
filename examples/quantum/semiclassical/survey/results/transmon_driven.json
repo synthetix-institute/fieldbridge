@@ -5,7 +5,7 @@
   "source": "Krantz, P., Kjaergaard, M., Yan, F., Orlando, T. P., Gustavsson, S., Oliver, W. D., 'A quantum engineer's guide to superconducting qubits', Appl. Phys. Rev. 6, 021318 (2019), arXiv:1904.06560 (full text, arXiv v5); Blais, A., Grimsmo, A. L., Girvin, S. M., Wallraff, A., 'Circuit quantum electrodynamics', Rev. Mod. Phys. 93, 025005 (2021), arXiv:2005.12667 (full text of arXiv v1, the only arXiv version; equation numbers are those of v1 and may differ from the journal); Kjaergaard, M., Schwartz, M. E., Braumueller, J., Krantz, P., Wang, J. I.-J., Gustavsson, S., Oliver, W. D., 'Superconducting qubits: current state of play', Annu. Rev. Condens. Matter Phys. 11, 369 (2020), arXiv:1905.13641 (full text); Gyenis, A., Di Paolo, A., Koch, J., Blais, A., Houck, A. A., Schuster, D. I., 'Moving beyond the transmon: noise-protected superconducting quantum circuits', PRX Quantum 2, 030101 (2021), arXiv:2106.10296 (full text of the arXiv HTML, read through a summarising fetch; equations not checked symbol by symbol)",
   "kind": "classical image of census entry 0: Transmon (fixed-frequency and flux-tunable SQUID transmon)"
  },
- "implementation_sha256": "ec13c4ab2dde04beb0ef3da75dbaad318b217bd8f0e67c751f95df4ddf83dc13",
+ "implementation_sha256": "dd596bcbfd1ef4d62b7bec6641b48a2ff4e5ddb5f6a0c5b904427fb8d6f209d0",
  "versions": {
   "python": "3.11.3",
   "numpy": "1.26.4",
@@ -89,11 +89,11 @@
   }
  },
  "seconds": {
-  "symmetric-write": 25.2,
-  "threshold-write": 11.7,
-  "phase-locking": 4.8,
-  "completion": 1534.2,
-  "changes": 299.2
+  "symmetric-write": 32.5,
+  "threshold-write": 6.5,
+  "phase-locking": 2.8,
+  "completion": 1602.9,
+  "changes": 258.0
  },
  "completion": {
   "write_points": [
@@ -757,7 +757,8 @@
           0.1075,
           0.8925
          ]
-        ]
+        ],
+        "diverged": 0.0
        },
        "write_class": "linear-stage write"
       }
@@ -1424,7 +1425,8 @@
           0.10475,
           0.89525
          ]
-        ]
+        ],
+        "diverged": 0.0
        },
        "write_class": "linear-stage write"
       }
@@ -1439,13 +1441,13 @@
    "symmetric-write": {
     "status": "reached after unfolding",
     "obstruction": "",
-    "seconds": 6.2,
+    "seconds": 6.6,
     "class": "reached"
    },
    "threshold-write": {
     "status": "reached",
     "obstruction": "",
-    "seconds": 7.3,
+    "seconds": 7.0,
     "class": "reached"
    }
   },
@@ -1457,13 +1459,13 @@
      "symmetric-write": {
       "status": "reached after unfolding",
       "obstruction": "",
-      "seconds": 14.3,
+      "seconds": 19.3,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 15.1,
+      "seconds": 16.1,
       "class": "reached"
      }
     },
@@ -1478,13 +1480,13 @@
      "symmetric-write": {
       "status": "reached after unfolding",
       "obstruction": "",
-      "seconds": 12.3,
+      "seconds": 18.6,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 12.1,
+      "seconds": 11.1,
       "class": "reached"
      }
     },
@@ -1499,13 +1501,13 @@
      "symmetric-write": {
       "status": "reached after unfolding",
       "obstruction": "",
-      "seconds": 27.4,
+      "seconds": 26.4,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 24.9,
+      "seconds": 29.4,
       "class": "reached"
      }
     },
@@ -1526,7 +1528,7 @@
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 8.3,
+      "seconds": 5.6,
       "class": "reached"
      }
     },
@@ -1547,7 +1549,7 @@
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 6.0,
+      "seconds": 3.9,
       "class": "reached"
      }
     },
@@ -1562,13 +1564,13 @@
      "symmetric-write": {
       "status": "reached after unfolding",
       "obstruction": "",
-      "seconds": 7.5,
+      "seconds": 4.9,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 8.7,
+      "seconds": 4.8,
       "class": "reached"
      }
     },
@@ -1583,13 +1585,13 @@
      "symmetric-write": {
       "status": "reached after unfolding",
       "obstruction": "",
-      "seconds": 23.9,
+      "seconds": 17.2,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 18.0,
+      "seconds": 10.6,
       "class": "reached"
      }
     },
@@ -1604,13 +1606,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 6.4,
+      "seconds": 5.2,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 11.0,
+      "seconds": 7.6,
       "class": "single stable state"
      }
     },
@@ -1625,13 +1627,13 @@
      "symmetric-write": {
       "status": "reached after unfolding",
       "obstruction": "",
-      "seconds": 24.1,
+      "seconds": 14.7,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 18.0,
+      "seconds": 10.4,
       "class": "reached"
      }
     },

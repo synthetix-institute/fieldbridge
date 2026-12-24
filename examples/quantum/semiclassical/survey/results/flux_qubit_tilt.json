@@ -5,7 +5,7 @@
   "source": "Krantz, P., Kjaergaard, M., Yan, F., Orlando, T. P., Gustavsson, S., Oliver, W. D., 'A quantum engineer's guide to superconducting qubits', Appl. Phys. Rev. 6, 021318 (2019), arXiv:1904.06560 (full text, arXiv v5); Kjaergaard, M., Schwartz, M. E., Braumueller, J., Krantz, P., Wang, J. I.-J., Gustavsson, S., Oliver, W. D., 'Superconducting qubits: current state of play', Annu. Rev. Condens. Matter Phys. 11, 369 (2020), arXiv:1905.13641 (full text); Wendin, G., 'Quantum information processing with superconducting circuits: a review', Rep. Prog. Phys. 80, 106001 (2017), arXiv:1610.02208 (full text); Chiorescu, I., Nakamura, Y., Harmans, C. J. P. M., Mooij, J. E., 'Coherent quantum dynamics of a superconducting flux qubit', Science 299, 1869 (2003), arXiv:cond-mat/0305461 (full text)",
   "kind": "classical image of census entry 2: Persistent-current (three-junction) flux qubit and capacitively shunted flux qubit"
  },
- "implementation_sha256": "ec13c4ab2dde04beb0ef3da75dbaad318b217bd8f0e67c751f95df4ddf83dc13",
+ "implementation_sha256": "dd596bcbfd1ef4d62b7bec6641b48a2ff4e5ddb5f6a0c5b904427fb8d6f209d0",
  "versions": {
   "python": "3.11.3",
   "numpy": "1.26.4",
@@ -89,11 +89,11 @@
   }
  },
  "seconds": {
-  "symmetric-write": 17.0,
-  "threshold-write": 7.6,
-  "phase-locking": 3.0,
-  "completion": 193.6,
-  "changes": 124.0
+  "symmetric-write": 14.6,
+  "threshold-write": 5.9,
+  "phase-locking": 2.4,
+  "completion": 136.4,
+  "changes": 107.6
  },
  "completion": {
   "write_points": [
@@ -757,7 +757,8 @@
           0.02325,
           0.97675
          ]
-        ]
+        ],
+        "diverged": 0.0
        },
        "write_class": "linear-stage write"
       }
@@ -1424,7 +1425,8 @@
           0.0215,
           0.9785
          ]
-        ]
+        ],
+        "diverged": 0.0
        },
        "write_class": "linear-stage write"
       }
@@ -1439,13 +1441,13 @@
    "symmetric-write": {
     "status": "reached after unfolding",
     "obstruction": "",
-    "seconds": 5.0,
+    "seconds": 2.8,
     "class": "reached"
    },
    "threshold-write": {
     "status": "reached",
     "obstruction": "",
-    "seconds": 4.3,
+    "seconds": 2.7,
     "class": "reached"
    }
   },
@@ -1457,13 +1459,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 2.6,
+      "seconds": 1.7,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 3.8,
+      "seconds": 3.3,
       "class": "reached"
      }
     },
@@ -1478,13 +1480,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 3.3,
+      "seconds": 2.4,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 3.5,
+      "seconds": 3.3,
       "class": "reached"
      }
     },
@@ -1499,13 +1501,13 @@
      "symmetric-write": {
       "status": "reached after unfolding",
       "obstruction": "",
-      "seconds": 10.9,
+      "seconds": 9.0,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 11.1,
+      "seconds": 10.9,
       "class": "reached"
      }
     },
@@ -1520,13 +1522,13 @@
      "symmetric-write": {
       "status": "reached after unfolding",
       "obstruction": "",
-      "seconds": 9.3,
+      "seconds": 7.5,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 8.3,
+      "seconds": 6.1,
       "class": "reached"
      }
     },
@@ -1541,13 +1543,13 @@
      "symmetric-write": {
       "status": "reached after unfolding",
       "obstruction": "",
-      "seconds": 9.6,
+      "seconds": 9.4,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 8.2,
+      "seconds": 9.1,
       "class": "reached"
      }
     },
@@ -1562,13 +1564,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "a complex pair crosses: the state oscillates (Hopf), a phase memory rather than a write",
-      "seconds": 5.1,
+      "seconds": 5.4,
       "class": "oscillation"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 6.9,
+      "seconds": 7.0,
       "class": "oscillation"
      }
     },
@@ -1583,13 +1585,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 2.6,
+      "seconds": 1.7,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 3.9,
+      "seconds": 2.2,
       "class": "reached"
      }
     },
@@ -1604,13 +1606,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.6,
+      "seconds": 0.3,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 0.7,
+      "seconds": 0.6,
       "class": "single stable state"
      }
     },

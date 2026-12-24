@@ -298,6 +298,13 @@ def test_a_closure_does_not_enter_the_recipes_of_the_exact_search(tmp_path):
     assert rl.order_recipes(library) == [recipe]
 
 
+def uncertified(write_class):
+    """The laws of the records with this class and without a certificate, counted in the file itself."""
+    points = [e for r in records() for e in (r.get("completion") or {}).get("write_points", [])]
+    laws = [law for e in points for law in [e.get("law"), *(u.get("law") for u in e.get("unfoldings", []))] if law]
+    return sum(law.get("write_class") == write_class and law.get("certified") is False for law in laws)
+
+
 def test_every_retained_outcome_of_the_records_gets_a_row(tmp_path):
     library = ln.MoveLibrary(tmp_path / "library.sqlite")
     for record in records():
@@ -306,10 +313,8 @@ def test_every_retained_outcome_of_the_records_gets_a_row(tmp_path):
     assert len(rows) == len(library.departures()) >= 227
     assert not [r for r in rows if r["status"] == "needs_equation_task"]
     failed = [r for r in rows if r["status"] == "outside_this_campaign"]
-    # version 12: the phase qubit, the bifurcation amplifier, the magnon and a distant branch of the Ising pair are certified;
-    # version 13: the Rydberg law is certified as well
-    assert sum(r["write_class"] == "nonlinear stage" for r in failed) == 5
-    assert sum(r["write_class"] == "equilibrium write" for r in failed) == 4
+    for write_class in ("nonlinear stage", "equilibrium write"):
+        assert sum(r["write_class"] == write_class for r in failed) == uncertified(write_class) > 0
 
 
 def test_a_law_over_its_budget_is_kept_as_timed_out(tmp_path, monkeypatch):
@@ -319,11 +324,11 @@ def test_a_law_over_its_budget_is_kept_as_timed_out(tmp_path, monkeypatch):
     monkeypatch.setattr(rl, "close_modulo_order", lambda *_: time.sleep(30))
     rows = rl.close_departures(library, root=ROOT, policy=FAST, select={"equilibrium write"}, law_seconds=1)
     timed_out = [r for r in rows if r["status"] == "timed_out"]
-    # four equilibrium writes are not certified, and every law of them that gets a task runs past the budget. Whether the
-    # task of a law can be written depends on the machine: with the same record one of the four had none on a CI runner
-    # (Python 3.10) and all four had one on another (3.12), so the number that time out is not fixed here
+    # every law of an equilibrium write without a certificate that gets a task runs past the budget. Whether the task of a
+    # law can be written depends on the machine: with the same record one of four had none on a CI runner (Python 3.10)
+    # and all four had one on another (3.12), so the number that time out is not fixed here
     campaign = [r for r in rows if r.get("write_class") == "equilibrium write" and r["status"] != "outside_this_campaign"]
-    assert len(campaign) == 4 and {r["status"] for r in campaign} <= {"timed_out", "no_task_generated"}
+    assert len(campaign) == uncertified("equilibrium write") and {r["status"] for r in campaign} <= {"timed_out", "no_task_generated"}
     assert len(timed_out) >= 3 and all(r["write_class"] == "equilibrium write" for r in timed_out)
     assert library.campaign(next(k for k, d in library.departures() if d["target"] == timed_out[0]["target"]
                                  and library.campaign(k)))["status"] == "timed_out"

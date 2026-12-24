@@ -5,7 +5,7 @@
   "source": "Drummond, McNeil & Walls, Opt. Acta 28, 211 (1981); Marandi et al., Nat. Photon. 8, 937 (2014)",
   "kind": "authored quantum carrier (mean field + vacuum noise of the loss channel, truncated Wigner)"
  },
- "implementation_sha256": "ec13c4ab2dde04beb0ef3da75dbaad318b217bd8f0e67c751f95df4ddf83dc13",
+ "implementation_sha256": "dd596bcbfd1ef4d62b7bec6641b48a2ff4e5ddb5f6a0c5b904427fb8d6f209d0",
  "versions": {
   "python": "3.11.3",
   "numpy": "1.26.4",
@@ -70,11 +70,11 @@
   }
  },
  "seconds": {
-  "symmetric-write": 12.1,
-  "threshold-write": 4.3,
-  "phase-locking": 1.5,
-  "completion": 142.0,
-  "changes": 65.5
+  "symmetric-write": 13.9,
+  "threshold-write": 4.5,
+  "phase-locking": 1.6,
+  "completion": 108.6,
+  "changes": 73.3
  },
  "completion": {
   "write_points": [
@@ -707,7 +707,8 @@
         0.0265,
         0.9735
        ]
-      ]
+      ],
+      "diverged": 0.0
      },
      "write_class": "linear-stage write"
     }
@@ -720,13 +721,13 @@
    "symmetric-write": {
     "status": "reached",
     "obstruction": "",
-    "seconds": 2.5,
+    "seconds": 2.8,
     "class": "reached"
    },
    "threshold-write": {
     "status": "obstructed",
     "obstruction": "a single stable state: there is no second state to switch to",
-    "seconds": 2.2,
+    "seconds": 3.0,
     "class": "single stable state"
    }
   },
@@ -738,13 +739,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 1.2,
+      "seconds": 1.5,
       "class": "reached"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 2.7,
+      "seconds": 2.3,
       "class": "single stable state"
      }
     },
@@ -759,13 +760,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 5.5,
+      "seconds": 4.5,
       "class": "reached"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 5.2,
+      "seconds": 6.7,
       "class": "single stable state"
      }
     },
@@ -780,13 +781,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 3.6,
+      "seconds": 3.5,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 4.6,
+      "seconds": 3.8,
       "class": "single stable state"
      }
     },
@@ -801,13 +802,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 2.3,
+      "seconds": 2.1,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 2.1,
+      "seconds": 3.1,
       "class": "single stable state"
      }
     },
@@ -822,13 +823,13 @@
      "symmetric-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 2.4,
+      "seconds": 2.3,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached by a write field",
       "obstruction": "",
-      "seconds": 3.3,
+      "seconds": 3.2,
       "class": "reached"
      }
     },
@@ -851,7 +852,7 @@
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "a single stable state: there is no second state to switch to",
-      "seconds": 0.6,
+      "seconds": 0.8,
       "class": "single stable state"
      }
     },
@@ -866,13 +867,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "a complex pair crosses: the state oscillates (Hopf), a phase memory rather than a write",
-      "seconds": 0.9,
+      "seconds": 1.2,
       "class": "oscillation"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 3.2,
+      "seconds": 4.3,
       "class": "oscillation"
      }
     },
@@ -892,7 +893,7 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.5,
+      "seconds": 0.7,
       "class": "no write point"
      },
      "threshold-write": {

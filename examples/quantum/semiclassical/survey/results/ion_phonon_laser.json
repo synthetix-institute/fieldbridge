@@ -5,7 +5,7 @@
   "source": "Knuenz, S., 'A trapped-ion phonon laser and the detection of ultra-weak forces', PhD thesis, LMU Munich (2010) (full text); Knuenz, S., Herrmann, M., Batteiger, V., Saathoff, G., Haensch, T. W., Vahala, K., Udem, T., 'Injection locking of a trapped-ion phonon laser', Phys. Rev. Lett. 105, 013004 (2010) (abstract only); Vahala, K., Herrmann, M., Knuenz, S., Batteiger, V., Saathoff, G., Haensch, T. W., Udem, T., 'A phonon laser', Nat. Phys. (2009), DOI 10.1038/nphys1367 (not read; MPQ press release read)",
   "kind": "classical image of census entry 46: Trapped-ion phonon laser and its injection locking"
  },
- "implementation_sha256": "ec13c4ab2dde04beb0ef3da75dbaad318b217bd8f0e67c751f95df4ddf83dc13",
+ "implementation_sha256": "dd596bcbfd1ef4d62b7bec6641b48a2ff4e5ddb5f6a0c5b904427fb8d6f209d0",
  "versions": {
   "python": "3.11.3",
   "numpy": "1.26.4",
@@ -93,11 +93,11 @@
   }
  },
  "seconds": {
-  "symmetric-write": 17.0,
-  "threshold-write": 7.3,
-  "phase-locking": 32.1,
-  "completion": 197.3,
-  "changes": 182.7
+  "symmetric-write": 16.2,
+  "threshold-write": 6.0,
+  "phase-locking": 24.6,
+  "completion": 171.6,
+  "changes": 185.7
  },
  "completion": {
   "write_points": [
@@ -762,7 +762,8 @@
           0.809,
           0.191
          ]
-        ]
+        ],
+        "diverged": 0.0
        },
        "write_class": "equilibrium write",
        "obstruction_in_nonlinear_stage": "the law differs from the full dynamics by up to 0.052 (6.7 errors), and the written states at the end of the sweep do not retain the choice: 31 % of the trajectories change state during a hold of 29.5 time units at the end value of the control. The full dynamics gives the steady-state selection under the bias, an equilibrium write, not the linear-stage law; a retained write needs deeper states at the end of the sweep (a longer sweep, or less noise)"
@@ -778,13 +779,13 @@
    "symmetric-write": {
     "status": "reached after unfolding",
     "obstruction": "",
-    "seconds": 4.2,
+    "seconds": 3.8,
     "class": "reached"
    },
    "threshold-write": {
     "status": "reached",
     "obstruction": "",
-    "seconds": 2.7,
+    "seconds": 2.8,
     "class": "reached"
    }
   },
@@ -802,7 +803,7 @@
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 2.2,
+      "seconds": 2.8,
       "class": "oscillation"
      }
     },
@@ -817,13 +818,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.7,
+      "seconds": 1.0,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 3.2,
+      "seconds": 3.0,
       "class": "oscillation"
      }
     },
@@ -838,7 +839,7 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 0.5,
+      "seconds": 0.6,
       "class": "no write point"
      },
      "threshold-write": {
@@ -859,13 +860,13 @@
      "symmetric-write": {
       "status": "reached after unfolding",
       "obstruction": "",
-      "seconds": 7.8,
+      "seconds": 7.7,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 7.8,
+      "seconds": 7.2,
       "class": "reached"
      }
     },
@@ -880,13 +881,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 6.8,
+      "seconds": 6.2,
       "class": "no write point"
      },
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 7.8,
+      "seconds": 8.9,
       "class": "oscillation"
      }
     },
@@ -901,13 +902,13 @@
      "symmetric-write": {
       "status": "reached after unfolding",
       "obstruction": "",
-      "seconds": 7.2,
+      "seconds": 7.0,
       "class": "reached"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 6.4,
+      "seconds": 6.6,
       "class": "reached"
      }
     },
@@ -922,13 +923,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the cusp Delta = 0.7459, F = -0.7466 lies beyond the bound F >= 0; the cusp g1 = 0.8044, F = -0.1905 lies be",
-      "seconds": 10.9,
+      "seconds": 13.4,
       "class": "one-sided write"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 9.2,
+      "seconds": 6.5,
       "class": "reached"
      }
     },
@@ -943,13 +944,13 @@
      "symmetric-write": {
       "status": "obstructed",
       "obstruction": "one-sided write (fold) and no material parameter reaches a cusp with a supercritical sweep; the fold reaches the bound F >= 0 at g2 = 0.1, F = 6.325e-07 before its quadratic coefficient vanishes: a cu",
-      "seconds": 18.2,
+      "seconds": 24.3,
       "class": "one-sided write"
      },
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 8.3,
+      "seconds": 7.8,
       "class": "reached"
      }
     },
@@ -970,7 +971,7 @@
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 8.9,
+      "seconds": 7.6,
       "class": "reached"
      }
     },
@@ -991,7 +992,7 @@
      "threshold-write": {
       "status": "reached",
       "obstruction": "",
-      "seconds": 5.2,
+      "seconds": 4.4,
       "class": "reached"
      }
     },
@@ -1012,7 +1013,7 @@
      "threshold-write": {
       "status": "obstructed",
       "obstruction": "no stable state (the realization oscillates): there is no state to leave",
-      "seconds": 2.3,
+      "seconds": 1.5,
       "class": "oscillation"
      }
     },

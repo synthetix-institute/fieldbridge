@@ -1,6 +1,6 @@
 {
   "command": "changes",
-  "implementation_sha256": "ec13c4ab2dde04beb0ef3da75dbaad318b217bd8f0e67c751f95df4ddf83dc13",
+  "implementation_sha256": "dd596bcbfd1ef4d62b7bec6641b48a2ff4e5ddb5f6a0c5b904427fb8d6f209d0",
   "versions": {
     "python": "3.11.3",
     "numpy": "1.26.4",
@@ -41,13 +41,13 @@
     "symmetric-write": {
       "status": "obstructed",
       "obstruction": "no write point along the control",
-      "seconds": 11.5,
+      "seconds": 12.9,
       "class": "no write point"
     },
     "threshold-write": {
       "status": "obstructed",
       "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
-      "seconds": 180.7,
+      "seconds": 141.1,
       "class": "no settled state"
     }
   },
@@ -59,13 +59,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "a complex pair crosses: the state oscillates (Hopf), a phase memory rather than a write",
-          "seconds": 29.8,
+          "seconds": 26.5,
           "class": "oscillation"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
-          "seconds": 162.3,
+          "seconds": 141.8,
           "class": "no settled state"
         }
       },
@@ -85,13 +85,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 14.2,
+          "seconds": 12.7,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
-          "seconds": 136.3,
+          "seconds": 137.3,
           "class": "no settled state"
         }
       },
@@ -106,13 +106,13 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 8.2,
+          "seconds": 10.0,
           "class": "reached"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
-          "seconds": 143.1,
+          "seconds": 137.3,
           "class": "no settled state"
         }
       },
@@ -129,13 +129,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 1.0,
+          "seconds": 0.8,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 1.6,
+          "seconds": 1.3,
           "class": "single stable state"
         }
       },
@@ -155,13 +155,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 11.6,
+          "seconds": 10.3,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
-          "seconds": 132.6,
+          "seconds": 116.6,
           "class": "no settled state"
         }
       },
@@ -176,13 +176,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 3.0,
+          "seconds": 3.2,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
-          "seconds": 4.6,
+          "seconds": 4.2,
           "class": "no settled state"
         }
       },
@@ -228,13 +228,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 14.9,
+          "seconds": 8.6,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
-          "seconds": 109.8,
+          "seconds": 86.7,
           "class": "no settled state"
         }
       },
@@ -254,13 +254,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "a complex pair crosses: the state oscillates (Hopf), a phase memory rather than a write",
-          "seconds": 26.3,
+          "seconds": 30.5,
           "class": "oscillation"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
-          "seconds": 126.5,
+          "seconds": 168.1,
           "class": "no settled state"
         }
       },
@@ -280,13 +280,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.8,
+          "seconds": 1.1,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 1.1,
+          "seconds": 1.9,
           "class": "single stable state"
         }
       },
@@ -306,13 +306,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 24.4,
+          "seconds": 29.7,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
-          "seconds": 112.3,
+          "seconds": 152.2,
           "class": "no settled state"
         }
       },
@@ -332,13 +332,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 5.8,
+          "seconds": 7.2,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
-          "seconds": 9.9,
+          "seconds": 14.7,
           "class": "one-sided write"
         }
       },
@@ -358,13 +358,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "a complex pair crosses: the state oscillates (Hopf), a phase memory rather than a write",
-          "seconds": 16.7,
+          "seconds": 32.0,
           "class": "oscillation"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
-          "seconds": 96.2,
+          "seconds": 158.6,
           "class": "no settled state"
         }
       },
@@ -384,13 +384,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 8.8,
+          "seconds": 9.8,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
-          "seconds": 94.0,
+          "seconds": 102.0,
           "class": "no settled state"
         }
       },
@@ -410,13 +410,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.6,
+          "seconds": 0.9,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 0.9,
+          "seconds": 1.5,
           "class": "single stable state"
         }
       },
@@ -436,13 +436,13 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 6.7,
+          "seconds": 12.0,
           "class": "reached"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
-          "seconds": 96.6,
+          "seconds": 162.5,
           "class": "no settled state"
         }
       },
@@ -462,13 +462,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 3.9,
+          "seconds": 5.4,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
-          "seconds": 9.4,
+          "seconds": 9.2,
           "class": "one-sided write"
         }
       },
@@ -540,7 +540,7 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.8,
+          "seconds": 0.7,
           "class": "no write point"
         },
         "threshold-write": {
@@ -618,13 +618,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 1.4,
+          "seconds": 2.3,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 7.2,
+          "seconds": 13.1,
           "class": "single stable state"
         }
       },
@@ -644,13 +644,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 0.3,
+          "seconds": 0.6,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 0.4,
+          "seconds": 0.6,
           "class": "single stable state"
         }
       },
@@ -676,7 +676,7 @@
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
-          "seconds": 6.2,
+          "seconds": 10.4,
           "class": "one-sided write"
         }
       },
@@ -696,13 +696,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "a complex pair crosses: the state oscillates (Hopf), a phase memory rather than a write",
-          "seconds": 17.1,
+          "seconds": 22.8,
           "class": "oscillation"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
-          "seconds": 124.5,
+          "seconds": 94.7,
           "class": "no settled state"
         }
       },
@@ -722,13 +722,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.2,
+          "seconds": 1.2,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
-          "seconds": 115.8,
+          "seconds": 82.1,
           "class": "no settled state"
         }
       },
@@ -780,7 +780,7 @@
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
-          "seconds": 90.4,
+          "seconds": 84.6,
           "class": "no settled state"
         }
       },
@@ -800,7 +800,7 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 4.1,
+          "seconds": 4.0,
           "class": "no write point"
         },
         "threshold-write": {
@@ -852,13 +852,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 8.3,
+          "seconds": 7.8,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
-          "seconds": 85.1,
+          "seconds": 85.7,
           "class": "no settled state"
         }
       },
@@ -878,13 +878,13 @@
         "symmetric-write": {
           "status": "reached",
           "obstruction": "",
-          "seconds": 6.6,
+          "seconds": 6.9,
           "class": "reached"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
-          "seconds": 95.3,
+          "seconds": 91.2,
           "class": "no settled state"
         }
       },
@@ -904,13 +904,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.4,
+          "seconds": 1.4,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "a single stable state: there is no second state to switch to",
-          "seconds": 11.8,
+          "seconds": 7.1,
           "class": "single stable state"
         }
       },
@@ -930,13 +930,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.2,
+          "seconds": 2.3,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "no stable state (the trajectories do not settle on a state): there is no state to leave",
-          "seconds": 4.8,
+          "seconds": 3.2,
           "class": "no settled state"
         }
       },
@@ -956,13 +956,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 6.0,
+          "seconds": 4.7,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
-          "seconds": 10.0,
+          "seconds": 9.9,
           "class": "one-sided write"
         }
       },
@@ -982,7 +982,7 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 4.1,
+          "seconds": 4.0,
           "class": "no write point"
         },
         "threshold-write": {
@@ -1008,13 +1008,13 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 4.1,
+          "seconds": 3.9,
           "class": "no write point"
         },
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
-          "seconds": 9.4,
+          "seconds": 9.5,
           "class": "one-sided write"
         }
       },
@@ -1040,7 +1040,7 @@
         "threshold-write": {
           "status": "obstructed",
           "obstruction": "along every write field the occupied state is lost by an exchange of stability or not at all, not by a fold",
-          "seconds": 6.1,
+          "seconds": 6.0,
           "class": "one-sided write"
         }
       },
@@ -1060,7 +1060,7 @@
         "symmetric-write": {
           "status": "obstructed",
           "obstruction": "no write point along the control",
-          "seconds": 2.3,
+          "seconds": 2.2,
           "class": "no write point"
         },
         "threshold-write": {
