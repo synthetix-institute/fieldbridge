@@ -118,28 +118,32 @@ def conserved(fl: Fields, rows: List[Dict]) -> bool:
     return bool(np.max(top) < 1e-9)
 
 
-def _step(fl: Fields, last: Dict, c: float, halvings: int = 7) -> Optional[Dict]:
-    """The state of ``last`` continued to the control value c, or None when it ends before c. Newton's method can land on
-    another uniform state where the followed one turns back, so every step must lead back to the state it started from;
-    otherwise it is halved."""
+def _step(fl: Fields, last: Dict, c: float, halvings: int = 20) -> Optional[Dict]:
+    """The state of ``last`` continued to the control value c, or to the last value it reaches when it ends before c;
+    None when it does not continue at all. Newton's method can land on another uniform state where the followed one
+    turns back, so every step must lead back to the state it started from; otherwise it is halved."""
     here, u = last["c"], last["u"]
     size = 1e-300 + max(np.max(np.abs(u)), 1e-6)
     step, least = c - here, abs(c - here) / 2 ** halvings
+    reached = [(here, u)] if here == c else []
     while abs(c - here) > 0:
         to = c if abs(c - here) <= abs(step) * (1 + 1e-12) else here + step
         w = uniform_state(fl, to, u)
         back = None if w is None else uniform_state(fl, here, w)
         if back is not None and np.max(np.abs(back - u)) <= 1e-5 * size:
             here, u = to, w
+            reached.append((here, u))
             size = max(size, np.max(np.abs(u)))
         elif abs(step) / 2 < least:
-            return None
+            break
         else:
             step /= 2
-    try:
-        return growth(fl, c, u)
-    except SpecError:                                    # the reaction has no finite derivative there
-        return None
+    for here, u in reversed(reached):
+        try:
+            return growth(fl, here, u)
+        except SpecError:                                # the reaction has no finite derivative there
+            pass
+    return None
 
 
 def scan(fl: Fields, points: int = 121) -> List[Dict]:
@@ -151,19 +155,22 @@ def scan(fl: Fields, points: int = 121) -> List[Dict]:
     if first is None:
         raise SpecError(f"no uniform state found from fields.uniform at {fl.control} = {c0:g}")
     grid = np.linspace(lo, hi, points)
+    # inner values off the round ones, at which onsets and crossings of two uniform states tend to lie
+    grid[1:-1] += 0.0137 * (hi - lo) / (points - 1)
     rows = [first]
     for side in (grid[grid > c0], grid[grid < c0][::-1]):
         last = first
         for c in side:
             last = _step(fl, last, c)
-            if last is None:
+            if last is not None:
+                rows.append(last)
+            if last is None or last["c"] != c:
                 break
-            rows.append(last)
     return sorted(rows, key=lambda r: r["c"])
 
 
 def _signs(values, scale) -> List[int]:
-    """The sign of each rate, 0 when it vanishes to rounding: an onset can fall on a scanned value of the control."""
+    """The sign of each rate, 0 when it vanishes to rounding: an onset can fall on the supplied value of the control."""
     return [0 if abs(v) <= 1e-11 * s else (1 if v > 0 else -1) for v, s in zip(values, scale)]
 
 
@@ -185,7 +192,9 @@ def onsets(fl: Fields, points: int = 121, rows: Optional[List[Dict]] = None) -> 
         raise SpecError("a perturbation with k = 0 neither grows nor decays at any value of the control: a conserved "
                         "quantity or a free shift couples to the pattern, and the amplitude equations used here do "
                         "not hold")
-    top = lambda c, near: _step(fl, near, c)         # noqa: E731
+    def top(c, near):
+        g = _step(fl, near, c)
+        return g if g is not None and g["c"] == c else None
     rate = lambda g: g["peaks"][0]["rate"]           # noqa: E731
     size = lambda g: 1 + np.abs(g["rates"].J).max()  # noqa: E731
     pairs = [(rows[i], rows[j], rows[m]) for i, j, m in _changes(_signs(map(rate, rows), map(size, rows)))]
