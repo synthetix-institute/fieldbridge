@@ -7,8 +7,8 @@ model; the results are written to OUT/<model>.json and collected by report.py.
 
     python3 -B examples/quantum/semiclassical/survey/survey.py examples/quantum/semiclassical/kerr_cat_kpo.json --out examples/quantum/semiclassical/survey/results
 
-The full survey of the 31 models takes about 30 core-hours. The laws at the obstructions take most of it, and the
-bistable optomechanical element alone takes about 12 hours in one process.
+The full survey of the 31 models takes about 37 core-hours. The laws at the obstructions take most of it. The bistable
+optomechanical element takes about 13 hours and the spin ensemble about 12, each in one process.
 """
 from __future__ import annotations
 
