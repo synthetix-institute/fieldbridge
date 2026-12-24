@@ -1,0 +1,16 @@
+{
+  "schema": "fieldbridge-patterns/1",
+  "name": "Brusselator",
+  "field": "chemical patterns",
+  "question": "At which feed of the second reactant does the uniform Brusselator give way to a pattern, and are the first patterns hexagons or stripes?",
+  "fields": {
+    "variables": ["X", "Y"],
+    "reaction": {"X": "A - (B + 1)*X + X**2*Y", "Y": "B*X - X**2*Y"},
+    "transport": {"X": "lap*X", "Y": "D*lap*Y"},
+    "uniform": {"X": "A", "Y": "B/A"}
+  },
+  "parameters": {"A": 4.5, "B": 6.98, "D": 8.0},
+  "control": {"name": "B", "range": [4.0, 14.0]},
+  "assumptions": ["The feed A and the diffusion ratio D are constant in space and time.", "The medium is a thin layer, treated as two-dimensional."],
+  "provenance": {"model": "B. Pena and C. Perez-Garcia, Phys. Rev. E 64, 056213 (2001), Eq. (1); A = 4.5 and D = 8 are the values of its Fig. 1. B = 6.98 is its supercriticality 0.04."}
+}

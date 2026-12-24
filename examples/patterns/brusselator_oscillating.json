@@ -1,0 +1,42 @@
+{
+  "schema": "fieldbridge-patterns/1",
+  "name": "Brusselator with nearly equal diffusion",
+  "field": "chemical patterns",
+  "question": "Does the uniform state form a pattern when the two reactants diffuse at similar rates?",
+  "fields": {
+    "variables": [
+      "X",
+      "Y"
+    ],
+    "reaction": {
+      "X": "A - (B + 1)*X + X**2*Y",
+      "Y": "B*X - X**2*Y"
+    },
+    "transport": {
+      "X": "lap*X",
+      "Y": "D*lap*Y"
+    },
+    "uniform": {
+      "X": "A",
+      "Y": "B/A"
+    }
+  },
+  "parameters": {
+    "A": 2.0,
+    "B": 4.5,
+    "D": 2.0
+  },
+  "control": {
+    "name": "B",
+    "range": [
+      2.0,
+      5.4
+    ]
+  },
+  "assumptions": [
+    "The feed A and the diffusion ratio D are constant in space and time."
+  ],
+  "provenance": {
+    "model": "I. Prigogine and R. Lefever, J. Chem. Phys. 48, 1695 (1968); the uniform oscillation starts at B = 1 + A^2."
+  }
+}

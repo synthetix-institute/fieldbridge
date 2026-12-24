@@ -1,0 +1,37 @@
+{
+  "schema": "fieldbridge-patterns/1",
+  "name": "Swift-Hohenberg equation",
+  "field": "convection and generic pattern formation",
+  "question": "Do stripes grow smoothly or by a jump when the equation has a quadratic term?",
+  "fields": {
+    "variables": [
+      "u"
+    ],
+    "reaction": {
+      "u": "r*u + b*u**2 - u**3"
+    },
+    "transport": {
+      "u": "-(1 + lap)**2*u"
+    },
+    "uniform": {
+      "u": "0"
+    }
+  },
+  "parameters": {
+    "r": 0.1,
+    "b": 0.5
+  },
+  "control": {
+    "name": "r",
+    "range": [
+      -0.3,
+      0.5
+    ]
+  },
+  "assumptions": [
+    "The medium is isotropic and unbounded."
+  ],
+  "provenance": {
+    "model": "J. Swift and P. C. Hohenberg, Phys. Rev. A 15, 319 (1977), with a quadratic term; stripes change from smooth to a jump at b^2 = 27/38."
+  }
+}
