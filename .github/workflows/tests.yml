@@ -8,8 +8,9 @@ on:
 jobs:
   tests:
     runs-on: ubuntu-latest
-    # runs took 17 to 29 minutes before the second-order selection of the completed write law, which adds 2 to 3
-    timeout-minutes: 45
+    # runs took 28 to 42 minutes in November and December 2026; the tests of the write points with several critical
+    # directions, of diverging trajectories and of the onset of patterns add about 8
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
