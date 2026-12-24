@@ -146,9 +146,10 @@ def pattern_field(br, z, cell: Cell) -> np.ndarray:
 
 
 def from_noise(fl: Fields, c: float, k: float, lead: int, noise: float, T: float, seed: int = 0, points: int = 24,
-               start: Optional[np.ndarray] = None, still: float = 1e-7) -> Dict:
-    """The end state from the uniform state (or ``start``) with a small random perturbation of all waves."""
-    cell = Cell.hexagonal(fl, c, k, points)
+               start: Optional[np.ndarray] = None, still: float = 1e-7, u=None) -> Dict:
+    """The end state from the uniform state (or ``start``) with a small random perturbation of all waves. ``u`` is a
+    value near the uniform state meant, when it is not the one that the specification gives."""
+    cell = Cell.hexagonal(fl, c, k, points, u)
     rng = np.random.default_rng(seed)
     w = noise * rng.standard_normal((fl.n,) + cell.shape)
     r = cell.run(w if start is None else start + w, T, still=still)

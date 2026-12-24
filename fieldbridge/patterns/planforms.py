@@ -14,7 +14,7 @@ import numpy as np
 
 from scipy.optimize import brentq, minimize_scalar
 
-from .onset import amplitudes, growth, pattern
+from .onset import amplitudes, followed, pattern
 from .spec import Fields, SpecError
 
 NAMES = {"stripes": "stripes", "hexagons+": "hexagons, maxima of {v} on a triangular lattice",
@@ -284,9 +284,15 @@ def onset_at(fl: Fields, o: Dict, k: float) -> Dict:
     s = 1.0 if o["unstable"] == "above" else -1.0
     end = fl.range[1] if s > 0 else fl.range[0]
 
+    last = [o["control"], o["state"]]
+
     def rate(c):
-        g = growth(fl, c, o["state"])
-        return None if g is None else g["rates"].rate(k).real
+        try:
+            g = followed(fl, last[1], last[0], float(c), 1)
+        except SpecError:
+            return None
+        last[:] = g["c"], g["u"]
+        return g["rates"].rate(k).real
     a = o["control"]
     if rate(a) >= 0:
         raise SpecError(f"the wavenumber {k:g} does not become unstable after the critical one")
@@ -296,7 +302,7 @@ def onset_at(fl: Fields, o: Dict, k: float) -> Dict:
             break
         if r > 0:
             c = brentq(rate, a, b, xtol=1e-13 * (1 + abs(b)))
-            g = growth(fl, c, o["state"])
+            g = followed(fl, last[1], last[0], float(c), 1)
             new = {**o, "control": float(c), "k": float(k), "state": g["u"], "rates": g["rates"]}
             new["pattern"] = pattern(fl, new)
             return new

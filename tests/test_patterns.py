@@ -167,6 +167,14 @@ def test_a_point_without_a_derivative_does_not_stop_the_calculation():
     assert all(g["u"][0] == pytest.approx(1 - g["c"] / 2, abs=1e-5) for g in rows)
 
 
+def test_a_uniform_state_is_followed_to_a_distant_value():
+    fl = equations({"u": "u*(a - u)"}, {"u": "lap*u"}, {"u": "0.1"}, {"a": 0.1}, ("a", 0.05, 3.0))
+    assert abs(onset.uniform_state(fl, 2.0, np.array([0.1]))[0]) < 1e-9        # a search from the distant value: u = 0
+    assert onset.followed(fl, [0.1], 0.1, 2.0)["u"][0] == pytest.approx(2.0)
+    with pytest.raises(SpecError, match="ends before"):
+        onset.followed(equations({"u": "a - u**2"}, {"u": "lap*u"}, {"u": "1"}, {"a": 1.0}, ("a", -1.0, 2.0)), [1.0], 1.0, -0.5)
+
+
 def test_a_crossing_of_two_uniform_states_does_not_stop_the_search():
     # predators v die out at b = 1 + 1/K = 24/23, where the scan passes from the state with predators to the one without
     fl = equations({"u": "r*u*(1 - u/K) - b*u*v/(1 + u)", "v": "b*u*v/(1 + u) - v - m*v**2"}, {"u": "lap*u", "v": "45*lap*v"},

@@ -146,6 +146,19 @@ def _step(fl: Fields, last: Dict, c: float, halvings: int = 20) -> Optional[Dict
     return None
 
 
+def followed(fl: Fields, state, start: float, c: float, steps: int = 40) -> Dict:
+    """The uniform state that has the value ``state`` at the control value ``start``, continued to c, with its growth
+    rates. A search at c that begins from the distant value can end on another uniform state."""
+    g = growth(fl, start, np.asarray(state, float))
+    for x in np.linspace(start, c, steps + 1)[1:]:
+        g = None if g is None else _step(fl, g, float(x))
+        if g is None or g["c"] != x:
+            raise SpecError(f"the uniform state ends before {fl.control} = {c:g}")
+    if g is None:
+        raise SpecError(f"no uniform state at {fl.control} = {start:g}")
+    return g
+
+
 def scan(fl: Fields, points: int = 121) -> List[Dict]:
     """The uniform state and its growth rates over the control, followed from the supplied value to both ends or to
     the last value that the state reaches."""
