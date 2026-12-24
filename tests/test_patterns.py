@@ -167,6 +167,19 @@ def test_a_point_without_a_derivative_does_not_stop_the_calculation():
     assert all(g["u"][0] == pytest.approx(1 - g["c"] / 2, abs=1e-5) for g in rows)
 
 
+def test_a_crossing_of_two_uniform_states_does_not_stop_the_search():
+    # predators v die out at b = 1 + 1/K = 24/23, where the scan passes from the state with predators to the one without
+    fl = equations({"u": "r*u*(1 - u/K) - b*u*v/(1 + u)", "v": "b*u*v/(1 + u) - v - m*v**2"}, {"u": "lap*u", "v": "45*lap*v"},
+                   {"u": "3.80818395639", "v": "0.74069122671"}, {"r": 0.24, "K": 23.0, "m": 0.04, "b": 1.3},
+                   ("b", 0.9906955291592285, 1.3403527747448387))
+    a, b = onset.onsets(fl)
+    assert (a["kind"], b["kind"], b["unstable"]) == ("uniform", "pattern", "above")
+    assert a["control"] == pytest.approx(24 / 23, abs=1e-9)
+    J = lambda c: onset.growth(fl, c, b["state"])["rates"].J    # noqa: E731
+    j = J(b["control"])                                     # the condition of a two-variable system, D = 45
+    assert (45 * j[0, 0] + j[1, 1]) ** 2 == pytest.approx(4 * 45 * np.linalg.det(j), rel=1e-6)
+
+
 def test_what_the_module_does_not_treat_is_refused():
     mass = equations({"u": "a*v - u + u**2*v", "v": "-a*v + u - u**2*v"}, {"u": "lap*u", "v": "D*lap*v"},
                      {"u": "1", "v": "1/(1 + a)"}, {"a": 0.1, "D": 10.0}, ("a", 0.05, 0.5))

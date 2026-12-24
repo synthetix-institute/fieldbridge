@@ -185,6 +185,15 @@ def _changes(signs: List[int]):
         last = j
 
 
+def _root(f, a: float, b: float, xtol: float) -> Optional[float]:
+    """The zero of f between a and b, or None when f has the same sign at both. The scan passes from one uniform state to
+    another where the two cross; the rates of the followed state then need not change sign between the two values."""
+    fa, fb = f(a), f(b)
+    if fa * fb > 0:
+        return None
+    return float(brentq(f, a, b, xtol=xtol, rtol=1e-14))
+
+
 def onsets(fl: Fields, points: int = 121, rows: Optional[List[Dict]] = None) -> List[Dict]:
     """Every value of the control at which the largest growth rate crosses zero, in increasing order."""
     rows = scan(fl, points) if rows is None else rows
@@ -217,7 +226,9 @@ def onsets(fl: Fields, points: int = 121, rows: Optional[List[Dict]] = None) -> 
             if g is None:
                 raise SpecError(f"the uniform state is lost near {fl.control} = {c:g}")
             return rate(g)
-        c = brentq(f, a["c"], b["c"], xtol=1e-14 * (1 + abs(b["c"])), rtol=1e-14)
+        c = _root(f, a["c"], b["c"], 1e-14 * (1 + abs(b["c"])))
+        if c is None:
+            continue
         c = 0.0 if abs(c) < 1e-13 * (fl.range[1] - fl.range[0]) else c
         g = top(c, near)
         lead, K = g["peaks"][0], g["rates"].short_wave()
@@ -318,8 +329,14 @@ def interval(fl: Fields, length: float, rows: List[Dict]) -> List[Dict]:
         return float(v[j]), int(n[j])
     vals = [lead(g)[0] for g in rows]
     for i, j, m in _changes(_signs(vals, [1 + np.abs(g["rates"].J).max() for g in rows])):
-        f = lambda c: lead(_step(fl, rows[m], c))   # noqa: E731,B023
-        c = brentq(lambda x: f(x)[0], rows[i]["c"], rows[j]["c"], xtol=1e-12 * (1 + abs(rows[i]["c"])))
+        def f(c, near=rows[m]):
+            g = _step(fl, near, c)
+            if g is None or g["c"] != c:
+                raise SpecError(f"the uniform state is lost near {fl.control} = {c:g}")
+            return lead(g)
+        c = _root(lambda x: f(x)[0], rows[i]["c"], rows[j]["c"], 1e-12 * (1 + abs(rows[i]["c"])))
+        if c is None:
+            continue
         out.append({"control": float(c), "mode": f(c)[1], "unstable": "above" if vals[j] > 0 else "below"})
     return out
 
