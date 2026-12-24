@@ -118,8 +118,33 @@ def conserved(fl: Fields, rows: List[Dict]) -> bool:
     return bool(np.max(top) < 1e-9)
 
 
+def _step(fl: Fields, last: Dict, c: float, halvings: int = 7) -> Optional[Dict]:
+    """The state of ``last`` continued to the control value c, or None when it ends before c. Newton's method can land on
+    another uniform state where the followed one turns back, so every step must lead back to the state it started from;
+    otherwise it is halved."""
+    here, u = last["c"], last["u"]
+    size = 1e-300 + max(np.max(np.abs(u)), 1e-6)
+    step, least = c - here, abs(c - here) / 2 ** halvings
+    while abs(c - here) > 0:
+        to = c if abs(c - here) <= abs(step) * (1 + 1e-12) else here + step
+        w = uniform_state(fl, to, u)
+        back = None if w is None else uniform_state(fl, here, w)
+        if back is not None and np.max(np.abs(back - u)) <= 1e-5 * size:
+            here, u = to, w
+            size = max(size, np.max(np.abs(u)))
+        elif abs(step) / 2 < least:
+            return None
+        else:
+            step /= 2
+    try:
+        return growth(fl, c, u)
+    except SpecError:                                    # the reaction has no finite derivative there
+        return None
+
+
 def scan(fl: Fields, points: int = 121) -> List[Dict]:
-    """The uniform state and its growth rates over the control, followed from the supplied value to both ends."""
+    """The uniform state and its growth rates over the control, followed from the supplied value to both ends or to
+    the last value that the state reaches."""
     lo, hi = fl.range
     c0 = min(max(fl.p[fl.control], lo), hi)
     first = growth(fl, c0)
@@ -130,12 +155,27 @@ def scan(fl: Fields, points: int = 121) -> List[Dict]:
     for side in (grid[grid > c0], grid[grid < c0][::-1]):
         last = first
         for c in side:
-            g = growth(fl, c, last["u"])
-            if g is None:
+            last = _step(fl, last, c)
+            if last is None:
                 break
-            rows.append(g)
-            last = g
+            rows.append(last)
     return sorted(rows, key=lambda r: r["c"])
+
+
+def _signs(values, scale) -> List[int]:
+    """The sign of each rate, 0 when it vanishes to rounding: an onset can fall on a scanned value of the control."""
+    return [0 if abs(v) <= 1e-11 * s else (1 if v > 0 else -1) for v, s in zip(values, scale)]
+
+
+def _changes(signs: List[int]):
+    """Neighbouring rows with opposite signs, as (i, j, nearest row to start from); rows with sign 0 are passed over."""
+    last = None
+    for j, s in enumerate(signs):
+        if s == 0:
+            continue
+        if last is not None and s != signs[last]:
+            yield last, j, last if j == last + 1 else last + 1
+        last = j
 
 
 def onsets(fl: Fields, points: int = 121, rows: Optional[List[Dict]] = None) -> List[Dict]:
@@ -145,33 +185,32 @@ def onsets(fl: Fields, points: int = 121, rows: Optional[List[Dict]] = None) -> 
         raise SpecError("a perturbation with k = 0 neither grows nor decays at any value of the control: a conserved "
                         "quantity or a free shift couples to the pattern, and the amplitude equations used here do "
                         "not hold")
-    top = lambda c, near: growth(fl, c, near["u"])   # noqa: E731
+    top = lambda c, near: _step(fl, near, c)         # noqa: E731
     rate = lambda g: g["peaks"][0]["rate"]           # noqa: E731
-    pairs = []
-    for i in range(len(rows) - 1):
-        a, b = rows[i], rows[i + 1]
-        if (rate(a) > 0) != (rate(b) > 0):
-            pairs.append((a, b))
+    size = lambda g: 1 + np.abs(g["rates"].J).max()  # noqa: E731
+    pairs = [(rows[i], rows[j], rows[m]) for i, j, m in _changes(_signs(map(rate, rows), map(size, rows)))]
     # an onset and its return between two scan values: a maximum of the rate just below zero, or a minimum just above
     for i in range(1, len(rows) - 1):
         a, m, b = rows[i - 1:i + 2]
+        zero = 1e-11 * size(m)
         for s in (1, -1):
-            if s * rate(m) <= 0 and s * rate(m) >= max(s * rate(a), s * rate(b)):
+            if max(s * rate(a), s * rate(b)) < -zero and s * rate(m) <= zero and \
+                    s * rate(m) >= max(s * rate(a), s * rate(b)):
                 best = minimize_scalar(lambda c: -s * rate(top(c, m) or m), bounds=(a["c"], b["c"]), method="bounded",
                                        options={"xatol": 1e-9 * (fl.range[1] - fl.range[0])})
                 mid = top(best.x, m)
-                if mid is not None and s * rate(mid) > 0:
-                    pairs += [(a, mid), (mid, b)]
+                if mid is not None and s * rate(mid) > zero:
+                    pairs += [(a, mid, m), (mid, b, m)]
     out = []
-    for a, b in pairs:
-        def f(c, a=a):
-            g = top(c, a)
+    for a, b, near in pairs:
+        def f(c, near=near):
+            g = top(c, near)
             if g is None:
                 raise SpecError(f"the uniform state is lost near {fl.control} = {c:g}")
             return rate(g)
         c = brentq(f, a["c"], b["c"], xtol=1e-14 * (1 + abs(b["c"])), rtol=1e-14)
         c = 0.0 if abs(c) < 1e-13 * (fl.range[1] - fl.range[0]) else c
-        g = top(c, a)
+        g = top(c, near)
         lead, K = g["peaks"][0], g["rates"].short_wave()
         finite = lead["k"] > 1e-4 * K
         moving = lead["frequency"] > 1e-7 * (1 + np.abs(g["rates"].J).max())
@@ -268,13 +307,11 @@ def interval(fl: Fields, length: float, rows: List[Dict]) -> List[Dict]:
         v = np.linalg.eigvals(r.L(n * np.pi / length)).real.max(axis=1)
         j = int(np.argmax(v))
         return float(v[j]), int(n[j])
-    vals = [lead(g) for g in rows]
-    for i in range(len(rows) - 1):
-        if (vals[i][0] > 0) != (vals[i + 1][0] > 0):
-            f = lambda c: lead(growth(fl, c, rows[i]["u"]))   # noqa: E731,B023
-            c = brentq(lambda x: f(x)[0], rows[i]["c"], rows[i + 1]["c"], xtol=1e-12 * (1 + abs(rows[i]["c"])))
-            out.append({"control": float(c), "mode": f(c)[1],
-                        "unstable": "above" if vals[i + 1][0] > 0 else "below"})
+    vals = [lead(g)[0] for g in rows]
+    for i, j, m in _changes(_signs(vals, [1 + np.abs(g["rates"].J).max() for g in rows])):
+        f = lambda c: lead(_step(fl, rows[m], c))   # noqa: E731,B023
+        c = brentq(lambda x: f(x)[0], rows[i]["c"], rows[j]["c"], xtol=1e-12 * (1 + abs(rows[i]["c"])))
+        out.append({"control": float(c), "mode": f(c)[1], "unstable": "above" if vals[j] > 0 else "below"})
     return out
 
 

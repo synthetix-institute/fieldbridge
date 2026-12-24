@@ -131,6 +131,41 @@ def test_a_narrow_window_between_two_scan_values_is_found():
     assert (a["unstable"], b["unstable"]) == ("above", "below")
 
 
+@pytest.mark.parametrize("A,D,lo,hi", [(4.5, 8.0, 0.85, 1.15), (2.5, 16.0, 0.7, 1.3), (4.5, 8.0, 0.9, 1.05)])
+def test_an_onset_on_a_scanned_value_of_the_control(A, D, lo, hi):
+    """The rate there is zero to rounding, so its sign says nothing."""
+    fl, Bc = brusselator(A, D, lo, hi, at=0.95)
+    rows = onset.scan(fl)
+    assert min(abs(g["c"] / Bc - 1) for g in rows) < 1e-14
+    o, = onset.onsets(fl, rows=rows)
+    assert o["kind"] == "pattern" and o["control"] == pytest.approx(Bc, rel=1e-10)
+    q, = onset.interval(fl, 5 * np.pi / o["k"], rows)
+    assert q["mode"] == 5 and q["control"] == pytest.approx(Bc, rel=1e-10)
+
+
+def test_the_scan_ends_where_the_uniform_state_ends():
+    # Gray-Scott: u w = 1 and u + 1/u = a, a state that turns back at a = 2; u = 0 exists for every a
+    fl = equations({"u": "-u + u**2*w", "w": "a - w - u**2*w"}, {"u": "lap*u", "w": "20*lap*w"},
+                   {"u": "(a + sqrt(a**2 - 4))/2", "w": "2/(a + sqrt(a**2 - 4))"}, {"a": 3.0}, ("a", 1.0, 4.0))
+    rows = onset.scan(fl)
+    assert 2 - 1e-9 < rows[0]["c"] < 2.03 and rows[-1]["c"] == 4.0
+    assert all(g["u"][0] * g["u"][1] == pytest.approx(1, abs=1e-6) for g in rows)
+    o, = onset.onsets(fl, rows=rows)
+    # trace-determinant condition for diffusion ratio d: (d - 1 - u^2)^2 = 4 d (u^2 - 1)
+    u2 = o["state"][0] ** 2
+    assert o["kind"] == "pattern" and o["unstable"] == "below"
+    assert (20 - 1 - u2) ** 2 == pytest.approx(4 * 20 * (u2 - 1), rel=1e-8)
+
+
+def test_the_scan_ends_where_the_reaction_has_no_derivative():
+    # u = v = 1 - a/2 reaches zero at a = 2, where u v/(u + v) has no derivative
+    fl = equations({"u": "u*(1 - u) - a*u*v/(u + v)", "v": "u*v/(u + v) - v/2"}, {"u": "lap*u", "v": "10*lap*v"},
+                   {"u": "1 - a/2", "v": "1 - a/2"}, {"a": 1.0}, ("a", 0.5, 2.5))
+    rows = onset.scan(fl)
+    assert rows[0]["c"] == 0.5 and 1.97 < rows[-1]["c"] < 2.0
+    assert all(g["u"][0] == pytest.approx(1 - g["c"] / 2, abs=1e-9) for g in rows)
+
+
 def test_what_the_module_does_not_treat_is_refused():
     mass = equations({"u": "a*v - u + u**2*v", "v": "-a*v + u - u**2*v"}, {"u": "lap*u", "v": "D*lap*v"},
                      {"u": "1", "v": "1/(1 + a)"}, {"a": 0.1, "D": 10.0}, ("a", 0.05, 0.5))
