@@ -47,6 +47,25 @@ The representation used for retrieval is a small rule-based vector. It does
 not load the large V2.1 learned language. A corpus-derived atlas snapshot is an
 optional source of witnesses, not a prerequisite for running these examples.
 
+## Calculations on a model
+
+Most commands start from a model rather than from a paper. The model is one
+JSON file with its equations, parameters, control parameter and source, and
+the key `schema` states which family of commands reads it.
+
+| Model | Schema | Commands |
+| --- | --- | --- |
+| Drift equations, networks, hysterons and lattice fields that store a state | `fieldbridge-memory/1` | `memory` |
+| Closed quantum systems, swept oscillators, open networks | `fieldbridge-quantum/1`, `fieldbridge-quantum-open/1`, `fieldbridge-quantum-network/1` | `quantum` |
+| Systems that return to a set point | `fieldbridge-regulation/1` | `regulation` |
+| Driven bodies that represent functions of their input | `fieldbridge-computation/1` | `computation` |
+| Bodies that grow and divide | `fieldbridge-heredity/1` | `heredity` |
+| Populations that decide together | `fieldbridge-decision/1` | `decision` |
+| Partial differential equations for fields that form a pattern | `fieldbridge-patterns/1` | `patterns` |
+
+Each family has its own directory in `fieldbridge/` and is entered on the
+command line by [core/modules.py](../../fieldbridge/core/modules.py).
+
 ## Where to extend the program
 
 A new paper collection normally needs a new field pack, not a new numerical

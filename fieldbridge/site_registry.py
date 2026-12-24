@@ -1435,6 +1435,15 @@ PLANNED = [
      "exists": "FieldBridge locates Hopf bifurcations and reports them where they stop a write, as in the ring of "
                "three repressors",
      "missing": "the reduction to the complex amplitude and a certified law"},
+    {"id": "pattern-onset", "name": "onset of a pattern", "group": "patterns: onset",
+     "law": "Ȧ<sub>1</sub> = σA<sub>1</sub> + vĀ<sub>2</sub>Ā<sub>3</sub> − g|A<sub>1</sub>|<sup>2</sup>A<sub>1</sub> − "
+            "h(|A<sub>2</sub>|<sup>2</sup> + |A<sub>3</sub>|<sup>2</sup>)A<sub>1</sub> for three waves at 120°: stripes "
+            "grow as √(σ/g) for g &gt; 0, and hexagons appear by a jump for v ≠ 0",
+     "exists": "<code>patterns onset</code> calculates the onset, the wavelength, the coefficients, and the stripes and "
+               "hexagons of finite amplitude with their stability on one lattice",
+     "missing": "a derivation target with a law certified across fields, noise, conserved quantities and patterns that "
+                "move, and a browser engine",
+     "tutorial": "docs/tutorial/44_patterns_onset.md"},
 ]
 
 SHORT = {

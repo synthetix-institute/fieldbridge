@@ -160,7 +160,8 @@ and the gapped field decays as $t^{-d/2}e^{-2\kappa_0 t}$.
 The exponent $-(d+2n)/z$ assumes diffusive relaxation, $z = 2$. At a critical point the relaxation slows down and
 $z$ changes (for Model B, $z = 4 - \eta$); coupling to another conserved quantity, for example momentum in a
 fluid, also changes $z$. Below a symmetry-breaking transition, a field with a discrete symmetry forms domains that
-are retained by activation (Law 3), while a continuous symmetry leaves zero modes (Law 2). The derivations above
+are retained by activation (Law 3), while a continuous symmetry leaves zero modes (Law 2). A field that forms a
+pattern of a definite wavelength is treated in [The onset of a pattern](44_patterns_onset.md). The derivations above
 assume a bath without memory. A bath with memory is described by additional variables of the realization, which give
 the observed variables a memory kernel, or by a field for the bath.
 

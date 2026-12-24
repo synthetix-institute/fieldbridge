@@ -224,6 +224,16 @@ BIB = {
                   "short": "Huang and Ferrell, 1996", "doi": "10.1073/pnas.93.19.10078"},
     "saito2007": {"cite": "Y. Saito, T. Sugimori and H. Hyuga, J. Phys. Soc. Jpn. 76, 044802 (2007)",
                   "short": "Saito, Sugimori and Hyuga, 2007", "doi": "10.1143/JPSJ.76.044802"},
+    "turing1952": {"cite": "A. M. Turing, Philos. Trans. R. Soc. Lond. B 237, 37 (1952)", "short": "Turing, 1952",
+                   "doi": "10.1098/rstb.1952.0012"},
+    "busse1967": {"cite": "F. H. Busse, J. Fluid Mech. 30, 625 (1967)", "short": "Busse, 1967",
+                  "doi": "10.1017/S0022112067001661"},
+    "swift1977": {"cite": "J. Swift and P. C. Hohenberg, Phys. Rev. A 15, 319 (1977)", "short": "Swift and Hohenberg, 1977",
+                  "doi": "10.1103/PhysRevA.15.319"},
+    "cross1993": {"cite": "M. C. Cross and P. C. Hohenberg, Rev. Mod. Phys. 65, 851 (1993)",
+                  "short": "Cross and Hohenberg, 1993", "doi": "10.1103/RevModPhys.65.851"},
+    "pena2001": {"cite": "B. Peña and C. Pérez-García, Phys. Rev. E 64, 056213 (2001)",
+                 "short": "Peña and Pérez-García, 2001", "doi": "10.1103/PhysRevE.64.056213"},
     "painter1999": {"cite": "K. J. Painter, P. K. Maini and H. G. Othmer, Proc. Natl. Acad. Sci. USA 96, 5549 (1999)",
                     "short": "Painter, Maini and Othmer, 1999", "doi": "10.1073/pnas.96.10.5549"},
     "voituriez2005": {"cite": "R. Voituriez, J.-F. Joanny and J. Prost, Europhys. Lett. 70, 404 (2005)",
@@ -727,6 +737,21 @@ READING: Dict[str, Dict] = {
                     ("baer1989", "the delay of a slow passage through a Hopf bifurcation and its dependence on "
                                  "the initial state")],
         "textbooks": ["kuznetsov2004"],
+    },
+    "pattern-onset": {
+        "defined": ("Glossary, Patterns in space", "onset, amplitude equations, stripes and hexagons",
+                    GLOSSARY + "#patterns-in-space"),
+        "derived": [("Patterns 1, §2", "the amplitude equations beside the onset",
+                     T + "44_patterns_onset.md#2-beside-the-onset"),
+                    ("Patterns 1, §3", "stripes and hexagons of finite amplitude and their stability",
+                     T + "44_patterns_onset.md#3-further-from-the-onset")],
+        "code": "patterns.onset, patterns.planforms, patterns.simulate",
+        "sources": [("turing1952", "the instability of a uniform state of reacting and diffusing substances to a "
+                                   "stationary wave"),
+                    ("busse1967", "the stability of rolls and hexagons in convection, and hexagons before the onset"),
+                    ("swift1977", "the equation for a field that becomes unstable at a finite wavelength"),
+                    ("pena2001", "the amplitude equations and the stability of patterns in the Brusselator")],
+        "textbooks": ["cross1993"],
     },
 }
 

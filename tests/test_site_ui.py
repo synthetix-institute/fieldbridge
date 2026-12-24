@@ -102,7 +102,8 @@ def test_the_page_names_the_memory_materials_it_contains(data_file, tmp_path):
     # the map opens on the memory module and hatches its outcome without memory, one state
     assert first["module"] == "memory" and first["absent"] == 1
     # the mechanisms in preparation
-    for name in ("frustrated loops", "retention against rewriting", "onset of oscillation (Hopf)", "What is missing"):
+    for name in ("frustrated loops", "retention against rewriting", "onset of oscillation (Hopf)", "onset of a pattern",
+                 "What is missing"):
         assert name in first["planned"], name
 
 

@@ -1,6 +1,7 @@
 # Glossary for the memory modules
 
-The memory modules (15–23) use the terms below with one meaning each. Symbols
+The memory modules (chapters 15–23, 25–27, 33–36, 42 and 43) use the terms below with one meaning each. The last
+section defines the terms of the chapter on [the onset of a pattern](44_patterns_onset.md). Symbols
 follow the companion manuscript *Principles of material memory*. For each
 mechanism, the section that derives it and the publications in which it was first
 found are listed in [mechanisms](../mechanisms.md).
@@ -80,6 +81,8 @@ found are listed in [mechanisms](../mechanisms.md).
 | Co-discovery by construction | Deriving one target mechanism in realizations from different fields, recording each derivation, naming the step at which a derivation stops, and testing invariants of the end points that do not depend on the field. |
 | Canonical form | The reduced drift at the write point in the coordinate $x = \lvert a_3\rvert^{1/2} s$; for the symmetric write it is $\varepsilon x - x^3 + h$, with no even part. |
 | Constant of the write law | $\Phi^{-1}(P)\,D_s^{1/2} r^{1/4}/h_s$ estimated from the accuracy $P$ of a simulated swept write; for the symmetric write it equals $\pi^{1/4} = 1.331$ in every realization. |
+| Noise ratio $\Gamma$ | $\Gamma = D\lvert a_3\rvert/r$, the noise compared with the sweep rate $r$. The constant $\pi^{1/4}$ holds for $\Gamma \ll 1$ ([Module 13](33_memory_noise_ratio.md)). |
+| Quadratic ratio $q$ | $q = a_2/(\lvert a_3\rvert^{1/2} r^{1/4})$, the size of the quadratic term at a write point where several directions become critical together. For $q \gtrsim 1$ the written states appear by a jump ([Module 13](33_memory_noise_ratio.md)). |
 | Threshold write | A write at a fold (saddle-node), $\dot s = \mu + s^2$: the occupied state disappears when a parameter crosses a threshold, and the material switches to another state. It needs no symmetry. |
 | Write field (W) | A bounded field toward another stored state, raised until the occupied state disappears; the value at which it disappears is the coercive field. |
 | Delay of a switch | Under a sweep $\mu = r t$ the state crosses the position of the static fold at $\mu = \lvert a_1'\rvert r^{2/3}$, with $a_1' = -1.01879$ the first zero of the derivative of the Airy function; the switch lags behind the static threshold by an amount proportional to $r^{2/3}$. |
@@ -88,5 +91,16 @@ found are listed in [mechanisms](../mechanisms.md).
 | Locking range | The detunings $\lvert\Delta\omega\rvert < K = \varepsilon\lvert Z_n\rvert/2$ over which the drive fixes the phase. Inside it the phase relaxes at $\lambda = n(K^2 - \Delta\omega^2)^{1/2}$; outside it slips at $\Omega = (\Delta\omega^2 - K^2)^{1/2}$. |
 | Locking ratio | The ratio $n:1$ of drive to oscillator frequency. A symmetry that maps the cycle onto itself $1/m$ of a period later and that the drive respects leaves only the harmonics $m, 2m, \dots$, so the ratio is $m:1$ and the drive holds $m$ phases (two for a parametron). |
 | Neutral cycles | A family of periodic orbits, one through every point near the cycle, as in the Lotka–Volterra model with its conserved quantity. A transverse Floquet multiplier equals 1, and a drive cannot fix an isolated phase. |
+
+## Patterns in space
+
+| Term | Definition |
+| --- | --- |
+| Growth rate of a wave | For a small perturbation $e^{ikx}$ of a uniform state, the largest real part of the eigenvalues of $J + T(k)$, where $J$ is the Jacobian of the reaction and $T(k)$ the transport, $-k^2 D$ for diffusion. |
+| Onset of a pattern | The parameter value at which the growth rate first reaches zero, at a wavenumber $k_c > 0$ and with a real eigenvalue. In reaction–diffusion equations it is called the Turing instability. The wavelength is $2\pi/k_c$. |
+| Amplitude equations | The equations for the slowly growing amplitudes of the waves with $\lvert\mathbf k\rvert = k_c$, after all faster perturbations have been eliminated. They hold while the growth rate is small compared with the rates at which the other perturbations decay. |
+| Stripes, hexagons | A pattern of one wave, and a pattern of three waves of equal amplitude at 120 degrees. Hexagons place the maxima or the minima of a field on a triangular lattice. |
+| Coupling of three waves $v$ | The quadratic coefficient of the amplitude equations, by which two waves drive the third. If $v \neq 0$, hexagons appear by a jump and stripes are unstable to hexagons close to the onset. |
+| Appearance by a jump | The pattern already exists with a finite amplitude before the onset. In a range of the parameter the uniform state and the pattern are both stable, and the pattern disappears at another parameter value than the one at which it appeared. |
 
 [Tutorial](index.md)

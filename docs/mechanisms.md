@@ -621,3 +621,16 @@ Law: ż = (μ + iω)z − |z|<sup>2</sup>z: an amplitude proportional to √μ; 
   - A. I. Neishtadt, Differ. Uravn. 23, 2060 (1987); English translation in Differential Equations 23, 1385 (1987): the delay of the loss of stability under a slow sweep.
   - S. M. Baer, T. Erneux and J. Rinzel, SIAM J. Appl. Math. 49, 55 (1989), [doi:10.1137/0149003](https://doi.org/10.1137/0149003): the delay of a slow passage through a Hopf bifurcation and its dependence on the initial state.
 - **Reviews and textbooks:** Y. A. Kuznetsov, Elements of Applied Bifurcation Theory, 3rd edn (Springer, New York, 2004), [doi:10.1007/978-1-4757-3978-7](https://doi.org/10.1007/978-1-4757-3978-7).
+
+### Onset of a pattern
+
+Law: Ȧ<sub>1</sub> = σA<sub>1</sub> + vĀ<sub>2</sub>Ā<sub>3</sub> − g|A<sub>1</sub>|<sup>2</sup>A<sub>1</sub> − h(|A<sub>2</sub>|<sup>2</sup> + |A<sub>3</sub>|<sup>2</sup>)A<sub>1</sub> for three waves at 120°: stripes grow as √(σ/g) for g &gt; 0, and hexagons appear by a jump for v ≠ 0.
+
+- **Defined:** [Glossary, Patterns in space](tutorial/memory_glossary.md#patterns-in-space), onset, amplitude equations, stripes and hexagons.
+- **Derived:** [Patterns 1, §2](tutorial/44_patterns_onset.md#2-beside-the-onset), the amplitude equations beside the onset; [Patterns 1, §3](tutorial/44_patterns_onset.md#3-further-from-the-onset), stripes and hexagons of finite amplitude and their stability. Code: `patterns.onset`, `patterns.planforms`, `patterns.simulate`.
+- **Original publications:**
+  - A. M. Turing, Philos. Trans. R. Soc. Lond. B 237, 37 (1952), [doi:10.1098/rstb.1952.0012](https://doi.org/10.1098/rstb.1952.0012): the instability of a uniform state of reacting and diffusing substances to a stationary wave.
+  - F. H. Busse, J. Fluid Mech. 30, 625 (1967), [doi:10.1017/S0022112067001661](https://doi.org/10.1017/S0022112067001661): the stability of rolls and hexagons in convection, and hexagons before the onset.
+  - J. Swift and P. C. Hohenberg, Phys. Rev. A 15, 319 (1977), [doi:10.1103/PhysRevA.15.319](https://doi.org/10.1103/PhysRevA.15.319): the equation for a field that becomes unstable at a finite wavelength.
+  - B. Peña and C. Pérez-García, Phys. Rev. E 64, 056213 (2001), [doi:10.1103/PhysRevE.64.056213](https://doi.org/10.1103/PhysRevE.64.056213): the amplitude equations and the stability of patterns in the Brusselator.
+- **Reviews and textbooks:** M. C. Cross and P. C. Hohenberg, Rev. Mod. Phys. 65, 851 (1993), [doi:10.1103/RevModPhys.65.851](https://doi.org/10.1103/RevModPhys.65.851).

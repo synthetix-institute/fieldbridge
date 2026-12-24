@@ -128,6 +128,22 @@ A material can also be proposed without a specification, through the
 [material proposal form](https://github.com/synthetix-institute/fieldbridge/issues/new?template=material.yml)
 with its source; another contributor can then write the specification.
 
+## Adding a pattern-forming model
+
+A model for `patterns onset` consists of partial differential equations: a local reaction, a transport that is linear in
+the fields, and one parameter that is varied. Copy a file from `examples/patterns`, replace the equations and the
+source, and run
+
+```bash
+python3 -B -m fieldbridge patterns onset examples/patterns/my_model.json --out-dir build/my_model
+```
+
+The [requirements for a material](#requirements-for-a-material) apply here too: the equations and parameter values are
+those of a named source, and a value chosen for the example is listed under `assumptions`. Where the source states an
+onset or a wavelength, compare it with the report and state the result in the pull request. [The tutorial](docs/tutorial/44_patterns_onset.md) explains the report and
+what is not calculated, and [the data model](docs/DATA_MODEL.md) lists the keys of the file. The tests load every file
+in `examples/patterns`.
+
 ## Adding a mechanism
 
 A mechanism enters the map of the web page when FieldBridge derives it in models from several fields, each by its
@@ -159,7 +175,7 @@ and original publications in `site_references.py` (`READING`), from which `docs/
 (`python3 -B -m fieldbridge mechanisms --out docs/mechanisms.md`). The law constants of the page come from
 `docs/site/law_constants.json`, regenerated with `python3 -B -m fieldbridge demo --law --save-law-record`. Until its
 law is certified, a mechanism is listed under *Mechanisms in preparation* (`PLANNED` in `site_registry.py` and
-`docs/ROADMAP.md`). A new family of mechanisms (a module such as `regulation`, `heredity` or `decision`) is mounted on
+`docs/ROADMAP.md`). A new family of mechanisms (a module such as `regulation`, `heredity`, `decision` or `patterns`) is mounted on
 the command line by its entry in `MODULES` (`fieldbridge/core/modules.py`), and its records reach the page through a
 branch of `site_data.build` and a check of its edges in `site_data.check_edit`.
 
@@ -168,6 +184,7 @@ branch of `site_data.build` and a check of its edges in `site_data.check_edit`.
 | Contribution | Where to start |
 | --- | --- |
 | A mechanism derived in models from different fields | [Adding a mechanism](#adding-a-mechanism), [Modules 9 to 11](docs/tutorial/23_memory_codiscovery.md) and `fieldbridge/memory/codiscovery.py` |
+| A reaction–diffusion model that forms a pattern | [Adding a pattern-forming model](#adding-a-pattern-forming-model) and `examples/patterns/` |
 | A new carrier or analysis | `fieldbridge/memory/`, with tests in `tests/test_memory_constructor.py` |
 | A quantum carrier for the language of mechanisms | [Chapter 24](docs/tutorial/24_spin_language.md), `fieldbridge/quantum/` and `examples/quantum/` |
 | Retrieval, calculation and field packs | [Extensions](docs/tutorial/12_reproduction_and_discovery.md) and [adding a field](docs/NEW_FIELD.md) |

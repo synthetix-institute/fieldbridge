@@ -285,7 +285,7 @@ def test_memory_in_model_materials_lists_the_materials_of_the_memory_examples():
     assert [reg.CLASS_ABSENT[k][0] for k in ("single-state", "neutral-cycles", "conserved", "obstructed")] == [
         "no memory", "no memory", "no rotation", "no rotation"]
     assert sorted(data["retention_laws"]["laws"]) == ["1", "2", "3"]
-    assert [q["id"] for q in data["planned"]] == ["frustrated-loops", "retention-rewriting", "hopf-onset"]
+    assert [q["id"] for q in data["planned"]] == ["frustrated-loops", "retention-rewriting", "hopf-onset", "pattern-onset"]
     assert all(q["law"] and q["exists"] and q["missing"] for q in data["planned"])
 
 

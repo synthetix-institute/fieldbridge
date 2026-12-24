@@ -22,10 +22,14 @@ measured, written in one short file. From the equations FieldBridge calculates
   applies to the other;
 - if a model does not reduce to that equation, at which step the derivation stops and which property of the model is responsible.
 
-The equations are ordinary or stochastic differential equations for a finite number of variables. Fields in space are
-treated in three cases: where a uniform state of reaction–diffusion equations becomes unstable and whether stripes or
-hexagons replace it (`patterns onset`), how fast a pattern written into a conserved or a non-conserved field is lost
-(`memory field`), and the length at which a growing one-dimensional body leaves its uniform state (`heredity`).
+Most models are ordinary or stochastic differential equations for a finite number of variables. Partial differential
+equations, which describe fields in space, are treated in three cases:
+
+- the onset of a pattern in reaction–diffusion and similar equations: the parameter value at which the uniform state
+  becomes unstable, the wavelength, and whether stripes or hexagons replace it (`patterns onset`);
+- the rate at which a profile written into a conserved or a non-conserved field is lost (`memory field`);
+- the length at which a growing one-dimensional body leaves its uniform state (`heredity`).
+
 Flows, transport that depends on the fields, and moving or irregular patterns are not calculated.
 
 For example, two genes that repress each other form a switch with two stable states. One command calculates its
@@ -79,6 +83,14 @@ exchange is reduced again. FieldBridge calculates from the equations of one unit
 jump and the range in which both outcomes are possible.
 Command: `memory pair --copies 3` ([Module 18](docs/tutorial/43_memory_pairs.md#three-or-more-copies)).
 
+**A pattern can exist before the uniform state becomes unstable.** The usual analysis of a reaction–diffusion model gives
+the parameter value at which small waves begin to grow, and their wavelength. In the Brusselator, a model of a chemical
+reaction, this value is a feed of B = 6.71 for the parameters of a published study. FieldBridge also calculates the
+patterns themselves and finds a hexagonal array of spots that is stable from B = 6.66. The spots therefore appear by a
+jump when the feed is increased, and they remain when it is decreased again to a value slightly below the onset. An
+experiment would observe this as hysteresis.
+Command: `patterns onset` ([The onset of a pattern](docs/tutorial/44_patterns_onset.md)).
+
 **A rule points to a measurement that has not been made.** From the signs of the couplings between switching elements,
 FieldBridge decides whether they must return to an earlier state when the drive returns, and what to measure when they
 need not. The [table of published platforms](examples/counterpart/platforms_R8.md) lists, for beams, springs, corrugated
@@ -96,6 +108,7 @@ reproduce known physics on purpose, so that the method can be checked.
 | --- | --- |
 | No installation, a first impression | The [web page](https://synthetix-institute.github.io/fieldbridge/), which calculates in the browser |
 | A model of your own | `memory new` writes a template, `memory check` tests it, `memory card` calculates its properties ([Modules 1 and 2](docs/tutorial/index.md)) |
+| Reaction–diffusion equations | `patterns onset` with a file like those in [examples/patterns](examples/patterns) ([The onset of a pattern](docs/tutorial/44_patterns_onset.md#7-a-model-from-your-field)) |
 | A search for the same mechanism in other fields | `memory codiscover` with your file and those in `examples/memory` |
 | A mechanism that does not appear in your model | `memory changes` for the change that produces it, `memory complete` for the law without it |
 | An experiment to plan | `memory design` for the material parameter at which a weak signal can choose the state, `memory predictions` for what the rules predict for a folder of models |
@@ -205,7 +218,7 @@ fast modes are irrelevant. Noise is relevant too: in a swept write it enters onl
 symmetric write is Landau's equation for one order parameter, with noise. A single mode has no spatial fluctuations
 that could change its exponents, so this mean-field form holds near the critical point. In an extended system a band
 of modes softens together, the amplitude becomes a field, and fluctuations can change the exponents or even the order
-of the transition.
+of the transition. The calculation of stripes and hexagons in `patterns onset` leaves these fluctuations out.
 
 The forms are local: they hold while the control is small compared with the relaxation rates of the eliminated modes.
 That is enough to decide which state is written, because a weak bias acts only where the landscape is flat. The
@@ -296,11 +309,13 @@ with the source of its equations.
 | Memory in a material | `memory predict`, `memory card`, `memory attach`, `memory design`, `memory complete`, `memory phase` | What the structure excludes or allows before simulation; stable states, write points, the law of loss and writing protocols; the properties a known memory keeps on another carrier ([tutorial](docs/tutorial/15_memory_first_card.md)) |
 | The record of a specification ([docs/DATA_MODEL.md](docs/DATA_MODEL.md)) | `memory record` | Every quantity the rules measure on a drift specification, in one schema: the write targets with their law constants, the write points with their normal forms, the completions with their classes and retention, and the motion of a realization without a stable state (chaotic, cycle, quasi-periodic, drift, converges, unbounded), each step in its own process |
 | The constructor: a rule, its index, its reference and the excess ([docs/constructor.md](docs/constructor.md)) | `memory counterpart`, `memory order`, `quantum closure`, `memory predictions` | A structural rule turned into a measurement: the smallest edit that restores the rule, the unique reference, the excess of the material over it, and the rule's prediction for every specification in a directory; implemented for the return to a turning point of hysterons, for the order of writes in bistable networks and, for drift equations and networks, for the three write targets with the completion rung at an obstructed symmetric write (the quantum-computing elements of [examples/quantum/semiclassical](examples/quantum/semiclassical/README.md) are run this way) |
+| How a written state is lost in time | `memory regimes`, `memory field`, `memory escape` | The information about a write when the state relaxes, diffuses or grows; the power law by which a conserved field loses a written profile and the exponential loss in a non-conserved field ([Module 8](docs/tutorial/22_memory_time.md)); the time to leave each state of a population, from its birth and death rates ([Module 17](docs/tutorial/42_memory_populations.md)) |
+| Strength of the noise during a write | `memory noise-ratio` | The constant of the write law from weak to strong noise, for continuous and first-order switches ([Module 13](docs/tutorial/33_memory_noise_ratio.md)) |
 | Return to a turning point of a slow drive | `memory hysterons`, `memory counterpart`, `memory predictions` | Whether interacting hysterons return exactly to their state at a turning point, from the signs of their couplings and of the drive, against subloops of the quasi-static dynamics; for a material given by equations, its transition graph under the slow drive, the exact return test on it and the hysteron model it reduces to; the ferromagnetic reference and the balanced counterpart of a frustrated network, the states the network gains over them, and the rule's prediction for every hysteron specification in a directory ([tutorial](docs/tutorial/27_memory_return_point.md)) |
 | One mechanism in models from different fields | `memory codiscover` | For a symmetric write, a threshold write or phase locking: the derivation in each model, the step at which a derivation stops, and field-independent invariants of the end point ([tutorial](docs/tutorial/23_memory_codiscovery.md)) |
 | Audit of a derived law | `memory audit` | Each specific way the symmetric-write law of a specification could be wrong (window of the fit, one sign of the bias, the element's own noise, time step, few quanta, published sign), settled by its own test; the verdict is ready for review or the list of confirmed errors ([docs/constructor.md](docs/constructor.md)) |
 | Changes of a published model | `memory changes` | Every removal of a term, choice of another parameter as the control and extension of the range of the control, judged by the symmetric and threshold writes; with `--pairs`, the pairs of changes that do what neither change does alone ([tutorial](docs/tutorial/34_memory_changes.md)) |
-| Quantum-computing hardware | `examples/quantum/semiclassical/survey/survey.py`, `examples/quantum/semiclassical/survey/report.py` | The 31 hardware models of a census of quantum-computing elements: the three derivations with their laws, the law at every obstruction and the single changes of each model ([tutorial](docs/tutorial/35_memory_quantum_hardware.md), [report](examples/quantum/semiclassical/survey/REPORT.md)) |
+| Quantum-computing hardware | `examples/quantum/semiclassical/survey/survey.py`, `examples/quantum/semiclassical/survey/report.py` | The 31 hardware models of a census of quantum-computing elements: the three derivations with their laws, the law at every obstruction and the single changes of each model; the report lists the difference between each law and the full dynamics with its sampling error ([tutorial](docs/tutorial/35_memory_quantum_hardware.md), [report](examples/quantum/semiclassical/survey/REPORT.md)) |
 | Identical copies that exchange one variable | `memory pair` | Whether two copies settle apart and what holds their difference; with `--copies N`, how N copies split, continuously or by a jump, the size of the jump and the last rate of exchange at which they stay different ([Module 18](docs/tutorial/43_memory_pairs.md)) |
 | A material without a stable state | `memory dynamics` | Whether its motion is chaotic, with the largest Lyapunov exponent and the predictability law, or reaches infinity in finite time, with the exponent of the dominant balance of its drift ([Module 16](docs/tutorial/36_memory_chaos_and_blow_up.md)) |
 | Claims of a manuscript | `review check` | Four checks of each claim: computed for the system it is claimed for, independent of the protocol (a thermodynamic statement from a kinetic observable, a fitted divergence against the observation window), theorems used inside their hypotheses, and a recorded search for prior art ([tutorial](docs/tutorial/40_review_checks.md), [example](examples/review/ideal_glass_2404.07492.json)) |
@@ -434,15 +449,14 @@ calculations. The small route-and-fiber fingerprint used here is not the
 
 ## Tutorial
 
-The [tutorial](docs/tutorial/index.md) starts from seven entry points: the
-language of mechanisms on quantum carriers, memory in materials (eighteen
-modules, from a first memory card to one mechanism derived in models from
-different fields and the return to a turning point of a slow drive), and the
-return of an output to its set point after a step of an input, the functions of an
-input history that a driven body represents, the quantum write of a parametric
-oscillator swept through its threshold, the inheritance of an order by daughters
-born below a critical size, the collective decisions of populations, and the
-onset of a pattern in a uniform medium. Further reading paths cover the construction from specified
+The [tutorial](docs/tutorial/index.md) has eight entry points: the language of
+mechanisms on quantum carriers; memory in materials, in eighteen modules that
+begin with a first memory card; the return of an output to its set point after
+a step of an input; the functions of an input history that a driven body
+represents; the quantum write of a parametric oscillator swept through its
+threshold; the inheritance of an order by daughters born below a critical size;
+the collective decisions of populations; and the onset of a pattern in a
+uniform medium. Further reading paths cover the construction from specified
 equations (an Itô correction, an interacting spin), paper collections, and the
 evaluation of the code. Worked calculations include an input, the expected
 output, a change to try, and the functions and tests responsible for the

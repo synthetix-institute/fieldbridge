@@ -137,6 +137,33 @@ every run of `memory record` writes it beside them as `predictions.md` and `pred
 `memory record --from-records FILE` writes it from an existing records file without a derivation. `--steps` restricts a
 run to some of the six steps; the others are recorded as not run.
 
+## Specification of fields in space (`fieldbridge-patterns/1`)
+
+The input of `patterns onset` and `patterns survey`: partial differential equations
+∂**u**/∂t = reaction(**u**) + transport(∇²)**u** for a number of fields, with a local reaction and a transport that is
+linear in the fields. The files of [examples/patterns](../examples/patterns) are complete examples.
+
+| Key | Content |
+| --- | --- |
+| `schema`, `name`, `field`, `question` | identity of the model and the question it answers |
+| `fields.variables` | the names of the fields |
+| `fields.reaction` | one expression for every field, in the fields and the parameters |
+| `fields.transport` | one expression for every field, a polynomial in the Laplacian `lap` that is linear in the fields: `D*lap*Y`, or `-(1 + lap)**2*u` |
+| `fields.uniform` | a starting value of every field, from which the uniform state is solved |
+| `parameters` | every constant with its value |
+| `control` | the `name` of the parameter that is varied and its `range` |
+| `assumptions`, `provenance` | the modelling choices and the source of the equations |
+
+The report (`NAME.json`, `NAME.md`) contains
+
+| Key | Content |
+| --- | --- |
+| `onsets` | for every parameter value at which the uniform state loses stability: `control`, the side on which it is `unstable`, the `kind` of perturbation that grows, its wavenumber `k` and `frequency`; for a stationary pattern also `pattern` (the coefficients `v`, `g`, `h` of the amplitude equations and what follows from them) and `planforms` (stripes and hexagons of finite amplitude, with the ranges in which they are stable) |
+| `at_supplied_value` | the growth rates at the parameter value of the file, the `band` of growing wavenumbers and the shortest interval that holds one of them |
+| `intervals` | with `--length`: the onset on an interval with walls that let nothing through, and its number of half waves |
+| `covered` | the part of the range over which the uniform state was followed |
+| `provenance` | the hashes of the input and of the code, the versions of the libraries, and the limits of the calculation |
+
 ## Mechanism Record
 
 A mechanism record is a concrete analogy target. It has equations, variables,

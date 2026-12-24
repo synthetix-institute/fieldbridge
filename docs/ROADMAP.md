@@ -32,7 +32,11 @@ P = Φ(π<sup>1/4</sup>h<sub>s</sub>h/(D<sub>s</sub><sup>1/2</sup>(ar)<sup>1/4</
 random sample of diverse units sets the outcome; and after a step the unstable mode leaves its state within a window
 of passage times of ln 13.09 (one component) or ln 4.675 (two) in the growth exponent
 ([Decision, Module 1](tutorial/32_decision_population.md), `decision card`), in the columns "decision: synchrony",
-"decision: choice" and "decision: passage". The mechanisms below are studied in the tutorial or in the literature on
+"decision: choice" and "decision: passage". The onset of a pattern in a uniform medium is a seventh family
+([The onset of a pattern](tutorial/44_patterns_onset.md), `patterns onset`). It calculates the instability, the
+amplitude equations, and the stripes and hexagons of partial differential equations with local reactions and linear
+transport. It is not on the map, because no law with a constant that is the same in every model has been certified for
+it. The mechanisms below are studied in the tutorial or in the literature on
 memory and are not yet derivation targets. The web page lists them under "Mechanisms in preparation".
 
 | Mechanism | Canonical form or law | What exists | What is missing |
@@ -40,6 +44,7 @@ memory and are not yet derivation targets. The web page lists them under "Mechan
 | Frustrated loops | excess energy per bond 1 − cos(Φ/N) for N equal rotor bonds with mismatch Φ | the structural prediction and `memory loops` ([Module 3](tutorial/17_memory_predictions.md#4-tests-on-many-loops-and-networks)): 91 loops of genes, spins and rotors behave as predicted; rotor frustration agrees with 1 − cos(Φ/N) to 3 × 10⁻¹² | a derivation target with its letters; a browser engine for networks |
 | Retention against rewriting | the ratio of the retention time to the writing time depends only on the work E<sub>w</sub> of the write: it grows as ln E<sub>w</sub> in a curved minimum, linearly along a zero mode and as e<sup>E<sub>w</sub>/k<sub>B</sub>T</sup> behind a barrier ([Module 4, Section 1.4](tutorial/18_memory_writing_and_retention.md#14-relation-between-retention-and-writing-times)) | the memory card computes the ratio for each writing protocol | a target in which the write of bounded work is a letter; its comparison across fields |
 | Onset of oscillation (Hopf) | ż = (μ + iω)z − \|z\|²z: an amplitude proportional to √μ; under a slow sweep of μ the onset is delayed (Neishtadt, 1987) | Hopf bifurcations are located and reported where they stop a write, as in the ring of three repressors | the reduction to the complex amplitude; a certified law |
+| Onset of a pattern | Ȧ₁ = σA₁ + vĀ₂Ā₃ − g\|A₁\|²A₁ − h(\|A₂\|² + \|A₃\|²)A₁ for three waves at 120°: stripes grow as √(σ/g) for g > 0, and hexagons appear by a jump at σ = −v²/(4(g + 2h)) for v ≠ 0 | the coefficients, and the stripes and hexagons of finite amplitude with their stability on one lattice, for models of chemical reactions and the Swift–Hohenberg equation ([tutorial](tutorial/44_patterns_onset.md)) | a derivation target with a law certified across fields; noise; conserved quantities; squares, and patterns that move or change their wavelength; a browser engine |
 
 The memory specifications (`fieldbridge/memory/spec.py`) describe drift equations on a Euclidean, torus or orthant
 carrier and networks of rotors, spins or genes; `fieldbridge/memory/fields.py` reads linear lattice fields, and

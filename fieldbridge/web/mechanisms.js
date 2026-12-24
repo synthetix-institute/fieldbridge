@@ -33,6 +33,8 @@
     'frustrated-loops': '<path class="faint" d="M11 25 L24 6 L37 25 Z"/><path d="M5 21 L17 29"/><path d="M18 7 L30 5"/><path d="M31 29 L43 21"/>',
     'retention-rewriting': AXES + '<path d="M5 26 C18 25 30 18 44 5"/><path class="faint" d="M5 26 C14 20 24 16 44 14"/>',
     'hopf-onset': '<ellipse class="faint" cx="24" cy="16" rx="17" ry="11"/><path d="M24 16 c2 -1 4 1 2 3 c-3 2 -7 -1 -5 -5 c3 -4 10 -2 10 4 c0 6 -8 9 -13 5"/>',
+    // stripes on the left, spots on a triangular lattice on the right
+    'pattern-onset': '<path d="M5 5 V27 M11 5 V27 M17 5 V27"/><circle class="dot" cx="27" cy="7" r="2.4"/><circle class="dot" cx="37" cy="7" r="2.4"/><circle class="dot" cx="32" cy="16" r="2.4"/><circle class="dot" cx="42" cy="16" r="2.4"/><circle class="dot" cx="27" cy="25" r="2.4"/><circle class="dot" cx="37" cy="25" r="2.4"/>',
   };
   // the return to a turning point: an excursion that closes on its turning point, or one that ends beside it
   GLYPHS['return-point'] = AXES + '<path d="M6 26 C22 26 24 6 43 6"/><path class="faint" d="M43 6 C27 6 25 26 6 26"/><path d="M18 20 C25 17 28 14 33 12 C27 16 24 18 18 20"/><circle class="dot" cx="33" cy="12" r="2.2"/>';

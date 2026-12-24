@@ -75,7 +75,8 @@ four copies settle two against two, whereas four FitzHugh-Nagumo units settle on
 
 This is a known property of identical units coupled all to all, which generically divide into groups by a jump (Stewart,
 Elmhirst and Cohen, 2003). Hysteresis of the same kind is seen in activator-inhibitor systems on networks (Nakao and
-Mikhailov, 2010), and in extended systems the corresponding quadratic term puts hexagons before stripes. The command
+Mikhailov, 2010), and in extended systems the corresponding quadratic term puts hexagons before stripes
+([The onset of a pattern](44_patterns_onset.md)). The command
 computes the coefficients, the jump and the last rate for a given material from the equations of one copy.
 
 The calculation covers the exchange of every copy with every other, not a ring or a chain. Splits into more than two groups
