@@ -4,8 +4,9 @@ In a thin layer of the Brusselator, a model of a chemical reaction with two inte
 are uniform while the feed B is small. Above a certain feed the uniform state becomes unstable and X and Y vary in
 space with a definite wavelength. Three quantities can be measured at this onset: the feed and the wavelength at which it
 occurs, whether the variation grows gradually from zero or appears with a finite amplitude, and whether it forms stripes
-or a hexagonal array of spots. This module calculates them from the equations. It treats fields in space whose reaction is
-local and whose transport is linear, such as reaction–diffusion equations and the Swift–Hohenberg equation.
+or a hexagonal array of spots. This module calculates them from the equations. It treats partial
+differential equations in which the reaction is local and the transport is linear in the fields, such as
+reaction–diffusion equations and the Swift–Hohenberg equation.
 
 ## 1. The uniform state
 

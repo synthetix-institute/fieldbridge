@@ -207,7 +207,7 @@ The certificate compares probabilities with a tolerance of 0.02, so that it cann
 zero: at a constant of 0.04 every probability lies within 0.02 of one half. The rung has no such law. The linear stage
 with this map gives the constant of the pitchfork at a bias of one noise floor, a probability of 0.84, and where the full
 dynamics lose that response the difference is far above the tolerance and the hold names the class. On the Kerr-cat qubit
-the law is 1.30 and the full dynamics 0.05, with 53 % of the trajectories changing state during a hold: an equilibrium
+the law is 1.30 and the full dynamics 0.12, with 50 % of the trajectories changing state during a hold: an equilibrium
 write. No separate test near zero response is therefore applied. A future law that can predict such a response needs one.
 
 ## The record of a specification

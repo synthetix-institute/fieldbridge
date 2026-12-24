@@ -12,7 +12,7 @@
 **Prerequisites.** [Module 9](23_memory_codiscovery.md), [Module 10](25_memory_threshold_write.md),
 [Module 13](33_memory_noise_ratio.md) and [Module 14](34_memory_changes.md); the
 [quantum write](30_quantum_write.md) for the exact dynamics of one oscillator.
-**Time.** About 45 minutes of reading; the full survey of the 31 models takes about 29 core-hours, 12 of them for one model.
+**Time.** About 45 minutes of reading; the full survey of the 31 models takes about 37 core-hours, 25 of them for two models.
 
 ## 1. The question
 

@@ -44,6 +44,11 @@ The records of the whole folder (`memory record`) are kept under [docs/records](
 and the table of the write targets and completions read off them under
 [docs/predictions](../../../docs/predictions/quantum_semiclassical.md).
 
+The survey in [survey/](survey/REPORT.md) derives the same writes and laws with twice as many samples and trajectories as
+the records, compares each law with the full dynamics at three strengths of the bias instead of one, and also
+calculates what the single changes of each model do. Its report gives the difference between each law and the full dynamics with the sampling
+error, and shows which laws lie so close to the limit that another seed could change the verdict. [Module 15](../../../docs/tutorial/35_memory_quantum_hardware.md) explains the results.
+
 ## The elements
 
 | File | Element | Variables | Control | Source |
