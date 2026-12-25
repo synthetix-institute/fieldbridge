@@ -163,8 +163,14 @@ def test_a_point_without_a_derivative_does_not_stop_the_calculation():
     fl = equations({"u": "u*(1 - u) - a*u*v/(u + v)", "v": "u*v/(u + v) - v/2"}, {"u": "lap*u", "v": "10*lap*v"},
                    {"u": "1 - a/2", "v": "1 - a/2"}, {"a": 1.0}, ("a", 0.5, 2.5))
     rows = onset.scan(fl)
-    assert rows[0]["c"] == 0.5 and rows[-1]["c"] > 1.9999
-    assert all(g["u"][0] == pytest.approx(1 - g["c"] / 2, abs=1e-5) for g in rows)
+    assert rows[0]["c"] == 0.5 and 1.9999 < rows[-1]["c"] < 2
+    assert all(g["u"][0] == pytest.approx(1 - g["c"] / 2, abs=1e-9) for g in rows)
+    # rounding leaves 1e-160 in place of the zero of u = v = 0, and the derivative there has no meaning either
+    assert onset.uniform_state(fl, 2.00001, np.array([1e-160, 2e-160])) is None
+    # a field that is zero to rounding does not matter where the derivative exists: v = 0 with u = K = 2
+    prey = equations({"u": "u*(1 - u/2) - u*v/(1 + u)", "v": "u*v/(1 + u) - b*v"}, {"u": "lap*u", "v": "lap*v"},
+                     {"u": "2", "v": "0"}, {"b": 1.0}, ("b", 0.9, 1.1))
+    assert onset.uniform_state(prey, 1.0, np.array([2.0, 1e-160])) == pytest.approx([2.0, 0.0], abs=1e-12)
 
 
 def test_a_uniform_state_is_followed_to_a_distant_value():

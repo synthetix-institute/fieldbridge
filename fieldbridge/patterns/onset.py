@@ -31,7 +31,8 @@ KINDS = {"pattern": "stationary, with a finite wavelength", "uniform": "stationa
 
 # ------------------------------------------------------------------------------------------------ uniform state, rates
 def uniform_state(fl: Fields, c: float, start: Optional[np.ndarray] = None) -> Optional[np.ndarray]:
-    """The uniform state at control value c by Newton's method from ``start``; None when it does not converge."""
+    """The uniform state at control value c by Newton's method from ``start``; None when it does not converge or
+    when the reaction has no finite derivative at the state."""
     p = fl.params(c)
     u = np.array(fl.guess(p) if start is None else start, float)
     T0 = fl.transport(0.0, p)
@@ -43,8 +44,12 @@ def uniform_state(fl: Fields, c: float, start: Optional[np.ndarray] = None) -> O
         # least squares: the matrix is singular where a uniform perturbation changes sign, also with the state present
         d = np.linalg.lstsq(M, -r, rcond=1e-14)[0]
         u = u + d
-        if np.max(np.abs(d)) <= 1e-13 * (1 + np.max(np.abs(u))):
-            return u
+        small = 1e-13 * (1 + np.max(np.abs(u)))
+        if np.max(np.abs(d)) <= small:
+            # a value below the accuracy of the search is zero: a derivative that reads 0/0 at zero does not exist
+            # there, also when rounding leaves 1e-160 in place of the zero
+            zeroed = np.where(np.abs(u) <= small, 0.0, u)
+            return u if np.all(np.isfinite(fl.derivative(1, zeroed, p))) else None
     return None
 
 
